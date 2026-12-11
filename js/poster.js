@@ -223,7 +223,7 @@ window.PapersGame = window.PapersGame || {};
     ctx.font = "bold 17.5px Menlo, Consolas, monospace";
     ctx.textAlign = "center";
     ctx.fillText(
-      en ? P.masthead : "NATURE BIOINFO BORDER CONTROL · 审稿官战绩鉴定证书",
+      en ? P.masthead : "ANNALS OF BIOINFO BORDER CONTROL · 审稿官战绩鉴定证书",
       W / 2,
       pad + 62
     );

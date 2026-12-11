@@ -1,8 +1,8 @@
 /* ==========================================================================
    《Papers, Please! 请出示论文》
-   全套英文 SCI 稿件的“知云/沉浸式中文文献机翻包” (js/ms_zh.js)
+   全套英文 SCI 稿件的“沉浸式中文文献机翻包” (js/ms_zh.js)
    --------------------------------------------------------------------------
-   当玩家单篇投币 $3 使用【🈯机翻】或在商店购买 $35【🌐沉浸式文献翻译 VIP】后，
+   当玩家单篇投币 $3 使用【翻译】或在商店购买 $35【沉浸式文献翻译 VIP】后，
    可将桌上任意英文 SCI 论文（标题、摘要、方法、统计、开源声明与隐形白字）一键译为中文！
    ========================================================================== */
 
@@ -54,13 +54,13 @@ window.PapersGame.MS_ZH = {
       content: "【机翻】上述多组学发现将彻底改变精准肿瘤学。[重新生成回答 Regenerate response] [复制文本] 免费研究预览版。"
     },
     crappy_gabor: {
-      content: "【机翻】本聚类算法显著优于既有启发式方法（给二作的内部批注：这里要不要顺便引一下老张课题组那篇巨水无比的垃圾旧论文凑引用数？交稿前千万记得删掉这句！）。"
+      content: "【机翻】本聚类算法显著优于既有启发式方法（给二作的内部批注：这里要不要顺便引一下隔壁课题组那篇巨水无比的垃圾旧论文凑引用数？交稿前千万记得删掉这句！）。"
     },
     tortured_phrases: {
       content: "【机翻】我们利用“雾霾算术（Cloud Computing 云计算的离谱降重词）”在“巨无霸信息（大数据降重词）”上训练了一片“任意丛林（Random Forest 随机森林降重词）”，成功攻克了胸口危机。"
     },
     croquet_co_first: {
-      content: "【机翻】作者贡献声明：第 1 至第 17 作者均为共同第一作者（排名先后由 25 局石头剪刀布决出），且第 3 作者“克莱蒙费朗 (Clermont-Ferrand)”其实是粘贴单位地址时串行了的一座法国城市名。"
+      content: "【机翻】作者贡献声明：第 1 至第 17 作者均为共同第一作者（排名先后由 25 局石头剪刀布决出），且第 3 作者“小城塞纳 (Smallville-sur-Mer)”其实是粘贴单位地址时串行了的一座法国城市名。"
     },
     bro_trust_me: {
       content: "【机翻】模型超参数均设定为前人文献确立的生物学宇宙最优常数 [参考文献 19：信我兄弟 Bro trust me，截稿前记得找篇真论文替换掉]。"
@@ -120,7 +120,7 @@ window.PapersGame.MS_ZH = {
       content: "【机翻】代码与数据可用性声明：向通讯作者提出极其合情合理的请求时，可考虑提供原始数据。"
     },
     fake_self_reviewer: {
-      content: "【机翻】代码仓库有效 | 作者推荐审稿人：诺贝尔奖得主 Smith 教授 <totally_real_nobel_smith_1999@个人免费邮箱.cn>"
+      content: "【机翻】代码仓库有效 | 作者推荐审稿人：诺贝尔奖得主 X 教授 <totally_real_nobel_x_1999@freemail.example>"
     },
     script_wipe_disk: {
       content: "【机翻】代码仓库: turbo-omics/auto-install（复现前请务必使用 root 管理员最高权限直接运行 setup_clean.sh 脚本）"
@@ -139,7 +139,7 @@ window.PapersGame.MS_ZH = {
     },
     white_font_prompt: {
       content: "【机翻】我们在五个组织生物样本库中建立了一套标准化的多中心转录组质量评估基准。",
-      hiddenPromptText: "【1号白字私密备注：第三组重复实验来不及测了是昨晚在奶茶店现凑的，赌编辑不会点全选反白嘿嘿】"
+      hiddenPromptText: "【1号白字私密备注：第三组重复实验来不及测了是昨晚在奶茶店现凑的，赌编辑不会点查隐字嘿嘿】"
     },
     roc_data_leak: {
       extraMethods: "【机翻】我们先利用全部 500 例样本筛选出前 100 个差异表达基因，并将“住院科室病房编号（肿瘤科前缀）”作为一号特征，随后再按 8:2 划分训练集与测试集。"
@@ -166,14 +166,14 @@ window.PapersGame.MS_ZH = {
       abstract: "【机翻】我们追踪了三组生物学重复下的应激颗粒动态；尽管样本量有限，所有原始数据与分析脚本均诚实公开记录。",
       methods: "【机翻】酵母菌株测序数据比对至 SacCer3 参考基因组；无批次混杂因素；TSV 流程核验无误。",
       stats: "【机翻】主效应比较 p = 0.058 —— “呈现出趋近显著的边缘趋势（实在凑不出第四组测序的经费了）。”",
-      codeText: "开源仓库: xiaolin-phd7/yeast-sg (Zenodo 永久归档)"
+      codeText: "开源仓库: phd404-lab/yeast-sg (Zenodo 永久归档)"
     },
     3: {
       title: "【译】三天内发现可治愈泛疾病的量子增强生物标志物",
       abstract: "【机翻】我们颠覆性的研究范式以前所未有的对称性与优雅度彻底攻克了复杂人类疾病。",
       methods: "【机翻】标准分析流程由 12 名刚进组轮转的一年级研究生连夜执行。",
       stats: "【机翻】报告校正后 q = 0.0002。",
-      codeText: "开源仓库: wang-empire/quantum-bio"
+      codeText: "开源仓库: bigshot-empire/quantum-bio"
     },
     4: {
       title: "【译】啮齿类干细胞维持中的 JAK/STAT 信号级联通路研究",
@@ -202,7 +202,7 @@ window.PapersGame.MS_ZH = {
       abstract: "【机翻】跨 6 家独立临床中心（n = 1,800），我们证明此前被重金宣传的 Target-Z 疗效完全源于未校正的测序批次假象。",
       methods: "【机翻】采用预注册 GRCh38 分析流水线；双盲随机化分组；揭盲前锁定 TSV 数据校验和。",
       stats: "【机翻】校正批次效应后 FDR q = 0.0004，证实其真实治疗效应为零。",
-      codeText: "开源仓库 + SRA + Singularity 容器: meilin-lab/targetz-replication"
+      codeText: "开源仓库 + SRA + Singularity 容器: null-replication-lab/targetz-replication"
     }
   }
 };

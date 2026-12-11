@@ -33,9 +33,9 @@ Manuscripts arrive in authentic SCI English. The top-bar `UI: EN / 中` toggle o
 
 | Tool | What It Catches |
 | :--- | :--- |
-| **Translate (`$3` / VIP)** | Translates the English manuscript and SVG figure labels into Chinese. Buy the VIP plugin in the shop to stop bleeding `$3` per paper. |
-| **Select (`Select-All`)** | Highlights hidden 1pt white-on-white confessions tucked between paragraphs. |
-| **Ping** | Tests the code repo and suggested reviewer emails. Great for busting `Desktop/New_Folder(3)` paths, `404` repos, root-wiping scripts, and self-review burner accounts. |
+| **Translate (`ZH $3` / VIP)** | Translates the English manuscript and SVG figure labels into Chinese. Buy the VIP plugin in the shop to stop bleeding `$3` per paper. |
+| **Reveal** | Highlights hidden 1pt white-on-white confessions tucked between paragraphs. |
+| **Verify** | Checks the code repo and suggested reviewer emails. Great for busting `Desktop/New_Folder(3)` paths, `404` repos, root-wiping scripts, and self-review burner accounts. |
 
 ## What's Inside the Pile
 

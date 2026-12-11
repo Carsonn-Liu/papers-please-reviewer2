@@ -85,7 +85,41 @@ body {
   border-radius: 5px;
   border: 1px solid #2c353f;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
+
+/* 统一矢量线条图标 */
+.ui-ico {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ico-if { color: #38bdf8; }
+.ico-money { color: #fbbf24; }
+.ico-morale { color: #f87171; }
+.ico-codex { color: #fbbf24; }
+.ico-rule { width: 12px; height: 12px; color: var(--gold-accent); display: inline-block; vertical-align: -2px; margin-right: 4px; }
+.ico-stamp { width: 16px; height: 16px; stroke-width: 2.3; }
+
+.stamp-main-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.btn-sound-muted .ico-sound-on { display: none; }
+.btn-sound-muted .ico-sound-off { display: block; color: #868e96; }
+#btn-sound:not(.btn-sound-muted) .ico-sound-off { display: none; }
 
 /* 第二行抽屉与验假工具栏 */
 .inspector-toolbar {
@@ -115,6 +149,14 @@ body {
   cursor: pointer;
   font-weight: 600;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.btn-hud.btn-icon-only {
+  padding: 4px 6px;
 }
 
 .btn-hud:hover {
@@ -141,12 +183,7 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-}
-
-.icon-translate {
-  flex-shrink: 0;
-  display: block;
+  gap: 4px;
 }
 
 .btn-tool.active {

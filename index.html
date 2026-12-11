@@ -18,28 +18,28 @@
     <header class="top-hud">
       <div id="day-badge" class="day-badge">Day 1/7 · 稿 1/4</div>
       <div class="stats-pills">
-        <span id="hud-if" class="stat-item" title="Journal Impact Factor (IF)">📈 4.5</span>
-        <span id="hud-money" class="stat-item" title="Cash / Stipend">💰 $55</span>
-        <span id="hud-morale" class="stat-item" title="Academic Integrity">❤️ 75</span>
+        <span id="hud-if" class="stat-item" title="期刊影响因子 (IF)"><svg class="ui-ico ico-if" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg><span id="hud-if-val">4.5</span></span>
+        <span id="hud-money" class="stat-item" title="编辑部存款 / 审稿津贴"><svg class="ui-ico ico-money" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M15 9.5a2.5 2.5 0 0 0-2.5-2h-1a2.2 2.2 0 0 0 0 4.4h1a2.2 2.2 0 0 1 0 4.4h-1A2.5 2.5 0 0 1 9 14.5"/><path d="M12 5.5v13"/></svg><span id="hud-money-val">$55</span></span>
+        <span id="hud-morale" class="stat-item" title="学术良心"><svg class="ui-ico ico-morale" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span id="hud-morale-val">75</span></span>
       </div>
       <div class="hud-btns">
-        <button id="btn-lang" class="btn-hud btn-lang" title="仅切换操作界面语言 (UI Language)">🌐 UI:中</button>
-        <button id="btn-sound" class="btn-hud" aria-label="Sound Toggle">🔊</button>
+        <button id="btn-lang" class="btn-hud btn-lang" title="仅切换操作界面语言 (UI Language)"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5a14 14 0 0 1 0 19 14 14 0 0 1 0-19"/></svg><span id="btn-lang-label">UI:中</span></button>
+        <button id="btn-sound" class="btn-hud btn-icon-only" aria-label="Sound Toggle"><svg class="ui-ico ico-sound-on" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><svg class="ui-ico ico-sound-off" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg></button>
       </div>
     </header>
 
     <!-- 第二行：抽屉导航（守则 / 装备店 / 45梗图鉴&勋章 / 战绩海报）+ 桌面三大审稿工具 -->
     <div class="inspector-toolbar">
       <div class="hud-btns">
-        <button id="btn-open-rules" class="btn-hud">📜守则</button>
-        <button id="btn-open-shop" class="btn-hud">🛒装备</button>
-        <button id="btn-open-codex" class="btn-hud">🏆0/45</button>
-        <button id="btn-open-poster" class="btn-hud">📸战绩</button>
+        <button id="btn-open-rules" class="btn-hud"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2h6v4H9z"/><path d="M9 11h6"/><path d="M9 15h4"/></svg><span id="btn-rules-label">守则</span></button>
+        <button id="btn-open-shop" class="btn-hud"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1.5 13H4.5L6 7z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg><span id="btn-shop-label">装备</span></button>
+        <button id="btn-open-codex" class="btn-hud"><svg class="ui-ico ico-codex" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3"/><path d="M17 6h3v2a3 3 0 0 1-3 3"/><path d="M12 15v4"/><path d="M8 20h8"/></svg><span id="btn-codex-label">0/45</span></button>
+        <button id="btn-open-poster" class="btn-hud"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M6.2 16c.6-1.4 1.6-2 2.8-2s2.2.6 2.8 2"/><path d="M14.5 10h4"/><path d="M14.5 14h3"/></svg><span id="btn-poster-label">战绩</span></button>
       </div>
       <div class="tool-switches">
-        <button id="btn-trans-ms" class="btn-tool" title="使用文献翻译器将英文 SCI 稿件译为中文（商店买 VIP 后永久免费自动译）"><svg class="icon-translate" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span id="btn-trans-label">译稿$3</span></button>
-        <button id="btn-ctrl-a" class="btn-tool" title="全选反白：揪出页缝1号白色隐形字">🔦反白</button>
-        <button id="btn-ping-link" class="btn-tool" title="测试开源仓库与推荐审稿人邮箱">🔗测链</button>
+        <button id="btn-trans-ms" class="btn-tool" title="使用文献翻译器将英文 SCI 稿件译为中文（商店买 VIP 后永久免费自动译）"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span id="btn-trans-label">翻译$3</span></button>
+        <button id="btn-ctrl-a" class="btn-tool" title="查隐形字：全选高亮文本，揪出页缝里的 1 号白色隐形字"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M6.5 12s2.2-3.5 5.5-3.5S17.5 12 17.5 12s-2.2 3.5-5.5 3.5S6.5 12 6.5 12z"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg><span id="btn-ctrl-a-label">查隐字</span></button>
+        <button id="btn-ping-link" class="btn-tool" title="核验链接：检测开源代码仓库与推荐审稿人邮箱是否真实"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span id="btn-ping-label">验链接</span></button>
       </div>
     </div>
 
@@ -52,7 +52,7 @@
         <div id="rubber-stamp-mark" class="rubber-stamp-mark">DESK REJECT</div>
 
         <div class="paper-top-meta">
-          <span id="paper-journal-brand" class="paper-journal-brand">Nature Bioinfo Border Control</span>
+          <span id="paper-journal-brand" class="paper-journal-brand">Annals of Bioinfo Border Control</span>
           <span id="paper-ms-id">MS-2026-1011</span>
         </div>
 
@@ -72,15 +72,15 @@
     <!-- 底部大拇指双大印章 -->
     <footer class="stamp-dock">
       <div id="evidence-hint" class="evidence-hint">
-        💡 大拇指直接点上方有鬼的段落或图表可圈出证据，再盖底部大印章
+        点击上方有问题的段落或图表可圈出证据，再盖底部印章
       </div>
       <div class="stamp-buttons">
         <button id="btn-stamp-reject" class="btn-stamp btn-reject">
-          <span id="lbl-reject-main">🟥 桌拒 REJECT</span>
+          <span class="stamp-main-row"><svg class="ui-ico ico-stamp" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m9 9 6 6"/><path d="m15 9-6 6"/></svg><span id="lbl-reject-main">桌拒 REJECT</span></span>
           <span id="lbl-reject-sub" class="stamp-sub">打回违规 / 水文</span>
         </button>
         <button id="btn-stamp-accept" class="btn-stamp btn-accept">
-          <span id="lbl-accept-main">🟩 放行 PASS</span>
+          <span class="stamp-main-row"><svg class="ui-ico ico-stamp" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 12.5 2.7 2.7L16.5 9.5"/></svg><span id="lbl-accept-main">放行 PASS</span></span>
           <span id="lbl-accept-sub" class="stamp-sub">送审合规好文章</span>
         </button>
       </div>

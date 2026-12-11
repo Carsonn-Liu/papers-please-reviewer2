@@ -5,7 +5,7 @@
    - UI 语言 (state.lang: "zh" | "en")：仅控制审稿台界面、守则、便签、吐槽与海报。
    - 论文原文：默认一律为原汁原味英文 SCI 稿件；
    - 论文翻译器 (state.msTranslated)：未买商店 VIP 前可花 $3/篇临时机翻当前稿件；
-     在【🛒装备】购买 $35【🈯知云沉浸式文献翻译 VIP】后永久免费且支持自动译成中文！
+     在【装备】购买 $35【沉浸式文献翻译 VIP】后永久免费且支持自动译成中文！
    ========================================================================== */
 
 window.PapersGame = window.PapersGame || {};
@@ -183,7 +183,7 @@ window.PapersGame = window.PapersGame || {};
     return state.lang;
   }
 
-  // 切换桌上 SCI 稿件的“知云/沉浸式中文翻译器”
+  // 切换桌上 SCI 稿件的“沉浸式中文翻译器”
   function toggleManuscriptTranslation(state) {
     if (isDeskBlocked(state)) {
       return { ok: false, reason: "blocked" };
@@ -378,7 +378,7 @@ window.PapersGame = window.PapersGame || {};
      核心双轨文本解析器：
      1. 稿件内容 (Title / Abstract / Methods / Figure / Stats / Code.text)
         - 当 state.msTranslated === false：一律显示【纯正英文 SCI 原文】（无中文括号剧透！）
-        - 当 state.msTranslated === true ：一律显示【知云/沉浸式中文译稿】(MS_ZH)！
+        - 当 state.msTranslated === true ：一律显示【沉浸式中文译稿】(MS_ZH)！
      2. 审稿台周边信息 (Authors 身份备注 / StickyNote 便签 / Ping 检测报告 / Roast 审稿批复)
         - 一律跟随【UI 界面语言 state.lang ("zh" | "en")】！
      ======================================================================== */
@@ -981,7 +981,7 @@ window.PapersGame = window.PapersGame || {};
         body:
           "你顺利熬过了 7 天考核并攒下了 " +
           formatCash(state.money) +
-          " 巨款，但在金钱与学阀面前多次选择了睁一只眼闭一只眼。半年后你独立门户创办了《Frontiers in Everything》，专收“边缘显著 p=0.09”特刊，赚得盆满钵满。"
+          " 巨款，但在金钱与学阀面前多次选择了睁一只眼闭一只眼。半年后你独立门户创办了《万能边缘显著期刊 (p = 0.09)》，专收边缘显著特刊，赚得盆满钵满。"
       },
       robin_hood: {
         title: "🎓 温暖结局：科研寒冬里的温和守夜人",

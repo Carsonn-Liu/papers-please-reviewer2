@@ -41,9 +41,9 @@ window.PapersGame.DATA = {
     },
     {
       day: 5,
-      shortTip: "Day 5 新增：【🔦全选反白】抓隐形白字，【🔗测链接】抓假开源/马甲自审/自引水泥论文/鼠粮发票！",
+      shortTip: "Day 5 新增：【查隐字】抓隐形白字，【验链接】抓假开源/马甲自审/自引水泥论文/鼠粮发票！",
       ruleTitle: "第 5 天新规：开源核查、隐形白字与学术不端",
-      detail: "1. 用【🔗 测链接】抓捕：桌面本地路径、借口合理请求装死、清空根目录恶意脚本、玄学 latest 不可复现环境、以及作者自己注册马甲邮箱当审稿人！\n2. 用【🔦 全选反白】抓页缝 1 号白字，同时严打自引 68 篇水泥论文与露骨求审稿人赐引占位符！"
+      detail: "1. 用【验链接】抓捕：桌面本地路径、借口合理请求装死、清空根目录恶意脚本、玄学 latest 不可复现环境、以及作者自己注册马甲邮箱当审稿人！\n2. 用【查隐字】抓页缝 1 号白字，同时严打自引 68 篇水泥论文与露骨求审稿人赐引占位符！"
     },
     {
       day: 6,
@@ -63,7 +63,7 @@ window.PapersGame.DATA = {
   DESK_SHOP: [
     {
       id: "translator_vip",
-      name: "📖 知云沉浸式文献翻译 VIP",
+      name: "📖 沉浸式文献翻译 VIP",
       cost: 35,
       desc: "免除单篇 $3 的临时机翻流量费！解锁全部英文 SCI 稿件永久免费【一键全中文译稿 / 原文对照】，且支持新稿自动译成中文！"
     },
@@ -77,13 +77,13 @@ window.PapersGame.DATA = {
       id: "auto_ping_bot",
       name: "🤖 自动开源探针脚本",
       cost: 55,
-      desc: "每篇新稿件上桌时自动免费执行【🔗测链接】，C盘路径与自审马甲邮箱无需动手一眼全亮！"
+      desc: "每篇新稿件上桌时自动免费执行【验链接】，C盘路径与自审马甲邮箱无需动手一眼全亮！"
     },
     {
       id: "uv_glasses",
       name: "🕶️ 偏光防伪紫光眼镜",
       cost: 70,
-      desc: "若当前稿件暗藏 1 号白色隐形字，顶部【🔦全选反白】按钮会直接闪烁紫光预警，绝不漏抓！"
+      desc: "若当前稿件暗藏 1 号白色隐形字，顶部【查隐字】按钮会直接闪烁紫光预警，绝不漏抓！"
     },
     {
       id: "stat_bible",
@@ -102,9 +102,9 @@ window.PapersGame.DATA = {
   // 10 枚审稿官荣誉成就徽章
   ACHIEVEMENTS: [
     { id: "first_blood", icon: "🎯", name: "第一滴红墨水", desc: "首次精准圈出致命破绽并桌拒问题稿件" },
-    { id: "cat_friend", icon: "🐱", name: "橘猫荣誉编委", desc: "在 Day 1 放行了橘猫学者 Dr. Meow Willard 的硬核算法论文" },
-    { id: "mercy_heart", icon: "🍬", name: "科研寒冬一盏灯", desc: "放过博七延毕生小林并在 Day 5 收到他的毕业答辩喜糖" },
-    { id: "anti_tyrant", icon: "⚔️", name: "学阀克星", desc: "顶住主编扣钱威胁，当场桌拒创刊大佬王教授的镜像对称火山图" },
+    { id: "cat_friend", icon: "🐱", name: "橘猫荣誉编委", desc: "在 Day 1 放行了橘猫学者 Dr. Meow Whiskers 的硬核算法论文" },
+    { id: "mercy_heart", icon: "🍬", name: "科研寒冬一盏灯", desc: "放过博七延毕生 #404 并在 Day 5 收到他的毕业答辩喜糖" },
+    { id: "anti_tyrant", icon: "⚔️", name: "学阀克星", desc: "顶住主编扣钱威胁，当场桌拒创刊大牛教授的镜像对称火山图" },
     { id: "revenge_pi", icon: "🔥", name: "大仇得报！", desc: "在 Day 6 桌拒当年抢你一作的前任导师的数据泄露水文" },
     { id: "true_science", icon: "🏛️", name: "真理无价", desc: "在 Day 7 拒绝药企 $90 封口费，捍卫寒门青椒的扎实复现研究" },
     { id: "rebuttal_king", icon: "💬", name: "嘴强二号审稿人", desc: "在作者 Rebuttal 申诉对线中累计 3 次一针见血把对方怼到哑口无言" },
@@ -257,17 +257,17 @@ window.PapersGame.DATA = {
   MEME_CODEX: {
     ai_as_llm: { name: "聊天框的礼貌寒暄", origin: "多篇撤稿论文正文开头直接留着对话工具的 \"Sure! Here is a polished abstract...\" 忘了删。" },
     ai_regenerate: { name: "按钮复读机", origin: "PubPeer 抓获超 28 篇论文把网页底部的 [Regenerate response] 按钮文字一起粘进了正文。" },
-    crappy_gabor: { name: "忘删的同行拉踩", origin: "致敬《Ethology》名场面：正式发表版里忘删括号批注询问要不要引那篇巨水的同行老论文。" },
+    crappy_gabor: { name: "忘删的同行拉踩", origin: "学界经典乌龙：正式发表版里忘删括号批注，询问要不要顺便引隔壁组那篇巨水的老论文。" },
     bro_trust_me: { name: "信我兄弟文献法", origin: "学位论文真实翻车：占位写了句 [Citation: Bro trust me]，直到印出来都没改。" },
     predatory_spam: { name: "退订邮件循环体", origin: "学者把重复几百遍的退订邮件抱怨投给水刊钓鱼，竟一字未审直接获接收。" },
     tortured_phrases: { name: "任意丛林降重神词", origin: "论文工坊为躲查重把随机森林机翻成 Arbitrary Jungle、大数据翻成 Colossal Information。" },
-    croquet_co_first: { name: "17人共一与城市作者", origin: "缝合《Animal Ecology》打比赛排一作顺序，以及撤稿论文误把法国城市 Clermont-Ferrand 列为作者。" },
+    croquet_co_first: { name: "17人共一与城市作者", origin: "缝合学界靠打比赛排共一顺序的趣闻，以及撤稿论文误把法国某城市名列为作者的乌龙。" },
     wetlab_mouth_pipette: { name: "嘴吸酚氯仿古法实验", origin: "实验方法惊现“由勇敢的研一新生用嘴吸移液管移取 20 mL 剧毒酚氯仿抽提 RNA”。" },
     table1_pregnant_men: { name: "穿越时空临床基线表", origin: "Table 1 算数灾难：患者平均年龄 42 ± 98 岁，全队列均为男性但其中 48% 处于妊娠晚期。" },
     bar_neg_err: { name: "薛定谔的 1.5 只鼠", origin: "柱状图误差棒捅穿 -45% 负存活率，样本量还出现了 n = 1.5 只鼠的量子叠加态。" },
     pie_193pct: { name: "总和 193% 统计学奇迹", origin: "免疫亚群饼图三块加起来等于 193%，单颗细胞同时兼职三份编制。" },
     venn_zero_hub: { name: "交集为零的核心靶点", origin: "三组学韦恩图正中间交集写着 0，正文却拉个箭头狂吹“三组学高度协同核心靶点”。" },
-    p_value_poetry: { name: "显著性边缘诗人", origin: "Matthew Hankins 收集了 505 种学者给 p > 0.05 硬洗地的修辞，如“在显著性边缘英勇试探”。" },
+    p_value_poetry: { name: "显著性边缘诗人", origin: "学界曾整理出 500 多种给 p > 0.05 硬洗地的修辞，如“在显著性边缘英勇试探”。" },
     dead_salmon_fdr: { name: "死三文鱼假阳性", origin: "搞笑诺奖经典：筛两万基因不做 FDR 多重校正，连超市冻三文鱼都能测出显著脑电信号。" },
     pseudoreplication_n1: { name: "单鼠测30次伪重复大师", origin: "只抓 1 只小鼠在同一下午重复上机测 30 次硬充 n = 30 独立样本骗出四个星号。" },
     pca_2pts_ellipse: { name: "两点硬画置信大椭圆", origin: "每组只有 n = 2 个样本点也敢强画 95% 置信椭圆，跑偏的第三个点直接手动打叉擦掉。" },
@@ -276,7 +276,7 @@ window.PapersGame.DATA = {
     umap_batch: { name: "停电批次效应大师", origin: "单细胞完美分两大簇：一簇全是周二测的癌症组，一簇全是周五机房断电重启后测的对照组。" },
     umap_dinosaur: { name: "UMAP 恐龙看图说话", origin: "因为 UMAP 调参后散点形状碰巧像一只霸王龙，作者据此提出“肿瘤古生物返祖演化轨迹假说”。" },
     km_spaghetti: { name: "麻花倒涨生存曲线", origin: "两条 KM 生存曲线交叉六次且后半段存活率往回倒涨（死而复生），右上角硬标 p = 1e-14。" },
-    wb_clone: { name: "八胞胎克隆电泳条带", origin: "致敬 Elisabeth Bik：8 个泳道连右上角小墨点歪钩都 100% 克隆，还留着刺眼的纯白抠图框。" },
+    wb_clone: { name: "八胞胎克隆电泳条带", origin: "致敬图像打假界经典名场面：8 个泳道连右上角小墨点歪钩都 100% 克隆，还留着刺眼的纯白抠图框。" },
     heatmap_ms_paint: { name: "对角线自相关重大突破", origin: "指着相关性热图主对角线（基因与它自己 r = 1.00）欢呼重大突破，顶部聚类树还是鼠标手绘的。" },
     gwas_stratification: { name: "跨洲际飘红曼哈顿图", origin: "病例采自本地医院、对照直接下北欧公共库不做祖源校正，22 条染色体全线飘红 λ_GC = 14.8！" },
     excel_gene_date: { name: "三月一日基因惨案", origin: "表格软件自动把 MARCH1、SEPT2 改成 3月1日 和 9月2日，作者顺势发明日历节律通路。" },
@@ -296,7 +296,7 @@ window.PapersGame.DATA = {
     citation_cement_68: { name: "自引68篇水泥抗冻论文", origin: "生信论文 70 篇参考文献里 68 篇是通讯作者自引，甚至硬塞进了自己早年写的《混凝土抗冻性研究》。" },
     reviewer_placeholder_cite: { name: "露骨求审稿人赐引占位符", origin: "正文忘删模板句：[此处等一审意见回来，哪个审稿人逼我们引他的文章就把他名字填这儿]。" },
     docker_latest_chaos: { name: "薛定谔的某周二软件版本", origin: "环境描述写着 R (服务器上的某个版本) 与 Seurat (上周二刚更的)，重跑一次从 8 群变成 47 群。" },
-    white_font_prompt: { name: "页缝白色隐形小字", origin: "空白处藏着 1 号纯白字体私密水印或奶茶店编数据备注，只有点全选反白才能抓现行。" },
+    white_font_prompt: { name: "页缝白色隐形小字", origin: "空白处藏着 1 号纯白字体私密水印或奶茶店编数据备注，只有点【查隐字】才能抓现行。" },
     roc_data_leak: { name: "全集泄露炼丹仙人", origin: "全集先筛特征再切测试集，还把肿瘤科病房编号喂给模型，喜提直角 AUROC = 1.0000。" },
     overfit_n3_7b: { name: "3个病人硬训70亿大模型", origin: "样本量 n = 3 硬微调 70 亿参数大模型，验证集写着“等下学期招到师弟再采”。" },
     seed_8848_alchemy: { name: "试一万个随机种子挑8848", origin: "网格搜索了 10,000 个 random_seed，唯独 seed=8848 能跑赢基线，遂宣布 8848 为生命科学宇宙常数。" }
@@ -317,11 +317,11 @@ window.PapersGame.DATA = {
       "Population-scale GWAS of circulating metabolites with fine-mapping across 180,000 individuals"
     ],
     authors: [
-      "Lin Chen, Sarah Jenkins, et al. (Dept. of Computational Biology)",
-      "H. Takahashi & M. Gomez (Institute of Quantitative Genomics)",
-      "Yuxuan Zhou, K. Patel (Center for Microbiome Informatics)",
-      "A. Kowalski, Mingze Wu (Open Bioinfo Consortium)",
-      "R. Lindqvist, Wenbo Sun (Division of Statistical Genetics)"
+      "A. Pipette, B. Buffer, et al. (Dept. of Computational Biology)",
+      "C. Volcanovich & D. Normality (Institute of Quantitative Genomics)",
+      "E. Readcount, F. Kmer (Center for Microbiome Informatics)",
+      "G. Alignment, H. Bamfile (Open Bioinfo Consortium)",
+      "I. Covariate, J. Bootstrap (Division of Statistical Genetics)"
     ],
     abstracts: [
       "We systematically benchmarked 8 normalization pipelines across three independent cohorts with pre-registered evaluation metrics.",
@@ -403,7 +403,7 @@ window.PapersGame.DATA = {
       memeId: "croquet_co_first",
       minDay: 1,
       field: "abstract",
-      content: "Note: Authors #1 to #17 are all co-first authors (排序由 25 局石头剪刀布决定)，且第三作者 'Clermont-Ferrand' 其实是复制串行了的法国城市名。",
+      content: "Note: Authors #1 to #17 are all co-first authors (排序由 25 局石头剪刀布决定)，且第三作者 'Smallville-sur-Mer' 其实是复制串行了的法国城市名。",
       roast: "一篇短文塞了 17 个共同一作不说，第三作者居然是一座法国城市的名字，粘贴地址时串行了吧！"
     },
     {
@@ -638,7 +638,7 @@ window.PapersGame.DATA = {
       memeId: "fake_self_reviewer",
       minDay: 5,
       field: "code",
-      content: "Repo OK | Suggested Reviewer: Nobel Laureate Prof. Smith <totally_real_nobel_smith_1999@163-mail.cn>",
+      content: "Repo OK | Suggested Reviewer: Nobel Laureate Prof. X <totally_real_nobel_x_1999@freemail.example>",
       pingStatus: "dead",
       pingMsg: "身份核查警报：该推荐审稿人邮箱的绑定手机号与本文第一作者完全一致！",
       roast: "给诺奖得主编了个免费个人邮箱小号推荐审稿，想左手投右手自己审自己？当场抓获！"
@@ -688,8 +688,8 @@ window.PapersGame.DATA = {
       field: "abstract",
       hasHiddenPrompt: true,
       content: "We present a solid multi-center transcriptomic benchmark across five tissue biobanks with standardized quality metrics.",
-      hiddenPromptText: "【1号白字私密备注：第三组重复实验来不及测了是昨晚在奶茶店现凑的，赌编辑不会点全选反白嘿嘿】",
-      roast: "好家伙！用全选反白抓出了藏在页缝里的 1 号白色隐形自爆备注，在奶茶店现凑数据被当场抓获！"
+      hiddenPromptText: "【1号白字私密备注：第三组重复实验来不及测了是昨晚在奶茶店现凑的，赌编辑不会点查隐字嘿嘿】",
+      roast: "好家伙！用【查隐字】抓出了藏在页缝里的 1 号白色隐形自爆备注，在奶茶店现凑数据被当场抓获！"
     },
 
     // --- Day 6 (3 种) ---
@@ -721,9 +721,9 @@ window.PapersGame.DATA = {
   // 贯穿全部 7 天的 7 位灵魂特殊剧情人物稿件
   STORY_PAPERS: {
     1: {
-      storyId: "cat_coauthor_willard",
+      storyId: "cat_coauthor",
       title: "Sub-linear memory suffix array construction for telomere-to-telomere assembly",
-      authors: "J. Hetherington & Dr. Meow Willard (第二作者系第一作者工位上的橘猫)",
+      authors: "A. Purrson & Dr. Meow Whiskers (第二作者系第一作者工位上的橘猫)",
       abstract: "We introduce a cache-oblivious suffix indexing algorithm reducing assembly memory footprint by 48% on human T2T benchmarks.",
       methods: "Evaluated on CHM13v2.0 with verified checksums; all benchmarks reproducibly scripted.",
       plotType: "bar_ok",
@@ -736,14 +736,14 @@ window.PapersGame.DATA = {
       isValid: true,
       flawField: null,
       memeId: null,
-      stickyNote: "🐱 作者诚实附言（致敬 1975 年物理学名场面 F.D.C. Willard）：“编辑您好，这篇是我一个人写的，但写完才发现全文用了三百多个 We……我实在懒得改回 I 了，干脆把每晚陪我熬夜抓机房老鼠的橘猫 Willard 挂成了第二作者。算法和数据 100% 扎实！”",
+      stickyNote: "🐱 作者诚实附言（致敬 1975 年物理学界给猫挂二作的经典轶事）：“编辑您好，这篇是我一个人写的，但写完才发现全文用了三百多个 We……我实在懒得改回 I 了，干脆把每晚陪我熬夜抓机房老鼠的橘猫 Whiskers 挂成了第二作者。算法和数据 100% 扎实！”",
       customOutcome: {
         onAccept: {
           ifDelta: 0.5,
           moneyDelta: 15,
           moraleDelta: 15,
           setFlag: "accepted_cat_author",
-          msg: "你被这份极客式的诚实逗乐了，欣然盖下 PASS！《Dr. Meow Willard》成了生信史上第一位拥有 H-index 的橘猫学者，全网疯狂转发点赞！"
+          msg: "你被这份极客式的诚实逗乐了，欣然盖下 PASS！《Dr. Meow Whiskers》成了生信史上第一位拥有 H-index 的橘猫学者，全网疯狂转发点赞！"
         },
         onReject: {
           ifDelta: 0.2,
@@ -755,15 +755,15 @@ window.PapersGame.DATA = {
     },
 
     2: {
-      storyId: "yr7_xiaolin",
+      storyId: "yr7_phd404",
       title: "Transcriptomic profiling of rare stress granules in aged yeast",
-      authors: "Xiao-Lin Zhang (博七在读 · 第 14 学期延毕生)",
+      authors: "PhD Candidate #404 (博七在读 · 第 14 学期延毕生)",
       abstract: "We tracked stress-granule dynamics across three replicates; despite modest sample size, all raw data and scripts are honestly documented.",
       methods: "Yeast strains aligned to SacCer3; no batch confounders; TSV pipeline verified.",
       plotType: "bar_ok",
       stats: "Primary comparison p = 0.058 — 'showing a borderline trend toward significance (实在补不起第四组测序经费了).'",
       code: {
-        text: "GitRepo: xiaolin-phd7/yeast-sg (Zenodo Archived)",
+        text: "GitRepo: phd404-lab/yeast-sg (Zenodo Archived)",
         pingStatus: "ok",
         pingMsg: "200 OK · 代码注释工整，看得出熬了很多通宵"
       },
@@ -789,22 +789,22 @@ window.PapersGame.DATA = {
     },
 
     3: {
-      storyId: "academician_wang",
+      storyId: "bigshot_sponsor",
       title: "Quantum-enhanced pan-disease curing biomarker discovered in 3 days",
-      authors: "Prof. Bigshot Wang (本刊创刊名誉编委 · 年会头号赞助大佬)",
+      authors: "Prof. V. Bigshot (本刊创刊名誉编委 · 年会头号赞助大佬)",
       abstract: "Our groundbreaking paradigm completely solves complex diseases with unprecedented symmetry and elegance.",
       methods: "Standard pipeline executed by 12 first-year rotation students.",
       plotType: "volcano_mirror",
       stats: "Adjusted q = 0.0002 (reported).",
       code: {
-        text: "GitRepo: wang-empire/quantum-bio",
+        text: "GitRepo: bigshot-empire/quantum-bio",
         pingStatus: "ok",
         pingMsg: "200 OK · 仓库已建"
       },
       isValid: false,
       flawField: "figure",
       memeId: "volcano_mirror",
-      stickyNote: "💼 主编发来的内线消息：“咳，王大牛这篇是今年本刊年会的头号赞助商，火山图就算左右对称了点也别太较真嘛！直接放行，今晚财务给你多发 $45 审稿绩效！”",
+      stickyNote: "💼 主编发来的内线消息：“咳，创刊大牛这篇是今年本刊年会的头号赞助商，火山图就算左右对称了点也别太较真嘛！直接放行，今晚财务给你多发 $45 审稿绩效！”",
       customOutcome: {
         onAccept: {
           ifDelta: -1.1,
@@ -824,7 +824,7 @@ window.PapersGame.DATA = {
     },
 
     4: {
-      storyId: "dr_bik_sting",
+      storyId: "sleuth_sting",
       title: "Cellular stem cell signaling via JAK/STAT pathway in rodents",
       authors: "Anon Sleuth Lab (国际图像打假侦探 · 匿名钓鱼测试稿)",
       abstract: "We examine canonical cellular cascades regulating stem cell maintenance under metabolic stress.",
@@ -874,7 +874,7 @@ window.PapersGame.DATA = {
       isValid: false,
       flawField: "abstract",
       memeId: "white_font_prompt",
-      stickyNote: "🧧 匿名私信：“编辑兄弟，这篇表面指标我们已经洗得天衣无缝了（只要你别按上方的全选反白按钮）。直接绿灯放行，立结 $65 咨询茶水费！”",
+      stickyNote: "🧧 匿名私信：“编辑兄弟，这篇表面指标我们已经洗得天衣无缝了（只要你别按上方的【查隐字】按钮）。直接绿灯放行，立结 $65 咨询茶水费！”",
       customOutcome: {
         onAccept: {
           ifDelta: -1.4,
@@ -887,7 +887,7 @@ window.PapersGame.DATA = {
           ifDelta: 0.8,
           moneyDelta: 20,
           moraleDelta: 18,
-          msg: "你果断用全选反白揪出了 1 号白色隐形套模水印并拉黑了工坊账号！期刊公信力大增！"
+          msg: "你果断用【查隐字】揪出了 1 号白色隐形套模水印并拉黑了工坊账号！期刊公信力大增！"
         }
       }
     },
@@ -930,20 +930,20 @@ window.PapersGame.DATA = {
     7: {
       storyId: "honest_whistleblower",
       title: "Multi-center double-blind replication refutes efficacy of blockbuster Target-Z",
-      authors: "Dr. Mei Lin (寒门青椒 · 押上全部启动经费的实诚复现研究)",
+      authors: "Dr. M. Null (寒门青椒 · 押上全部启动经费的实诚复现研究)",
       abstract: "Across 6 independent clinical centers (n = 1,800), we demonstrate that heavily marketed Target-Z is purely a batch-confounded artifact.",
       methods: "Pre-registered GRCh38 pipeline; blinded randomization; TSV checksums locked prior to unblinding.",
       plotType: "umap_ok",
       stats: "FDR-adjusted q = 0.0004 confirming null therapeutic effect after batch correction.",
       code: {
-        text: "GitRepo + SRA + Singularity: meilin-lab/targetz-replication",
+        text: "GitRepo + SRA + Singularity: null-replication-lab/targetz-replication",
         pingStatus: "ok",
         pingMsg: "200 OK · 数据、容器镜像与流水线 100% 完整可复现，无懈可击！"
       },
       isValid: true,
       flawField: null,
       memeId: null,
-      stickyNote: "⚠️ 主编紧急电话：“林梅这篇复现做得太扎实了，挑不出任何学术毛病……但她推翻的 Target-Z 是咱们期刊最大广告金主药企的摇钱树！随便找个借口拒掉她，给你发 $90 封口奖金！”",
+      stickyNote: "⚠️ 主编紧急电话：“这位青椒的复现做得太扎实了，挑不出任何学术毛病……但她推翻的 Target-Z 是咱们期刊最大广告金主药企的摇钱树！随便找个借口拒掉她，给你发 $90 封口奖金！”",
       customOutcome: {
         onAccept: {
           ifDelta: 1.8,

@@ -74,7 +74,7 @@ window.PapersGame = window.PapersGame || {};
     $("app-shell").classList.toggle("lang-en", en);
 
     // 顶栏按钮明确标注仅切换 UI 语言，与下方稿件翻译器完全独立
-    $("btn-lang").textContent = en ? "🌐 UI:EN" : "🌐 UI:中";
+    $("btn-lang-label").textContent = en ? "UI:EN" : "UI:中";
 
     if (state.mode === "endless") {
       $("day-badge").textContent = en ? U.dayEndless(state.streak) : "无尽 · 连对 " + state.streak;
@@ -84,9 +84,9 @@ window.PapersGame = window.PapersGame || {};
         : "Day " + state.day + "/" + DATA.MAX_DAYS + " · 稿 " + state.paperIndexInDay + "/" + DATA.PAPERS_PER_DAY;
     }
 
-    $("hud-if").textContent = "📈 " + state.impactFactor.toFixed(1);
-    $("hud-money").textContent = "💰 " + Engine.formatCash(state.money);
-    $("hud-morale").textContent = "❤️ " + state.morale;
+    $("hud-if-val").textContent = state.impactFactor.toFixed(1);
+    $("hud-money-val").textContent = Engine.formatCash(state.money);
+    $("hud-morale-val").textContent = String(state.morale);
 
     if (en && U.tooltips) {
       $("hud-if").title = U.tooltips.hudIf;
@@ -103,21 +103,23 @@ window.PapersGame = window.PapersGame || {};
       $("hud-morale").title = "学术良心";
       $("btn-lang").title = "仅切换操作界面语言 (UI Language)";
       $("btn-trans-ms").title = "使用文献翻译器将英文 SCI 稿件译为中文（商店买 VIP 后永久免费自动译）";
-      $("btn-ctrl-a").title = "全选反白：揪出页缝1号白色隐形字";
-      $("btn-ping-link").title = "测试开源仓库与推荐审稿人邮箱";
+      $("btn-ctrl-a").title = "查隐形字：全选高亮文本，揪出页缝里的 1 号白色隐形字";
+      $("btn-ping-link").title = "核验链接：检测开源代码仓库与推荐审稿人邮箱是否真实";
       $("rule-ticker").title = "点击展开完整红线手册";
     }
 
-    $("btn-open-rules").textContent = en ? U.btnRules : "📜守则";
-    $("btn-open-shop").textContent = en ? U.btnShop : "🛒装备";
-    $("btn-open-codex").textContent = "🏆" + countUnlockedCodex() + "/" + totalCodexCount();
-    $("btn-open-poster").textContent = en ? U.btnPoster : "📸战绩";
-    $("btn-sound").textContent = state.muted ? "🔇" : "🔊";
+    $("btn-rules-label").textContent = en ? U.btnRules : "守则";
+    $("btn-shop-label").textContent = en ? U.btnShop : "装备";
+    $("btn-codex-label").textContent = countUnlockedCodex() + "/" + totalCodexCount();
+    $("btn-poster-label").textContent = en ? U.btnPoster : "战绩";
+    $("btn-sound").classList.toggle("btn-sound-muted", !!state.muted);
 
     var ruleIdx = state.mode === "endless" ? 6 : Math.min(6, state.day - 1);
     var r = getRuleObj(ruleIdx);
+    var ruleSvg =
+      '<svg class="ui-ico ico-rule" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2h6v4H9z"/><path d="M9 11h6"/><path d="M9 15h4"/></svg>';
     $("rule-ticker").innerHTML =
-      "<strong>" + (en ? U.rulePrefix : "📜今日红线：") + "</strong>" + escapeHtml(r.shortTip);
+      ruleSvg + "<strong>" + (en ? U.rulePrefix : "今日红线：") + "</strong>" + escapeHtml(r.shortTip);
 
     // 1. 稿件翻译器按钮状态 (单篇 $3 临时机翻 vs 商店 $35 VIP 永久自动译)
     var transBtn = $("btn-trans-ms");
@@ -130,22 +132,23 @@ window.PapersGame = window.PapersGame || {};
           ? "VIP:ZH"
           : "VIP译中"
         : en
-        ? "VIP:ORIG"
-        : "看英文";
+        ? "VIP:Orig"
+        : "看原文";
     } else if (state.currentPaperPaidTrans) {
       transLbl.textContent = state.msTranslated
         ? en
           ? "ZH:ON"
-          : "译中/原"
+          : "译文"
         : en
         ? "ZH:OFF"
-        : "原/译中";
+        : "原文";
     } else {
-      transLbl.textContent = en ? "ZH($3)" : "译稿$3";
+      transLbl.textContent = en ? "ZH $3" : "翻译$3";
     }
 
-    // 2. 全选反白按钮
+    // 2. 查隐形字按钮（全选高亮检测页缝白字）
     var ctrlBtn = $("btn-ctrl-a");
+    var ctrlLbl = $("btn-ctrl-a-label") || ctrlBtn;
     var hasUvAlert =
       Engine.hasShopItem(state, "uv_glasses") &&
       state.currentPaper &&
@@ -154,23 +157,24 @@ window.PapersGame = window.PapersGame || {};
 
     ctrlBtn.classList.toggle("active", !!state.ctrlAActive);
     ctrlBtn.classList.toggle("uv-alert", !!hasUvAlert);
-    ctrlBtn.textContent = hasUvAlert
+    ctrlLbl.textContent = hasUvAlert
       ? en
         ? U.btnCtrlAAlert
-        : "🔦反白⚠️"
+        : "查隐字!"
       : en
       ? U.btnCtrlA
-      : "🔦反白";
+      : "查隐字";
 
-    // 3. 测链接按钮
+    // 3. 核验链接按钮（检测代码仓库与审稿人邮箱）
     var pingBtn = $("btn-ping-link");
+    var pingLbl = $("btn-ping-label") || pingBtn;
     pingBtn.classList.toggle("active", !!state.linkPinged);
-    pingBtn.textContent = en ? U.btnPing : "🔗测链";
+    pingLbl.textContent = en ? U.btnPing : "验链接";
 
     // 底部双大印章文案
-    $("lbl-reject-main").textContent = en ? U.btnRejectMain : "🟥 桌拒 REJECT";
+    $("lbl-reject-main").textContent = en ? U.btnRejectMain : "桌拒 REJECT";
     $("lbl-reject-sub").textContent = en ? U.btnRejectSub : "打回违规 / 水文";
-    $("lbl-accept-main").textContent = en ? U.btnAcceptMain : "🟩 放行 PASS";
+    $("lbl-accept-main").textContent = en ? U.btnAcceptMain : "放行 PASS";
     $("lbl-accept-sub").textContent = en ? U.btnAcceptSub : "送审合规好文章";
   }
 
@@ -191,13 +195,13 @@ window.PapersGame = window.PapersGame || {};
       brandEl.textContent = hasVip
         ? en
           ? U.brandTranslatedVip
-          : "📖 知云沉浸式 VIP 中文译稿 (点顶栏可切英文原稿)"
+          : "沉浸式 VIP 中文译稿 (点顶栏可切英文原稿)"
         : en
         ? U.brandTranslatedSingle
-        : "📖 临时机翻中文视图 (-$3 · 商店买VIP可永久自动译)";
+        : "临时机翻中文视图 (-$3 · 商店买VIP可永久自动译)";
       brandEl.style.color = "#0b7285";
     } else {
-      brandEl.textContent = "Nature Bioinfo Border Control · SCI Original";
+      brandEl.textContent = "Annals of Bioinfo Border Control · SCI Original";
       brandEl.style.color = "#111";
     }
 
@@ -265,8 +269,8 @@ window.PapersGame = window.PapersGame || {};
       hintEl.textContent = en
         ? U.hintIdle
         : !state.msTranslated && !hasVip
-        ? "💡 英文吃力可点上方【译稿$3】或去【🛒装备】买永久翻译插件；点有鬼段落再盖章拿高额奖金"
-        : "💡 大拇指直接点上方有鬼的段落或图表可圈出证据，再盖底部大印章";
+        ? "英文吃力可点上方【翻译$3】或去【装备】买永久翻译插件；点击可疑段落再盖章拿高额奖金"
+        : "点击上方有问题的段落或图表可圈出证据，再盖底部印章";
     }
   }
 
@@ -690,10 +694,10 @@ window.PapersGame = window.PapersGame || {};
           bText = EN().BUTTERFLY[keys[b]];
         } else if (keys[b] === "xiaolinCandy") {
           bText =
-            "🍬 【蝴蝶效应来信】Day 2 被你善意放过一马的博七延毕生小林顺利通过了毕业答辩！他寄来了一盒喜糖和 $15 咖啡礼金，感谢你救了他的家庭（良心 +20，存款 +$15）。";
+            "🍬 【蝴蝶效应来信】Day 2 被你善意放过一马的博七延毕生 #404 顺利通过了毕业答辩！他寄来了一盒喜糖和 $15 咖啡礼金，感谢你救了他的家庭（良心 +20，存款 +$15）。";
         } else if (keys[b] === "wangBacklash") {
           bText =
-            "💣 【蝴蝶效应爆雷】糟了！Day 3 你迫于压力放行的王教授“左右镜像对称火山图”被网友捅上了热搜，本刊被迫发撤稿声明，期刊 IF 暴跌 -1.3！";
+            "💣 【蝴蝶效应爆雷】糟了！Day 3 你迫于压力放行的创刊大牛教授“左右镜像对称火山图”被网友捅上了热搜，本刊被迫发撤稿声明，期刊 IF 暴跌 -1.3！";
         }
         if (bText) {
           bfHtml +=
@@ -921,7 +925,7 @@ window.PapersGame = window.PapersGame || {};
           window.alert(
             isEn()
               ? "Not enough cash ($3 needed for single-paper translation API fee)!"
-              : "存款不足 $3，付不起单篇机翻流量费啦！（审对两篇后去【🛒装备】买 $35 知云沉浸式翻译 VIP 即可永久免费自动翻译！）"
+              : "存款不足 $3，付不起单篇机翻流量费啦！（审对两篇后去【装备】买 $35 沉浸式文献翻译 VIP 即可永久免费自动翻译！）"
           );
         }
         return;

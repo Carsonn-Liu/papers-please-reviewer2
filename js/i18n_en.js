@@ -13,14 +13,14 @@ window.PapersGame.I18N_EN = {
     appTitle: "Papers, Please! (Reviewer #2 Edition) — Bioinfo Peer-Review Border Control",
     dayEndless: function (streak) { return "Endless · Streak " + streak; },
     dayCampaign: function (d, maxD, p, maxP) { return "Day " + d + "/" + maxD + " · MS " + p + "/" + maxP; },
-    btnRules: "📜Rules",
-    btnShop: "🛒Shop",
-    btnPoster: "📸Card",
-    btnCtrlA: "🔦Select",
-    btnCtrlAAlert: "🔦Select⚠️",
-    btnPing: "🔗Ping",
-    brandTranslatedVip: "📖 Zhiyun VIP Chinese View (Tap top bar for Original)",
-    brandTranslatedSingle: "📖 Machine-Translated ZH (-$3 · Buy VIP in Shop)",
+    btnRules: "Rules",
+    btnShop: "Shop",
+    btnPoster: "Card",
+    btnCtrlA: "Reveal",
+    btnCtrlAAlert: "Reveal!",
+    btnPing: "Verify",
+    brandTranslatedVip: "VIP Chinese View (Tap top bar for Original)",
+    brandTranslatedSingle: "Machine-Translated ZH (-$3 · Buy VIP in Shop)",
     btnDaySummaryShop: "🛒 Visit Desk Gadget Shop",
     btnBackReceipt: "← Back to End-of-Day Receipt",
     tooltips: {
@@ -29,19 +29,19 @@ window.PapersGame.I18N_EN = {
       hudMorale: "Academic Integrity",
       btnLang: "Toggle UI language only (independent from paper translator)",
       btnTransMs: "Translate English SCI manuscript to Chinese ($3/paper, or free with VIP in Shop)",
-      btnCtrlA: "Select-All highlight: expose hidden 1pt white text",
-      btnPing: "Ping code repository & suggested reviewer email",
+      btnCtrlA: "Reveal hidden text: highlight 1pt white-on-white confessions",
+      btnPing: "Verify links: check code repository URLs and suggested reviewer emails",
       ruleTicker: "Click to open full rubric"
     },
-    rulePrefix: "📜 Today's Rubric: ",
+    rulePrefix: "Today's Rubric: ",
     specialTag: " ★Special",
     hintLocked: function (fieldLabel) {
       return "🔍 Flagged [" + fieldLabel + "] as hard evidence! Stamp REJECT for Sharp Bonus";
     },
-    hintIdle: "💡 Tap any suspicious section or plot above to circle evidence, then slam a stamp!",
-    btnRejectMain: "🟥 DESK REJECT",
+    hintIdle: "Tap any suspicious section or plot above to circle evidence, then slam a stamp!",
+    btnRejectMain: "DESK REJECT",
     btnRejectSub: "Trash flawed / fraudulent MS",
-    btnAcceptMain: "🟩 PASS / ACCEPT",
+    btnAcceptMain: "PASS / ACCEPT",
     btnAcceptSub: "Approve rigorous science",
     fieldLabels: {
       abstract: "Abstract",
@@ -148,9 +148,9 @@ window.PapersGame.I18N_EN = {
     },
     {
       day: 5,
-      shortTip: "Day 5+: Use [🔦Select] for 1pt white text & [🔗Ping] for C-drive paths / fake reviewer emails!",
+      shortTip: "Day 5+: Use [Reveal] for 1pt white text & [Verify] for C-drive paths / fake reviewer emails!",
       ruleTitle: "Day 5 Rubric: Reproducibility, Hidden White Text & Peer-Review Rings",
-      detail: "1. Tap [🔗Ping] to catch local Desktop paths, 'upon reasonable request' stonewalling, root-wiping scripts, unpinned 'updated last Tuesday' environments, and burner emails reviewing their own paper!\n2. Tap [🔦Select] to expose hidden 1pt white text, plus 68x cement self-citations!"
+      detail: "1. Tap [Verify] to catch local Desktop paths, 'upon reasonable request' stonewalling, root-wiping scripts, unpinned 'updated last Tuesday' environments, and burner emails reviewing their own paper!\n2. Tap [Reveal] to expose hidden 1pt white text, plus 68x cement self-citations!"
     },
     {
       day: 6,
@@ -168,7 +168,7 @@ window.PapersGame.I18N_EN = {
 
   DESK_SHOP: {
     translator_vip: {
-      name: "📖 Zhiyun Sci-Translator VIP Plugin",
+      name: "📖 Sci-Translator VIP Plugin",
       desc: "Waives the $3/paper translation API fee! Unlocks unlimited 1-click Chinese translation notes on every English SCI paper with auto-translate memory!"
     },
     espresso_pro: {
@@ -176,12 +176,12 @@ window.PapersGame.I18N_EN = {
       desc: "Cuts daily coffee & rent bill by -$8/day (from $25 to $17), and restores +3 extra Integrity on every Sharp Reject."
     },
     auto_ping_bot: {
-      name: "🤖 Auto-Ping Repo Crawler",
-      desc: "Automatically runs [🔗Ping] on every incoming paper for free—exposing local C-drive paths & fake reviewer emails instantly!"
+      name: "🤖 Auto-Verify Repo Crawler",
+      desc: "Automatically runs [Verify] on every incoming paper for free—exposing local C-drive paths & fake reviewer emails instantly!"
     },
     uv_glasses: {
       name: "🕶️ Polarized UV Sleuth Glasses",
-      desc: "Flashes a purple [🔦Select⚠️] alert whenever a manuscript hides 1pt white-on-white text!"
+      desc: "Flashes a purple [Reveal!] alert whenever a manuscript hides 1pt white-on-white text!"
     },
     stat_bible: {
       name: "📕 Statistical Bullshit Red Book",
@@ -195,11 +195,11 @@ window.PapersGame.I18N_EN = {
 
   ACHIEVEMENTS: {
     first_blood: { name: "First Red Ink", desc: "Circle the exact fatal flaw and desk-reject a bad paper for the first time" },
-    cat_friend: { name: "Feline Co-Author Fan", desc: "Approve Dr. Meow Willard's rock-solid T2T algorithm on Day 1" },
-    mercy_heart: { name: "Candle in PhD Winter", desc: "Spare Year-7 PhD Xiaolin and receive his graduation wedding candies on Day 5" },
-    anti_tyrant: { name: "Bigwig Slayer", desc: "Defy the Editor-in-Chief and desk-reject Prof. Wang's mirrored volcano plot" },
+    cat_friend: { name: "Feline Co-Author Fan", desc: "Approve Dr. Meow Whiskers' rock-solid T2T algorithm on Day 1" },
+    mercy_heart: { name: "Candle in PhD Winter", desc: "Spare Year-7 PhD #404 and receive his graduation wedding candies on Day 5" },
+    anti_tyrant: { name: "Bigwig Slayer", desc: "Defy the Editor-in-Chief and desk-reject Prof. Bigshot's mirrored volcano plot" },
     revenge_pi: { name: "Sweet Academic Revenge", desc: "Desk-reject your toxic ex-advisor's data-leakage paper on Day 6" },
-    true_science: { name: "Truth Over Bribes", desc: "Refuse the $90 pharma hush money on Day 7 and publish Dr. Mei Lin's replication" },
+    true_science: { name: "Truth Over Bribes", desc: "Refuse the $90 pharma hush money on Day 7 and publish Dr. M. Null's replication" },
     rebuttal_king: { name: "Savage Reviewer #2", desc: "Win 3 Author Rebuttal appeal duels with devastating technical clapbacks" },
     streak_12: { name: "Human PubPeer Pipeline", desc: "Judge 12 consecutive manuscripts without a single mistake" },
     codex_20: { name: "Image Forensics Sleuth", desc: "Unlock 20+ real-world academic & bioinformatics memes in the Codex" },
@@ -226,7 +226,7 @@ window.PapersGame.I18N_EN = {
       excuse: "\"Yes, all cancer samples were sequenced Tuesday and all controls Friday after the server-room blackout, but the blackout's electromagnetic pulse simulated tumor hypoxia—so Harmony batch correction is unnecessary!\"",
       options: [
         {
-          text: "\"By that logic, unplugging the NovaSeq power cord cures cancer. Re-sequence multiplexed lanes—Desk Reject upheld!\"",
+          text: "\"By that logic, unplugging the sequencer power cord cures cancer. Re-sequence multiplexed lanes—Desk Reject upheld!\"",
           feedback: "Clinical hit! They slunk back to re-run proper multiplexed controls!"
         },
         {
@@ -287,7 +287,7 @@ window.PapersGame.I18N_EN = {
         },
         {
           text: "\"Golden hands do exist in molecular biology! Apologies for doubting you.\"",
-          feedback: "Dr. Bik posted 14 colored boxes on PubPeer exposing the splice that evening!"
+          feedback: "Image sleuths posted 14 colored boxes on PubPeer exposing the splice that evening!"
         }
       ]
     },
@@ -324,17 +324,17 @@ window.PapersGame.I18N_EN = {
   MEME_CODEX: {
     ai_as_llm: { name: "Chatbot Polite Greeting", origin: "Real papers published with 'Certainly! Here is a polished academic abstract...' left at line 1." },
     ai_regenerate: { name: "Regenerate Response Button", origin: "28+ real papers flagged on PubPeer for pasting the '[Regenerate response]' web UI button into the body." },
-    crappy_gabor: { name: "Forgotten Co-Author Roast", origin: "Tribute to the real Ethology paper published with '(should we cite the crappy Gabor paper here?)' left in print." },
+    crappy_gabor: { name: "Forgotten Co-Author Roast", origin: "Inspired by a real paper published with '(should we cite that crappy rival paper here?)' left in print." },
     bro_trust_me: { name: "Citation: Bro Trust Me", origin: "Real thesis blooper where a placeholder '[Ref: Bro trust me]' survived every proofread into final publication." },
     predatory_spam: { name: "Unsubscribe Loop Methods", origin: "Tribute to the sting paper repeating 'Get me off your mailing list' hundreds of times—accepted by a predatory journal." },
     tortured_phrases: { name: "Arbitrary Jungle Spinner", origin: "Real paper-mill 'Tortured Phrases' replacing Random Forest with 'Arbitrary Jungle' and Big Data with 'Colossal Information'." },
-    croquet_co_first: { name: "17 Co-Firsts & French City Author", origin: "Combines Animal Ecology's 25-game croquet authorship footnote with a Hindawi paper listing the city 'Clermont-Ferrand' as an author." },
+    croquet_co_first: { name: "17 Co-Firsts & French City Author", origin: "Combines a real paper deciding co-first order by a 25-game match with a retracted paper listing a French city name as an author." },
     wetlab_mouth_pipette: { name: "Mouth-Pipetting Phenol", origin: "Methods confessing an eager first-year student mouth-pipetted 20 mL of concentrated phenol-chloroform without a hood." },
     table1_pregnant_men: { name: "Time-Travel Clinical Table 1", origin: "Table 1 disaster: Mean age 42 ± 98 yrs, 100% male cohort of whom 48.3% are in third-trimester pregnancy." },
     bar_neg_err: { name: "Schrödinger's 1.5 Mice", origin: "Error bars plunging to -45% survival, 148% viability in treated cells, and sample size n = 1.5 mice." },
     pie_193pct: { name: "193% Immune Pie Chart", origin: "Three immune cell pie slices summing to 193%—each T cell working three full-time jobs." },
     venn_zero_hub: { name: "Zero-Overlap Hub Signature", origin: "3-omics Venn diagram with a big '0' in the center intersection while claiming 'highly concordant core hub targets'." },
-    p_value_poetry: { name: "Brink-of-Significance Poet", origin: "From Matthew Hankins' 505 real ways authors spin p > 0.05, like 'teetering heroically on the brink of significance'." },
+    p_value_poetry: { name: "Brink-of-Significance Poet", origin: "Inspired by over 500 documented ways authors spin p > 0.05, like 'teetering heroically on the brink of significance'." },
     dead_salmon_fdr: { name: "Dead Salmon Unadjusted P", origin: "Ig Nobel classic: testing 24,800 features with zero FDR correction finds 800 active pathways in a frozen supermarket salmon." },
     pseudoreplication_n1: { name: "1 Mouse × 30 Technical Reps", origin: "Measuring the exact same tube of blood from 1 mouse 30 times in one afternoon and calling it n = 30 independent animals." },
     pca_2pts_ellipse: { name: "2-Point 95% Confidence Ellipse", origin: "Drawing giant 95% confidence ellipses around n = 2 dots per group after manually crossing out the 3rd outlier dot." },
@@ -343,8 +343,8 @@ window.PapersGame.I18N_EN = {
     umap_batch: { name: "Friday Blackout UMAP Batch", origin: "Two crisp scRNA clusters: 100% of cases sequenced Tuesday, 100% of controls sequenced Friday after a server blackout." },
     umap_dinosaur: { name: "UMAP T-Rex Pareidolia", origin: "Tuning UMAP min_dist until cells resemble a dinosaur and publishing 'Jurassic atavistic tumor evolution'." },
     km_spaghetti: { name: "Resurrection Spaghetti KM", origin: "Survival curves crossing 6 times and trending upward at month 40 (patients rising from the grave) with p = 1e-14." },
-    wb_clone: { name: "8-Clone Western Blot", origin: "Tribute to Elisabeth Bik: 8 identical crooked bands with cloned dust specks plus a bright white splice rectangle." },
-    heatmap_ms_paint: { name: "Diagonal r=1.00 Breakthrough", origin: "Celebrating main-diagonal self-correlation (Gene A vs Gene A = 1.00) under a freehand MS-Paint wavy dendrogram." },
+    wb_clone: { name: "8-Clone Western Blot", origin: "Inspired by classic image-forensics catches: 8 identical crooked bands with cloned dust specks plus a bright white splice rectangle." },
+    heatmap_ms_paint: { name: "Diagonal r=1.00 Breakthrough", origin: "Celebrating main-diagonal self-correlation (Gene A vs Gene A = 1.00) under a freehand Paint wavy dendrogram." },
     gwas_stratification: { name: "λ=14.8 Skyscraper Manhattan", origin: "Comparing local hospital cases to public Nordic controls with zero ancestry PCs—lighting up all 22 chromosomes." },
     excel_gene_date: { name: "01-Mar Excel Gene Massacre", origin: "Excel auto-converting MARCH1 and SEPT2 into '01-Mar' and '02-Sep', inspiring a 'seasonal calendar pathway' hypothesis." },
     wrong_genome: { name: "Human Reads on Zebrafish", origin: "Aligning human cortex RNA-seq to Danio_rerio.GRCz11.fa copied from a former labmate's zebrafish script." },
@@ -354,7 +354,7 @@ window.PapersGame.I18N_EN = {
     prostate_no_chry: { name: "0x chrY Prostate Cohort", origin: "Prostate cancer paper where 100% of samples express high XIST and zero chrY—scraper downloaded an ovarian dataset!" },
     crispr_12bp_nuke: { name: "12-nt Poly-T Genome Shredder", origin: "Using a 12-nt 'TTTTTTTTTTTT' CRISPR guide that shreds 19 chromosomes and calling cell death 'targeted lethality'." },
     cat_walked_fasta: { name: "Tabby-Typed ASDFGHJKL Motif", origin: "Lab tabby napped on an unlocked mechanical keyboard for 40 minutes, producing 'ultra-conserved motif ASDFGHJKL'." },
-    ai_rat_pathway: { name: "Midjourney 'testtomcels' Plot", origin: "Tribute to the infamous 2024 retracted AI signaling figure filled with 'iollotte sserotgomar' and 'testtomcels'." },
+    ai_rat_pathway: { name: "AI-Generated 'testtomcels' Plot", origin: "Tribute to the infamous 2024 retracted AI signaling figure filled with 'iollotte sserotgomar' and 'testtomcels'." },
     code_404_local: { name: "Local C-Drive Open Source", origin: "Code Availability proudly pointing to 'MyPC/Desktop/New_Folder(3)/final_REAL_v9.R'." },
     reasonable_request: { name: "Upon Reasonable Ghosting", origin: "Empirical studies show >93% of 'available upon reasonable request' statements never share data ('hard drive flooded')." },
     fake_self_reviewer: { name: "Burner-Email Self-Reviewer", origin: "Real peer-review ring tactic: nominating a 'Nobel Laureate' using a fresh personal email tied to the first author's phone." },
@@ -363,7 +363,7 @@ window.PapersGame.I18N_EN = {
     citation_cement_68: { name: "68× Portland Cement Self-Cites", origin: "68 of 70 references cite the PI's own papers, including 'Freeze-thaw durability of Portland cement' in an oncology study." },
     reviewer_placeholder_cite: { name: "Insert-Reviewer-Bribe-Here", origin: "Forgotten template bracket: '[TODO: insert whichever paper Reviewer #2 forces us to cite after Round 1]'." },
     docker_latest_chaos: { name: "'Updated Last Tuesday' Env", origin: "Methods listing 'R (some version on login02), Seurat (updated Tuesday)'—re-running explodes 8 clusters into 47." },
-    white_font_prompt: { name: "1pt White-on-White Confession", origin: "Hidden 1pt white text confessing Replicate #3 was fabricated at a boba shop—only visible via Select-All highlight." },
+    white_font_prompt: { name: "1pt White-on-White Confession", origin: "Hidden 1pt white text confessing Replicate #3 was fabricated at a boba shop—only visible via [Reveal]." },
     roc_data_leak: { name: "Ward-ID AUROC = 1.0000 Leak", origin: "Selecting DEGs across the full dataset before splitting and feeding Oncology_Ward_ID as Feature #1." },
     overfit_n3_7b: { name: "n = 3 Patients on 7B Model", origin: "Fine-tuning a 7B foundation model on 3 patients (100% train acc; external cohort: 'will recruit next semester')." },
     seed_8848_alchemy: { name: "10,000-Seed Cherry-Picker", origin: "Mean test AUC is 0.51 across 10,000 seeds, so authors report only seed=8848 (AUC=0.93) as a universal constant." }
@@ -377,7 +377,7 @@ window.PapersGame.I18N_EN = {
       roast: "Copied the literal '[Regenerate response] [Copy text]' web UI buttons straight into the manuscript!"
     },
     crappy_gabor: {
-      content: "Our clustering outperforms prior heuristics (Note to co-author: should we cite that crappy old paper from Zhang's group to pad refs? Delete before submitting!).",
+      content: "Our clustering outperforms prior heuristics (Note to co-author: should we cite that crappy old paper from that rival lab to pad refs? Delete before submitting!).",
       roast: "Forgot to delete the internal bracketed roast trashing a rival lab! Saved you from a conference fistfight—rejected!"
     },
     tortured_phrases: {
@@ -385,7 +385,7 @@ window.PapersGame.I18N_EN = {
       roast: "Synonym-spinner 'Tortured Phrases' Alert: calling Random Forest an 'Arbitrary Jungle' and Cloud Computing 'Foggy Arithmetic'!"
     },
     croquet_co_first: {
-      content: "Author note: Authors #1–#17† are all co-first authors (order decided by rock-paper-scissors), and Author #3 'Clermont-Ferrand' is a pasted French city name.",
+      content: "Author note: Authors #1–#17† are all co-first authors (order decided by rock-paper-scissors), and Author #3 'Smallville-sur-Mer' is a pasted French city name.",
       roast: "17 co-first authors on a 4-page brief communication, and Author #3 is literally a municipality in France!"
     },
     bro_trust_me: {
@@ -444,7 +444,7 @@ window.PapersGame.I18N_EN = {
       roast: "All 8 Western blot bands share the exact same crooked hook and top-right dust speck, plus an obvious white Photoshop patch box!"
     },
     heatmap_ms_paint: {
-      roast: "Pointing an arrow at the heatmap main diagonal (each gene with itself, r = 1.00) as a 'breakthrough' under an MS-Paint freehand tree!"
+      roast: "Pointing an arrow at the heatmap main diagonal (each gene with itself, r = 1.00) as a 'breakthrough' under a freehand Paint tree!"
     },
     gwas_stratification: {
       roast: "Unadjusted GWAS comparing East Asian hospital cases to Nordic public controls (λ_GC = 14.8)—every chromosome lit up like fireworks!"
@@ -511,8 +511,8 @@ window.PapersGame.I18N_EN = {
       roast: "Forgot to fill in the '[insert whichever paper Reviewer #2 forces us to cite]' pandering placeholder before submission!"
     },
     white_font_prompt: {
-      hiddenPromptText: "[1pt White Text Memo: Replicate #3 failed so I made up the numbers at a boba shop last night—bet the editor never hits Select-All lol]",
-      roast: "Busted via Select-All! Caught a 1pt white-on-white confession admitting Replicate #3 was fabricated at a boba shop!"
+      hiddenPromptText: "[1pt White Text Memo: Replicate #3 failed so I made up the numbers at a boba shop last night—bet the editor never hits Reveal lol]",
+      roast: "Busted via Reveal! Caught a 1pt white-on-white confession admitting Replicate #3 was fabricated at a boba shop!"
     },
     roc_data_leak: {
       roast: "Selected DEGs on all 500 samples before splitting AND used Inpatient_Ward_Code as Feature #1 to get a right-angle AUROC = 1.0000!"
@@ -533,14 +533,14 @@ window.PapersGame.I18N_EN = {
 
   STORY_PAPERS: {
     1: {
-      authors: "J. Hetherington & Dr. Meow Willard (2nd author is the 1st author's office tabby cat)",
+      authors: "A. Purrson & Dr. Meow Whiskers (2nd author is the 1st author's office tabby cat)",
       pingMsg: "200 OK · Elegant code, includes paw-print checksum signed by Dr. Meow",
-      stickyNote: "🐱 Author's Honest Note (Tribute to 1975 physics legend F.D.C. Willard): \"Dear Editor, I wrote this alone but realized I typed 'we' 300 times. Too lazy to replace 'we' with 'I', so I added my office mouse-hunting tabby cat Willard as 2nd author. The T2T algorithm & benchmarks are 100% rigorous!\"",
-      onAcceptMsg: "Charmed by the geeky honesty, you stamped PASS! Dr. Meow Willard became the first tabby cat in bioinformatics with an H-index, going viral across Academic Twitter!",
+      stickyNote: "🐱 Author's Honest Note (Tribute to the 1975 cat co-author physics legend): \"Dear Editor, I wrote this alone but realized I typed 'we' 300 times. Too lazy to replace 'we' with 'I', so I added my office mouse-hunting tabby cat Whiskers as 2nd author. The T2T algorithm & benchmarks are 100% rigorous!\"",
+      onAcceptMsg: "Charmed by the geeky honesty, you stamped PASS! Dr. Meow Whiskers became the first tabby cat in bioinformatics with an H-index, going viral across Academic Twitter!",
       onRejectMsg: "By strict authorship policy, you made him global-replace 300 'we's to 'I' and remove the cat. Technically compliant, though science lost a legendary footnote."
     },
     2: {
-      authors: "Xiao-Lin Zhang (7th-Year PhD Candidate · Semester 14)",
+      authors: "PhD Candidate #404 (7th-Year PhD · Semester 14)",
       stats: "Primary comparison p = 0.058 — 'showing a borderline trend toward significance (ran out of grant funds for a 4th sequencing lane).'",
       pingMsg: "200 OK · Immaculate comments written at 3 AM",
       stickyNote: "📝 Handwritten note clipped to MS: \"Dear Editor, please have mercy... I'm in Year 7 of my PhD, my baby is due next month, and my PI swore if this paper gets desk-rejected he'll cut my stipend and expel me. Every read is 100% honest—it just landed at p = 0.058...\"",
@@ -548,9 +548,9 @@ window.PapersGame.I18N_EN = {
       onRejectMsg: "You enforced the α = 0.05 rule and stamped DESK REJECT. Management praised your rigor (+$15), yet that crumpled note haunted you all evening."
     },
     3: {
-      authors: "Prof. Bigshot Wang (Founding Editorial Board Member & Keynote Sponsor)",
+      authors: "Prof. V. Bigshot (Founding Editorial Board Member & Keynote Sponsor)",
       pingMsg: "200 OK · Empty repo initialized 10 minutes ago",
-      stickyNote: "💼 DM from Editor-in-Chief: \"Ahem, Prof. Wang's lab is sponsoring our journal's annual gala. Who cares if his Volcano Plot looks a bit symmetrical? Green-light it and Finance will wire you a +$45 bonus tonight!\"",
+      stickyNote: "💼 DM from Editor-in-Chief: \"Ahem, Prof. Bigshot's lab is sponsoring our journal's annual gala. Who cares if his Volcano Plot looks a bit symmetrical? Green-light it and Finance will wire you a +$45 bonus tonight!\"",
       onAcceptMsg: "You caved and stamped PASS—$45 hit your account instantly! Yet that mirror-image volcano plot gnaws at your conscience (and PubPeer never sleeps)...",
       onRejectMsg: "You circled the mirrored volcano plot and desk-rejected the bigwig! The Chief threatened to dock your pay in fury, while junior editors secretly cheered in the group chat!"
     },
@@ -558,16 +558,16 @@ window.PapersGame.I18N_EN = {
       authors: "Anon Sleuth Lab (Undercover Sting Submission by Image Forensics Detective)",
       pingMsg: "200 OK · Valid archive",
       stickyNote: "🕵️ Industry Rumor: Word on PubPeer is that a famous image-forensics sleuth is submitting undercover 'AI gibberish pathway' sting papers to test which bioinfo journals rubber-stamp manuscripts without looking at figures...",
-      onAcceptMsg: "Disaster! It WAS an undercover sting! You approved a Midjourney pathway full of 'testtomcels' gibberish—Retraction Watch headlined your journal the next morning (IF -1.8)!",
+      onAcceptMsg: "Disaster! It WAS an undercover sting! You approved an AI-generated pathway full of 'testtomcels' gibberish—Retraction Watch headlined your journal the next morning (IF -1.8)!",
       onRejectMsg: "Nailed it! You spotted the 'testtomcels' AI gibberish immediately! The forensics sleuth praised your journal's exemplary rigor online—Journal IF surged +1.2!"
     },
     5: {
       authors: "Dr. Ghostwriter (VIP Bulk Paper-Mill Concierge)",
       hiddenPromptText: "[1pt White Watermark: Bulk TCGA Template Package #9527 · Do NOT remove hidden watermark until client pays final balance]",
       pingMsg: "200 OK · Cookie-cutter template repository",
-      stickyNote: "🧧 Encrypted DM: \"Hey Editor, we scrubbed every surface metric squeaky clean (just don't click Select-All up top). Stamp PASS and we'll transfer a $65 'consulting fee' right now!\"",
+      stickyNote: "🧧 Encrypted DM: \"Hey Editor, we scrubbed every surface metric squeaky clean (just don't click [Reveal] up top). Stamp PASS and we'll transfer a $65 'consulting fee' right now!\"",
       onAcceptMsg: "You pocketed the $65 paper-mill bribe and let the watermarked template paper slide. Wallet fat, academic soul plummeting...",
-      onRejectMsg: "You hit Select-All, exposed the 1pt white paper-mill watermark, and blacklisted their IP range! Journal credibility soared!"
+      onRejectMsg: "You hit [Reveal], exposed the 1pt white paper-mill watermark, and blacklisted their IP range! Journal credibility soared!"
     },
     6: {
       authors: "Prof. Bossy-PI (Your Toxic Master's Ex-Advisor Who Stole Your 1st Authorship)",
@@ -578,23 +578,23 @@ window.PapersGame.I18N_EN = {
       onRejectMsg: "SWEET REVENGE!! You attached a blistering 3,000-word textbook breakdown of his Ward-ID data leakage and slammed a crimson DESK REJECT onto his paper! Pure catharsis!"
     },
     7: {
-      authors: "Dr. Mei Lin (Junior Assistant Prof · Double-Blind Replication Study)",
+      authors: "Dr. M. Null (Junior Assistant Prof · Double-Blind Replication Study)",
       pingMsg: "200 OK · Raw FASTQ, Singularity image & checksums 100% reproducible!",
-      stickyNote: "⚠️ Urgent Call from Editor-in-Chief: \"Mei Lin's replication is bulletproof—zero flaws. Problem is, Target-Z is our #1 pharma advertiser's cash cow! Make up an excuse to desk-reject her and take a $90 hush bonus!\"",
+      stickyNote: "⚠️ Urgent Call from Editor-in-Chief: \"Dr. Null's replication is bulletproof—zero flaws. Problem is, Target-Z is our #1 pharma advertiser's cash cow! Make up an excuse to desk-reject her and take a $90 hush bonus!\"",
       onAcceptMsg: "Defying both the Chief and pharma sponsors, you slammed a green ACCEPT stamp! This landmark replication saved thousands of patients from a bogus trial—Journal IF +1.8!",
       onRejectMsg: "You took the $90 hush money and buried a flawless replication under 'insufficient conceptual advance'. Walking home, you realized you became everything you once hated."
     }
   },
 
   BUTTERFLY: {
-    xiaolinCandy: "🍬 [Butterfly Effect] Xiaolin—the Year-7 PhD you spared on Day 2—passed his thesis defense! He mailed wedding/baby candies and a $15 coffee card thanking you for saving his family (Integrity +20, Cash +$15).",
-    wangBacklash: "💣 [PubPeer Backlash] Uh-oh! Prof. Wang's mirrored volcano plot that you waved through on Day 3 went viral on PubPeer! Your journal had to issue a humiliating retraction (Journal IF -1.3)!"
+    xiaolinCandy: "🍬 [Butterfly Effect] PhD #404—the Year-7 candidate you spared on Day 2—passed his thesis defense! He mailed wedding/baby candies and a $15 coffee card thanking you for saving his family (Integrity +20, Cash +$15).",
+    wangBacklash: "💣 [PubPeer Backlash] Uh-oh! Prof. Bigshot's mirrored volcano plot that you waved through on Day 3 went viral on PubPeer! Your journal had to issue a humiliating retraction (Journal IF -1.3)!"
   },
 
   ENDINGS: {
     delisted: {
       title: "📉 Ending: Delisted from SCI — Editorial Desk Dissolved",
-      body: "After waving through too many AI gibberish pathways and blackout batch effects, Clarivate officially delisted your journal from SCI. On the bright side, a predatory mega-publisher just offered you Chief Editor!"
+      body: "After waving through too many AI gibberish pathways and blackout batch effects, the SCI indexing board officially delisted your journal. On the bright side, a predatory mega-publisher just offered you Chief Editor!"
     },
     bankrupt: {
       title: "🍜 Ending: Noble & Broke — Campus Lemon-Tea Vendor",
@@ -606,7 +606,7 @@ window.PapersGame.I18N_EN = {
     },
     corrupt_mogul: {
       title: "🕶️ Dark-Humor Ending: Wealthy Special-Issue Tycoon",
-      body: "You survived all 7 days with a fat bank account by looking the other way for bigwigs and paper mills. Six months later you launched 'Frontiers in Marginal Significance (p = 0.09)' and bought a yacht."
+      body: "You survived all 7 days with a fat bank account by looking the other way for bigwigs and paper mills. Six months later you launched 'Journal of Marginal Significance (p = 0.09)' and bought a yacht."
     },
     robin_hood: {
       title: "🎓 Warm Ending: Gentle Watchman in the Academic Winter",
@@ -615,7 +615,7 @@ window.PapersGame.I18N_EN = {
   },
 
   POSTER: {
-    masthead: "NATURE BIOINFO BORDER CONTROL · REVIEWER #2 CREDENTIAL",
+    masthead: "ANNALS OF BIOINFO BORDER CONTROL · REVIEWER #2 CREDENTIAL",
     handlePrefix: "Reviewer Handle: ",
     modeEndless: "Endless Sleuth Mode",
     modeCampaign: function (d, m) { return "7-Day Campaign (Day " + d + "/" + m + ")"; },
@@ -643,7 +643,7 @@ window.PapersGame.I18N_EN = {
     personas: {
       delisted: {
         title: "SCI-Delisted Rubber Stamper",
-        quote: "\"If I stamp PASS with my eyes closed, no PhD ever graduates late—and Clarivate can't hurt my feelings.\""
+        quote: "\"If I stamp PASS with my eyes closed, no PhD ever graduates late—and the SCI index can't hurt my feelings.\""
       },
       bankrupt: {
         title: "Broke & Noble Lemon-Tea Vendor",
