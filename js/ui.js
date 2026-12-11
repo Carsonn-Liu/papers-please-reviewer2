@@ -1,0 +1,1092 @@
+/* ==========================================================================
+   《Papers, Please! 请出示论文》
+   手机竖屏一屏交互层 v6 — UI 语言与稿件文献翻译器彻底独立 + 商店翻译 VIP (js/ui.js)
+   ========================================================================== */
+
+window.PapersGame = window.PapersGame || {};
+
+(function () {
+  var DATA = window.PapersGame.DATA;
+  var Plots = window.PapersGame.Plots;
+  var Poster = window.PapersGame.Poster;
+  var Engine = window.PapersGame.Engine;
+
+  var state = Engine.loadGame();
+  var activeDrawer = null; // null | "rules" | "shop" | "codex" | "achievements" | "poster"
+  var latestPosterUrl = "";
+  var stampAnimTimer = null;
+
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  function EN() {
+    return window.PapersGame.I18N_EN;
+  }
+
+  function isEn() {
+    return Engine.isEn(state) && !!EN();
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function countUnlockedCodex() {
+    var cnt = 0;
+    for (var k in state.unlockedCodex) {
+      if (state.unlockedCodex[k] && DATA.MEME_CODEX[k]) cnt++;
+    }
+    return cnt;
+  }
+
+  function totalCodexCount() {
+    return Object.keys(DATA.MEME_CODEX).length;
+  }
+
+  function countUnlockedAchievements() {
+    var cnt = 0;
+    if (!state.achievements) return 0;
+    for (var i = 0; i < DATA.ACHIEVEMENTS.length; i++) {
+      if (state.achievements[DATA.ACHIEVEMENTS[i].id]) cnt++;
+    }
+    return cnt;
+  }
+
+  function getRuleObj(dayZeroIdx) {
+    if (isEn() && EN().DAILY_RULES[dayZeroIdx]) {
+      return EN().DAILY_RULES[dayZeroIdx];
+    }
+    return DATA.DAILY_RULES[dayZeroIdx];
+  }
+
+  function renderHud() {
+    var en = isEn();
+    var U = en ? EN().UI : null;
+
+    document.documentElement.lang = en ? "en" : "zh-CN";
+    document.title = en ? U.appTitle : "Papers, Please! 请出示论文 (Reviewer #2 Edition)";
+    $("app-shell").classList.toggle("lang-en", en);
+
+    // 顶栏按钮明确标注仅切换 UI 语言，与下方稿件翻译器完全独立
+    $("btn-lang").textContent = en ? "🌐 UI:EN" : "🌐 UI:中";
+
+    if (state.mode === "endless") {
+      $("day-badge").textContent = en ? U.dayEndless(state.streak) : "无尽 · 连对 " + state.streak;
+    } else {
+      $("day-badge").textContent = en
+        ? U.dayCampaign(state.day, DATA.MAX_DAYS, state.paperIndexInDay, DATA.PAPERS_PER_DAY)
+        : "Day " + state.day + "/" + DATA.MAX_DAYS + " · 稿 " + state.paperIndexInDay + "/" + DATA.PAPERS_PER_DAY;
+    }
+
+    $("hud-if").textContent = "📈 " + state.impactFactor.toFixed(1);
+    $("hud-money").textContent = "💰 " + Engine.formatCash(state.money);
+    $("hud-morale").textContent = "❤️ " + state.morale;
+
+    if (en && U.tooltips) {
+      $("hud-if").title = U.tooltips.hudIf;
+      $("hud-money").title = U.tooltips.hudMoney;
+      $("hud-morale").title = U.tooltips.hudMorale;
+      $("btn-lang").title = U.tooltips.btnLang;
+      $("btn-trans-ms").title = U.tooltips.btnTransMs;
+      $("btn-ctrl-a").title = U.tooltips.btnCtrlA;
+      $("btn-ping-link").title = U.tooltips.btnPing;
+      $("rule-ticker").title = U.tooltips.ruleTicker;
+    } else {
+      $("hud-if").title = "期刊影响因子 (IF)";
+      $("hud-money").title = "编辑部存款 / 审稿津贴";
+      $("hud-morale").title = "学术良心";
+      $("btn-lang").title = "仅切换操作界面语言 (UI Language)";
+      $("btn-trans-ms").title = "使用文献翻译器将英文 SCI 稿件译为中文（商店买 VIP 后永久免费自动译）";
+      $("btn-ctrl-a").title = "全选反白：揪出页缝1号白色隐形字";
+      $("btn-ping-link").title = "测试开源仓库与推荐审稿人邮箱";
+      $("rule-ticker").title = "点击展开完整红线手册";
+    }
+
+    $("btn-open-rules").textContent = en ? U.btnRules : "📜守则";
+    $("btn-open-shop").textContent = en ? U.btnShop : "🛒装备";
+    $("btn-open-codex").textContent = "🏆" + countUnlockedCodex() + "/" + totalCodexCount();
+    $("btn-open-poster").textContent = en ? U.btnPoster : "📸战绩";
+    $("btn-sound").textContent = state.muted ? "🔇" : "🔊";
+
+    var ruleIdx = state.mode === "endless" ? 6 : Math.min(6, state.day - 1);
+    var r = getRuleObj(ruleIdx);
+    $("rule-ticker").innerHTML =
+      "<strong>" + (en ? U.rulePrefix : "📜今日红线：") + "</strong>" + escapeHtml(r.shortTip);
+
+    // 1. 稿件翻译器按钮状态 (单篇 $3 临时机翻 vs 商店 $35 VIP 永久自动译)
+    var transBtn = $("btn-trans-ms");
+    var hasVip = Engine.hasShopItem(state, "translator_vip");
+    transBtn.classList.toggle("active", !!state.msTranslated);
+    if (hasVip) {
+      transBtn.textContent = state.msTranslated
+        ? en
+          ? "🈯VIP:ZH"
+          : "🈯VIP译中"
+        : en
+        ? "🈯VIP:ORIG"
+        : "🈯看英文";
+    } else if (state.currentPaperPaidTrans) {
+      transBtn.textContent = state.msTranslated
+        ? en
+          ? "🈯ZH:ON"
+          : "🈯译中/原"
+        : en
+        ? "🈯ZH:OFF"
+        : "🈯原/译中";
+    } else {
+      transBtn.textContent = en ? "🈯ZH($3)" : "🈯译稿$3";
+    }
+
+    // 2. 全选反白按钮
+    var ctrlBtn = $("btn-ctrl-a");
+    var hasUvAlert =
+      Engine.hasShopItem(state, "uv_glasses") &&
+      state.currentPaper &&
+      state.currentPaper.hasHiddenPrompt &&
+      !state.ctrlAActive;
+
+    ctrlBtn.classList.toggle("active", !!state.ctrlAActive);
+    ctrlBtn.classList.toggle("uv-alert", !!hasUvAlert);
+    ctrlBtn.textContent = hasUvAlert
+      ? en
+        ? U.btnCtrlAAlert
+        : "🔦反白⚠️"
+      : en
+      ? U.btnCtrlA
+      : "🔦反白";
+
+    // 3. 测链接按钮
+    var pingBtn = $("btn-ping-link");
+    pingBtn.classList.toggle("active", !!state.linkPinged);
+    pingBtn.textContent = en ? U.btnPing : "🔗测链";
+
+    // 底部双大印章文案
+    $("lbl-reject-main").textContent = en ? U.btnRejectMain : "🟥 桌拒 REJECT";
+    $("lbl-reject-sub").textContent = en ? U.btnRejectSub : "打回违规 / 水文";
+    $("lbl-accept-main").textContent = en ? U.btnAcceptMain : "🟩 放行 PASS";
+    $("lbl-accept-sub").textContent = en ? U.btnAcceptSub : "送审合规好文章";
+  }
+
+  function renderPaper() {
+    var rawP = state.currentPaper;
+    if (!rawP) return;
+    var en = isEn();
+    var U = en ? EN().UI : null;
+    var p = Engine.getLocalizedPaperView(state, rawP);
+    var hasVip = Engine.hasShopItem(state, "translator_vip");
+
+    var card = $("manuscript-paper");
+    card.classList.toggle("ctrl-a-mode", !!state.ctrlAActive);
+
+    // 刊头标注当前是英文原稿还是文献翻译器视图
+    var brandEl = $("paper-journal-brand");
+    if (state.msTranslated) {
+      brandEl.textContent = hasVip
+        ? en
+          ? U.brandTranslatedVip
+          : "🈯 知云沉浸式 VIP 中文译稿 (点顶栏可切英文原稿)"
+        : en
+        ? U.brandTranslatedSingle
+        : "🈯 临时机翻中文视图 (-$3 · 商店买VIP可永久自动译)";
+      brandEl.style.color = "#0b7285";
+    } else {
+      brandEl.textContent = "Nature Bioinfo Border Control · SCI Original";
+      brandEl.style.color = "#111";
+    }
+
+    $("paper-ms-id").textContent = p.msId + (p.isStory ? (en ? U.specialTag : " ★特殊投稿") : "");
+    $("paper-title").textContent = p.title;
+    $("paper-authors").textContent = p.authors;
+
+    var absTag = state.msTranslated ? "[摘要]" : "[Abstract]";
+    var methTag = state.msTranslated ? "[方法]" : "[Methods]";
+    var statTag = state.msTranslated ? "[统计]" : "[Stats]";
+    var codeTag = state.msTranslated ? "[开源]" : "[Code]";
+
+    var absHtml = '<span class="block-tag">' + absTag + '</span><span class="block-text">' + escapeHtml(p.abstract);
+    if (p.hasHiddenPrompt) {
+      absHtml += ' <span class="hidden-ai-prompt">' + escapeHtml(p.hiddenPromptText) + "</span>";
+    }
+    absHtml += "</span>";
+    $("block-abstract").innerHTML = absHtml;
+
+    $("block-methods").innerHTML =
+      '<span class="block-tag">' + methTag + '</span><span class="block-text">' + escapeHtml(p.methods) + "</span>";
+
+    // 图表内标注跟随稿件翻译器状态 p.plotLang！
+    $("block-figure").innerHTML = Plots.renderPlot(p.plotType, p.plotSeed, p.plotLang);
+
+    $("block-stats").innerHTML =
+      '<span class="block-tag">' + statTag + '</span><span class="block-text">' + escapeHtml(p.stats) + "</span>";
+
+    var pingHtml = "";
+    if (state.linkPinged) {
+      var cls = p.code.pingStatus === "ok" ? "ping-badge ping-ok" : "ping-badge ping-dead";
+      pingHtml = '<span class="' + cls + '">' + escapeHtml(p.code.pingMsg) + "</span>";
+    }
+    $("block-code").innerHTML =
+      '<span class="block-tag">' +
+      codeTag +
+      '</span><span class="block-text">' +
+      escapeHtml(p.code.text) +
+      "</span>" +
+      pingHtml;
+
+    var fields = ["abstract", "methods", "figure", "stats", "code"];
+    for (var i = 0; i < fields.length; i++) {
+      var f = fields[i];
+      $("block-" + f).classList.toggle("flagged", state.flaggedField === f);
+    }
+
+    var noteBox = $("sticky-note-box");
+    if (p.stickyNote) {
+      noteBox.classList.remove("hidden");
+      noteBox.textContent = p.stickyNote;
+    } else {
+      noteBox.classList.add("hidden");
+    }
+
+    var hintEl = $("evidence-hint");
+    if (state.flaggedField) {
+      var fLbl = Engine.fieldLabel(state, state.flaggedField);
+      hintEl.className = "evidence-hint locked";
+      hintEl.textContent = en
+        ? U.hintLocked(fLbl)
+        : "🔍 已圈出【" + fLbl + "】为可疑实锤！盖拒稿章触发精准打假奖金";
+    } else {
+      hintEl.className = "evidence-hint";
+      hintEl.textContent = en
+        ? U.hintIdle
+        : !state.msTranslated && !hasVip
+        ? "💡 英文吃力可点上方【🈯译稿$3】或去【🛒装备】买永久翻译插件；点有鬼段落再盖章拿高额奖金"
+        : "💡 大拇指直接点上方有鬼的段落或图表可圈出证据，再盖底部大印章";
+    }
+  }
+
+  function renderAchievementBanners(achIds) {
+    if (!achIds || !achIds.length) return "";
+    var en = isEn();
+    var U = en ? EN().UI : null;
+    var html = "";
+    for (var i = 0; i < achIds.length; i++) {
+      var a = Engine.getLocalizedAch(state, achIds[i]);
+      if (!a) continue;
+      html +=
+        '<div class="rule-list-item" style="border-left-color:#f59f00;margin-top:4px">' +
+        (en
+          ? "🏅 <strong>" + escapeHtml(U.newAchTitle(a.icon, a.name, a.desc).replace(/^🏅\s*/, "")) + "</strong>"
+          : "🏅 <strong>解锁荣誉勋章：" +
+            a.icon +
+            "【" +
+            escapeHtml(a.name) +
+            "】</strong> — " +
+            escapeHtml(a.desc)) +
+        "</div>";
+    }
+    return html;
+  }
+
+  function formatLastResultCopy(r) {
+    var en = isEn();
+    var U = en ? EN().UI : null;
+    var rawP = state.currentPaper;
+    var pView = Engine.getLocalizedPaperView(state, rawP);
+    var fld = rawP && rawP.flawField ? Engine.fieldLabel(state, rawP.flawField) : "";
+
+    if (r.outcomeKind === "story_accept" || r.outcomeKind === "story_reject") {
+      var isAcc = r.outcomeKind === "story_accept";
+      var msg = "";
+      if (en && rawP.storyDay && EN().STORY_PAPERS[rawP.storyDay]) {
+        var spEn = EN().STORY_PAPERS[rawP.storyDay];
+        msg = isAcc ? spEn.onAcceptMsg : spEn.onRejectMsg;
+      } else if (rawP.customOutcome) {
+        msg = isAcc ? rawP.customOutcome.onAccept.msg : rawP.customOutcome.onReject.msg;
+      }
+      return {
+        headline: en
+          ? isAcc
+            ? U.storyAcceptHeadline
+            : U.storyRejectHeadline
+          : isAcc
+          ? "🟩 已盖章放行（特殊投稿抉择）"
+          : "🟥 已盖章桌拒（特殊投稿抉择）",
+        detail: msg + (r.sharpBonus ? (en ? U.storySharpSuffix : "（🔍 精准圈出破绽额外奖励！）") : "")
+      };
+    }
+
+    if (r.outcomeKind === "clean_accept") {
+      return {
+        headline: en ? U.cleanAcceptHeadline : "✅ 慧眼识珠！扎实生信好文顺利送审",
+        detail: en ? U.cleanAcceptDetail : "方法严谨、图表真实、容器可复现。审稿费 +$14，期刊 IF 稳步上升！"
+      };
+    }
+    if (r.outcomeKind === "sharp_reject") {
+      return {
+        headline: en ? U.sharpRejectHeadline : "🎯 精准打假暴击！(Sharp Reviewer #2)",
+        detail:
+          pView.roast +
+          (en
+            ? U.sharpRejectSuffix(r.moneyDelta)
+            : "（准确锁定实锤，审稿费与打假奖金共 +$" + r.moneyDelta + "！）")
+      };
+    }
+    if (r.outcomeKind === "blind_reject") {
+      return {
+        headline: en ? U.blindRejectHeadline : "🟥 拒稿正确（但未圈准具体实锤位置）",
+        detail: en
+          ? U.blindRejectDetail(fld, pView.roast)
+          : "确实是问题稿！真正死穴在【" + fld + "】：" + pView.roast + "（下次盖红章前先点中有鬼的那一栏可多拿打假奖金）"
+      };
+    }
+    if (r.outcomeKind === "bad_accept") {
+      return {
+        headline: en ? U.badAcceptHeadline : "💥 审稿事故！你把造假/翻车水文放进去了！",
+        detail: en
+          ? U.badAcceptDetail(fld, pView.roast)
+          : "PubPeer 网友连夜挂出了这篇的【" + fld + "】：" + pView.roast + "（期刊 IF -0.75，倒扣失职罚金 $8！）"
+      };
+    }
+    return {
+      headline: en ? U.badRejectHeadline : "冤案！你把一篇严谨的好文章误拒了！",
+      detail: en
+        ? U.badRejectDetail
+        : "作者转头投去隔壁竞争期刊并拿下了高引封面，主编痛心疾首扣了你 $10 绩效！"
+    };
+  }
+
+  function renderPosterDrawer(overlay, titleEl, bodyEl) {
+    var en = isEn();
+    var U = en ? EN().UI : null;
+    overlay.classList.remove("hidden");
+    titleEl.textContent = en ? U.posterModalTitle : "📸 Reviewer #2 审稿战绩鉴定卡";
+    latestPosterUrl = Poster.generatePosterDataUrl(state);
+
+    var backLabel = state.ending
+      ? en
+        ? U.btnBackEnding
+        : "← 返回通关结局画面"
+      : en
+      ? "← " + U.btnBackDesk
+      : "← 返回审稿桌继续盖章";
+
+    bodyEl.innerHTML =
+      '<div class="nick-input-row">' +
+      '<input id="reviewer-nick-input" class="nick-input" maxlength="20" placeholder="' +
+      escapeHtml(en ? U.nickPlaceholder : "输入你的审稿官花名 / 实验室代号") +
+      '" value="' +
+      escapeHtml(state.reviewerName || (en ? "Anon Reviewer #2" : "匿名 Reviewer #2")) +
+      '" />' +
+      '<button class="btn-hud" style="padding:7px 10px" data-act="apply-nick">' +
+      (en ? U.btnApplyNick : "印上署名") +
+      "</button></div>" +
+      '<div class="poster-preview-wrap">' +
+      '<div class="poster-save-tip">' +
+      escapeHtml(
+        en ? U.posterSaveTip : "📱 手机端直接【长按下方海报图片】即可保存到相册发微信群/小红书！"
+      ) +
+      "</div>" +
+      '<img id="poster-img-el" class="poster-preview-img" src="' +
+      latestPosterUrl +
+      '" alt="Reviewer #2 Verdict Card" />' +
+      "</div>" +
+      '<div class="poster-btn-row">' +
+      '<button class="btn-action-wide" style="background:#d97706" data-act="share-poster">' +
+      (en ? U.btnSharePoster : "📤 调用手机分享") +
+      "</button>" +
+      '<button class="btn-action-wide" style="background:#0284c7" data-act="download-poster">' +
+      (en ? U.btnDownloadPoster : "💾 下载高清 PNG") +
+      "</button></div>" +
+      '<button class="btn-action-wide" style="background:#4f46e5" data-act="copy-caption">' +
+      (en ? U.btnCopyPostText : "📋 一键复制小红书 / 微信群晒单文案") +
+      "</button>" +
+      '<button class="btn-action-wide" style="background:#334155" data-act="close-drawer">' +
+      backLabel +
+      "</button>";
+  }
+
+  function renderModals() {
+    var en = isEn();
+    var U = en ? EN().UI : null;
+    var overlay = $("overlay-modal");
+    var titleEl = $("modal-title");
+    var bodyEl = $("modal-body");
+
+    if (activeDrawer === "poster") {
+      renderPosterDrawer(overlay, titleEl, bodyEl);
+      return;
+    }
+
+    if (state.ending) {
+      var endView = Engine.getLocalizedEnding(state);
+      overlay.classList.remove("hidden");
+      titleEl.textContent = endView.title;
+      bodyEl.innerHTML =
+        '<p style="font-size:13.5px;line-height:1.65;color:#e2e8f0">' +
+        escapeHtml(endView.body) +
+        "</p>" +
+        '<div class="rule-list-item" style="margin-top:4px">' +
+        (en
+          ? U.endingStatsLine(
+              state.totalReviewed,
+              state.bestStreak,
+              state.rebuttalWins || 0,
+              countUnlockedCodex(),
+              totalCodexCount()
+            )
+          : "📊 战绩：审阅 <strong>" +
+            state.totalReviewed +
+            "</strong> 篇 | 最高连对 <strong>" +
+            state.bestStreak +
+            "</strong> | Rebuttal 怼赢 <strong>" +
+            (state.rebuttalWins || 0) +
+            "</strong> 场 | 真梗图鉴 <strong>" +
+            countUnlockedCodex() +
+            "/" +
+            totalCodexCount() +
+            "</strong>") +
+        "</div>" +
+        '<div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">' +
+        '<button class="btn-action-wide" style="background:linear-gradient(90deg,#d97706,#e8590c)" data-act="open-poster">' +
+        (en ? U.btnGenPosterCTA : "📸 一键生成“Reviewer #2 审稿战绩鉴定卡”海报") +
+        "</button>" +
+        '<button class="btn-action-wide" data-act="new-campaign">' +
+        (en ? U.btnRestartCampaignCTA : "📖 重新开启 7 日主编战役（保留图鉴与勋章）") +
+        "</button>" +
+        '<button class="btn-action-wide" style="background:#0f766e" data-act="new-endless">' +
+        (en ? U.btnGoEndlessCTA : "♾️ 进入全规则【无尽打假街机模式】") +
+        "</button></div>";
+      return;
+    }
+
+    if (state.lastResult) {
+      var r = state.lastResult;
+      var copy = formatLastResultCopy(r);
+      overlay.classList.remove("hidden");
+      titleEl.textContent = copy.headline;
+
+      var deltaStr = en
+        ? U.deltaLine(r.ifDelta, r.moneyDelta, r.moraleDelta)
+        : "期刊 IF " +
+          (r.ifDelta >= 0 ? "+" : "") +
+          r.ifDelta +
+          "  |  经费 " +
+          (r.moneyDelta >= 0 ? "+$" : "-$") +
+          Math.abs(r.moneyDelta) +
+          "  |  良心 " +
+          (r.moraleDelta >= 0 ? "+" : "") +
+          r.moraleDelta;
+
+      var codexBanner = "";
+      if (r.newlyUnlockedMemeId) {
+        var mObj = Engine.getLocalizedMeme(state, r.newlyUnlockedMemeId);
+        if (mObj) {
+          codexBanner =
+            '<div class="rule-list-item" style="border-left-color:#38bdf8;margin-top:4px">' +
+            "<strong>" +
+            escapeHtml(en ? U.newCodexTitle(mObj.name) : "🏆 解锁新图鉴：【" + mObj.name + "】") +
+            "</strong><br/>" +
+            '<span style="font-size:11.5px;color:#94a3b8">' +
+            escapeHtml(mObj.origin) +
+            "</span></div>";
+        }
+      }
+
+      var nextBtnText = r.hasPendingRebuttal
+        ? en
+          ? U.btnRebuttalIncoming
+          : "📨 等等！被拒作者发来了不服气申诉信 →"
+        : en
+        ? U.btnNextPaper
+        : "下一篇稿件 →";
+
+      var endlessShareBtn =
+        state.mode === "endless" && state.totalReviewed >= 3 && !r.hasPendingRebuttal
+          ? '<button class="btn-action-wide" style="background:#b45309;margin-top:4px" data-act="open-poster">' +
+            (en ? U.btnEndlessCard : "📸 生成当前无尽战绩鉴定卡") +
+            "</button>"
+          : "";
+
+      bodyEl.innerHTML =
+        '<p style="font-size:13.5px;line-height:1.6;color:#f1f5f9">' +
+        escapeHtml(copy.detail) +
+        "</p>" +
+        '<div style="font-family:var(--font-mono);font-size:12px;color:#fbbf24;background:#1f262e;padding:7px 10px;border-radius:5px">' +
+        escapeHtml(deltaStr) +
+        "</div>" +
+        codexBanner +
+        renderAchievementBanners(r.newAchievementIds) +
+        '<button class="btn-action-wide" style="margin-top:6px;' +
+        (r.hasPendingRebuttal ? "background:#dc2626" : "") +
+        '" data-act="next-paper">' +
+        nextBtnText +
+        "</button>" +
+        endlessShareBtn;
+      return;
+    }
+
+    if (state.activeRebuttal) {
+      var duel = Engine.getLocalizedRebuttalView(state, state.activeRebuttal);
+      var hasBible = Engine.hasShopItem(state, "stat_bible");
+      overlay.classList.remove("hidden");
+      titleEl.textContent = en ? U.rebuttalModalTitle : "📨 作者不服气发来 Rebuttal 申诉信！";
+
+      var optsHtml = '<div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">';
+      for (var o = 0; o < duel.options.length; o++) {
+        var opt = duel.options[o];
+        var bibleTag =
+          hasBible && opt.correct
+            ? '<span style="color:#fbbf24;font-weight:700">' +
+              (en ? U.bibleHintTag : "[📕红宝书推荐暴击] ") +
+              "</span>"
+            : "";
+        optsHtml +=
+          '<button class="btn-rebuttal-opt" data-rebuttal-idx="' +
+          o +
+          '">' +
+          bibleTag +
+          escapeHtml(opt.text) +
+          "</button>";
+      }
+      optsHtml += "</div>";
+
+      bodyEl.innerHTML =
+        '<div style="font-size:12px;color:#fca5a5;font-weight:700">' +
+        (en ? U.rebuttalFrom : "申诉人：") +
+        escapeHtml(duel.authorTag) +
+        "</div>" +
+        '<div class="rule-list-item" style="border-left-color:#ef4444;background:#241a1d;color:#fde8e8">' +
+        escapeHtml(duel.excuse) +
+        "</div>" +
+        '<div style="font-size:12px;color:#94a3b8">' +
+        (en ? U.rebuttalPrompt : "请选择你的 Reviewer #2 回怼批复：") +
+        "</div>" +
+        optsHtml;
+      return;
+    }
+
+    if (state.rebuttalResult) {
+      var rr = state.rebuttalResult;
+      var fbText = "";
+      if (en && EN().REBUTTAL_DUELS[rr.duelId]) {
+        fbText = EN().REBUTTAL_DUELS[rr.duelId].options[rr.origIdx].feedback;
+      } else {
+        for (var dIdx = 0; dIdx < DATA.REBUTTAL_DUELS.length; dIdx++) {
+          if (DATA.REBUTTAL_DUELS[dIdx].id === rr.duelId) {
+            fbText = DATA.REBUTTAL_DUELS[dIdx].options[rr.origIdx].feedback;
+            break;
+          }
+        }
+      }
+      var rebDeltaStr = en
+        ? U.deltaLine(rr.ifDelta, rr.moneyDelta, rr.moraleDelta)
+        : "期刊 IF " +
+          (rr.ifDelta >= 0 ? "+" : "") +
+          rr.ifDelta +
+          "  |  经费 " +
+          (rr.moneyDelta >= 0 ? "+$" : "-$") +
+          Math.abs(rr.moneyDelta) +
+          "  |  良心 " +
+          (rr.moraleDelta >= 0 ? "+" : "") +
+          rr.moraleDelta;
+
+      overlay.classList.remove("hidden");
+      titleEl.textContent = rr.correct
+        ? en
+          ? U.rebuttalWinTitle
+          : "🔥 回怼暴击！作者哑口无言撤回申诉"
+        : en
+        ? U.rebuttalLoseTitle
+        : "💦 被作者绕进去了！申诉翻车";
+      bodyEl.innerHTML =
+        '<p style="font-size:13.5px;line-height:1.6;color:#f1f5f9">' +
+        escapeHtml(fbText) +
+        "</p>" +
+        '<div style="font-family:var(--font-mono);font-size:12px;color:#fbbf24;background:#1f262e;padding:7px 10px;border-radius:5px">' +
+        escapeHtml(rebDeltaStr) +
+        "</div>" +
+        renderAchievementBanners(rr.newAchievementIds) +
+        '<button class="btn-action-wide" style="margin-top:6px" data-act="next-paper">' +
+        (en ? U.btnAfterRebuttal : "继续审下一篇稿件 →") +
+        "</button>";
+      return;
+    }
+
+    if (activeDrawer === "shop") {
+      overlay.classList.remove("hidden");
+      var formattedCash = Engine.formatCash(state.money);
+      titleEl.textContent = en ? U.shopTitle(formattedCash) : "🛒 编辑部黑科技装备店 (存款 " + formattedCash + ")";
+      var sHtml = '<div class="codex-grid">';
+      for (var s = 0; s < DATA.DESK_SHOP.length; s++) {
+        var item = DATA.DESK_SHOP[s];
+        var enItem = en && EN().DESK_SHOP[item.id] ? EN().DESK_SHOP[item.id] : item;
+        var owned = Engine.hasShopItem(state, item.id);
+        var canBuy = !owned && state.money >= item.cost;
+        sHtml +=
+          '<div class="codex-item">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center">' +
+          '<strong style="color:#fbbf24;font-size:13px">' +
+          escapeHtml(enItem.name) +
+          "</strong>" +
+          '<span style="font-family:var(--font-mono);color:#38bdf8;font-weight:700">' +
+          (owned ? (en ? U.shopEquipped : "已装备") : "$" + item.cost) +
+          "</span></div>" +
+          '<div style="margin:5px 0 8px;color:#cbd5e1;line-height:1.45">' +
+          escapeHtml(enItem.desc) +
+          "</div>" +
+          '<button class="btn-action-wide" style="padding:7px;font-size:12.5px;' +
+          (owned ? "background:#15803d" : "") +
+          '" data-buy-shop="' +
+          item.id +
+          '" ' +
+          (canBuy ? "" : "disabled") +
+          ">" +
+          (owned
+            ? en
+              ? U.shopOwnedBtn
+              : "✅ 已永久生效"
+            : state.money >= item.cost
+            ? en
+              ? U.shopBuyBtn(item.cost)
+              : "立即购置 (-$" + item.cost + ")"
+            : en
+            ? U.shopPoorBtn
+            : "存款不足") +
+          "</button></div>";
+      }
+      var shopBackLabel = state.daySummary
+        ? en
+          ? U.btnBackReceipt
+          : "← 返回下班账单"
+        : en
+        ? U.btnBackDesk
+        : "返回审稿桌";
+      sHtml +=
+        '</div><button class="btn-action-wide" style="margin-top:8px;background:#334155" data-act="close-drawer">' +
+        shopBackLabel +
+        "</button>";
+      bodyEl.innerHTML = sHtml;
+      return;
+    }
+
+    if (state.daySummary) {
+      var ds = state.daySummary;
+      var nextRl = getRuleObj(ds.finishedDay);
+      var cashStr = Engine.formatCash(state.money);
+      overlay.classList.remove("hidden");
+      titleEl.textContent = en ? U.dayBillTitle(ds.finishedDay) : "🌙 第 " + ds.finishedDay + " 天审稿下班账单";
+
+      var bfHtml = "";
+      var keys = ds.butterflyKeys || [];
+      for (var b = 0; b < keys.length; b++) {
+        var bText = "";
+        if (en && EN().BUTTERFLY[keys[b]]) {
+          bText = EN().BUTTERFLY[keys[b]];
+        } else if (keys[b] === "xiaolinCandy") {
+          bText =
+            "🍬 【蝴蝶效应来信】Day 2 被你善意放过一马的博七延毕生小林顺利通过了毕业答辩！他寄来了一盒喜糖和 $15 咖啡礼金，感谢你救了他的家庭（良心 +20，存款 +$15）。";
+        } else if (keys[b] === "wangBacklash") {
+          bText =
+            "💣 【蝴蝶效应爆雷】糟了！Day 3 你迫于压力放行的王教授“左右镜像对称火山图”被网友捅上了热搜，本刊被迫发撤稿声明，期刊 IF 暴跌 -1.3！";
+        }
+        if (bText) {
+          bfHtml +=
+            '<div class="rule-list-item" style="border-left-color:#c084fc;margin-bottom:6px">' +
+            escapeHtml(bText) +
+            "</div>";
+        }
+      }
+
+      bodyEl.innerHTML =
+        '<div style="font-size:13px;color:#cbd5e1;line-height:1.6">' +
+        (en
+          ? U.dayBillRent(ds.rentPaid, cashStr)
+          : '扣除今日房租与冰美式开销：<strong style="color:#f87171">-$' +
+            ds.rentPaid +
+            "</strong>（剩余存款 <strong>" +
+            cashStr +
+            "</strong>，可点下方【🛒 前往装备店】添置文献翻译器等审稿黑科技！）") +
+        "</div>" +
+        bfHtml +
+        renderAchievementBanners(ds.newAchievementIds) +
+        '<div class="rule-list-item">' +
+        "<strong>" +
+        (en ? U.nextRuleBanner : "📢 明日新规预告 —— ") +
+        escapeHtml(nextRl.ruleTitle) +
+        "</strong><br/>" +
+        '<span style="font-size:12px;color:#cbd5e1;white-space:pre-line">' +
+        escapeHtml(nextRl.detail) +
+        "</span></div>" +
+        '<button class="btn-action-wide" style="background:#0f766e" data-act="open-shop">' +
+        (en ? U.btnDaySummaryShop : "🛒 前往编辑部黑科技装备店 (" + cashStr + ")") +
+        "</button>" +
+        '<button class="btn-action-wide" data-act="start-next-day">' +
+        (en ? U.btnStartNextDay(ds.finishedDay + 1) : "打卡上班：进入第 " + (ds.finishedDay + 1) + " 天 →") +
+        "</button>";
+      return;
+    }
+
+    if (activeDrawer === "rules") {
+      overlay.classList.remove("hidden");
+      titleEl.textContent = en ? U.rulesModalTitle : "📜 编辑部审稿红线手册";
+      var maxRuleDay = state.mode === "endless" ? 7 : state.day;
+      var rulesHtml = '<div style="display:flex;flex-direction:column;gap:8px">';
+      for (var i = 0; i < maxRuleDay; i++) {
+        var rl = getRuleObj(i);
+        rulesHtml +=
+          '<div class="rule-list-item"><strong>' +
+          escapeHtml(rl.ruleTitle) +
+          '</strong><div style="font-size:12px;color:#cbd5e1;margin-top:3px;white-space:pre-line">' +
+          escapeHtml(rl.detail) +
+          "</div></div>";
+      }
+      rulesHtml +=
+        "</div>" +
+        '<div style="display:flex;gap:8px;margin-top:10px">' +
+        '<button class="btn-action-wide" data-act="close-drawer">' +
+        (en ? U.btnBackDesk : "返回审稿桌") +
+        "</button>" +
+        '<button class="btn-action-wide" style="background:#0f766e" data-act="switch-mode">' +
+        (state.mode === "campaign"
+          ? en
+            ? U.btnToEndless
+            : "♾️ 切换无尽街机"
+          : en
+          ? U.btnToCampaign
+          : "📖 重开7日战役") +
+        "</button></div>";
+      bodyEl.innerHTML = rulesHtml;
+      return;
+    }
+
+    if (activeDrawer === "codex" || activeDrawer === "achievements") {
+      overlay.classList.remove("hidden");
+      var isAch = activeDrawer === "achievements";
+      var uCodex = countUnlockedCodex();
+      var tCodex = totalCodexCount();
+      var uAch = countUnlockedAchievements();
+
+      titleEl.textContent = isAch
+        ? en
+          ? U.achTitle(uAch, DATA.ACHIEVEMENTS.length)
+          : "🏅 审稿官荣誉勋章墙 (" + uAch + "/" + DATA.ACHIEVEMENTS.length + ")"
+        : en
+        ? U.codexTitle(uCodex, tCodex)
+        : "🏆 学术真梗收集图鉴 (" + uCodex + "/" + tCodex + ")";
+
+      var switchBar =
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">' +
+        '<button class="btn-hud" style="padding:7px;' +
+        (!isAch ? "border-color:#f59f00;color:#f59f00" : "") +
+        '" data-act="tab-codex">' +
+        (en ? U.tabCodexBtn(tCodex) : "🏆 " + tCodex + "大奇葩真梗") +
+        "</button>" +
+        '<button class="btn-hud" style="padding:7px;' +
+        (isAch ? "border-color:#f59f00;color:#f59f00" : "") +
+        '" data-act="tab-ach">' +
+        (en
+          ? U.tabAchBtn(uAch, DATA.ACHIEVEMENTS.length)
+          : "🏅 " + DATA.ACHIEVEMENTS.length + "枚荣誉勋章 (" + uAch + "/" + DATA.ACHIEVEMENTS.length + ")") +
+        "</button></div>";
+
+      var listHtml = '<div class="codex-grid">';
+      if (isAch) {
+        for (var aIdx = 0; aIdx < DATA.ACHIEVEMENTS.length; aIdx++) {
+          var ach = Engine.getLocalizedAch(state, DATA.ACHIEVEMENTS[aIdx].id);
+          var got = !!(state.achievements && state.achievements[ach.id]);
+          listHtml +=
+            '<div class="codex-item ' +
+            (got ? "" : "locked") +
+            '">' +
+            '<div style="font-weight:700;color:' +
+            (got ? "#fbbf24" : "#94a3b8") +
+            '">' +
+            (got ? ach.icon + " " + escapeHtml(ach.name) : "🔒 " + escapeHtml(ach.name)) +
+            "</div>" +
+            '<div style="margin-top:3px;color:#cbd5e1">' +
+            escapeHtml(ach.desc) +
+            "</div></div>";
+        }
+      } else {
+        for (var key in DATA.MEME_CODEX) {
+          if (!Object.prototype.hasOwnProperty.call(DATA.MEME_CODEX, key)) continue;
+          var mItem = Engine.getLocalizedMeme(state, key);
+          var unlocked = !!state.unlockedCodex[key];
+          listHtml +=
+            '<div class="codex-item ' +
+            (unlocked ? "" : "locked") +
+            '">' +
+            '<div style="font-weight:700;color:' +
+            (unlocked ? "#fbbf24" : "#94a3b8") +
+            '">' +
+            (unlocked
+              ? "✅ " + escapeHtml(mItem.name)
+              : en
+              ? U.codexLockedName
+              : "🔒 尚未抓获该类奇葩稿件") +
+            "</div>" +
+            '<div style="margin-top:3px;color:#cbd5e1;line-height:1.4">' +
+            (unlocked
+              ? escapeHtml(mItem.origin)
+              : en
+              ? U.codexLockedDesc
+              : "继续审稿识破违规论文即可解锁真实科研梗出处。") +
+            "</div></div>";
+        }
+      }
+      listHtml +=
+        "</div>" +
+        '<div style="display:flex;gap:8px;margin-top:8px">' +
+        '<button class="btn-action-wide" style="background:#d97706" data-act="open-poster">' +
+        (en ? U.btnPoster : "📸 生成战绩海报") +
+        "</button>" +
+        '<button class="btn-action-wide" style="background:#334155" data-act="close-drawer">' +
+        (en ? U.btnBackDesk : "返回审稿桌") +
+        "</button></div>";
+
+      bodyEl.innerHTML = switchBar + listHtml;
+      return;
+    }
+
+    overlay.classList.add("hidden");
+  }
+
+  function renderAll() {
+    renderHud();
+    renderPaper();
+    renderModals();
+  }
+
+  function triggerStampWithAnim(decision) {
+    if (Engine.isDeskBlocked(state) || activeDrawer || stampAnimTimer) return;
+    if (document.activeElement && document.activeElement.blur) {
+      document.activeElement.blur();
+    }
+    var mark = $("rubber-stamp-mark");
+    mark.textContent = decision === "reject" ? "DESK REJECT" : "ACCEPTED";
+    mark.className = "rubber-stamp-mark " + (decision === "reject" ? "show-reject" : "show-accept");
+
+    Engine.stampPaper(state, decision);
+    renderHud();
+
+    stampAnimTimer = setTimeout(function () {
+      stampAnimTimer = null;
+      mark.className = "rubber-stamp-mark";
+      renderAll();
+    }, 320);
+  }
+
+  function syncNickFromInput() {
+    var inp = $("reviewer-nick-input");
+    if (!inp) return;
+    var trimmed = inp.value.trim();
+    var defaultName = isEn() ? "Anon Reviewer #2" : "匿名 Reviewer #2";
+    state.reviewerName = (trimmed || defaultName).slice(0, 20);
+    inp.value = state.reviewerName;
+    Engine.saveGame(state);
+    latestPosterUrl = Poster.generatePosterDataUrl(state);
+    var imgEl = $("poster-img-el");
+    if (imgEl) imgEl.src = latestPosterUrl;
+  }
+
+  function bindEvents() {
+    var fields = ["abstract", "methods", "figure", "stats", "code"];
+    for (var i = 0; i < fields.length; i++) {
+      (function (fName) {
+        $("block-" + fName).addEventListener("click", function () {
+          if (stampAnimTimer || activeDrawer) return;
+          Engine.toggleFlagField(state, fName);
+          renderAll();
+        });
+      })(fields[i]);
+    }
+
+    $("btn-lang").addEventListener("click", function () {
+      if (stampAnimTimer) return;
+      Engine.toggleLang(state);
+      renderAll();
+    });
+
+    $("btn-trans-ms").addEventListener("click", function () {
+      if (stampAnimTimer || activeDrawer) return;
+      var res = Engine.toggleManuscriptTranslation(state);
+      if (!res.ok) {
+        if (res.reason === "no_money") {
+          window.alert(
+            isEn()
+              ? "Not enough cash ($3 needed for single-paper translation API fee)!"
+              : "存款不足 $3，付不起单篇机翻流量费啦！（审对两篇后去【🛒装备】买 $35 知云沉浸式翻译 VIP 即可永久免费自动翻译！）"
+          );
+        }
+        return;
+      }
+      renderAll();
+    });
+
+    $("btn-open-rules").addEventListener("click", function () {
+      if (stampAnimTimer) return;
+      activeDrawer = "rules";
+      renderModals();
+    });
+    $("rule-ticker").addEventListener("click", function () {
+      if (stampAnimTimer) return;
+      activeDrawer = "rules";
+      renderModals();
+    });
+    $("btn-open-shop").addEventListener("click", function () {
+      if (stampAnimTimer) return;
+      activeDrawer = "shop";
+      renderModals();
+    });
+    $("btn-open-codex").addEventListener("click", function () {
+      if (stampAnimTimer) return;
+      activeDrawer = "codex";
+      renderModals();
+    });
+    $("btn-open-poster").addEventListener("click", function () {
+      if (stampAnimTimer) return;
+      activeDrawer = "poster";
+      renderModals();
+    });
+    $("btn-sound").addEventListener("click", function () {
+      state.muted = !state.muted;
+      Engine.saveGame(state);
+      renderHud();
+    });
+
+    $("btn-ctrl-a").addEventListener("click", function () {
+      if (stampAnimTimer || activeDrawer) return;
+      Engine.toggleCtrlA(state);
+      renderAll();
+    });
+    $("btn-ping-link").addEventListener("click", function () {
+      if (stampAnimTimer || activeDrawer) return;
+      Engine.pingCodeLink(state);
+      renderAll();
+    });
+
+    $("btn-stamp-reject").addEventListener("click", function () {
+      triggerStampWithAnim("reject");
+    });
+    $("btn-stamp-accept").addEventListener("click", function () {
+      triggerStampWithAnim("accept");
+    });
+
+    $("overlay-modal").addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && e.target && e.target.id === "reviewer-nick-input") {
+        e.preventDefault();
+        syncNickFromInput();
+      }
+    });
+
+    $("overlay-modal").addEventListener("click", function (e) {
+      var shopBtn = e.target.closest("[data-buy-shop]");
+      if (shopBtn && !shopBtn.disabled) {
+        if (Engine.buyShopItem(state, shopBtn.getAttribute("data-buy-shop"))) {
+          renderAll();
+        }
+        return;
+      }
+
+      var rebBtn = e.target.closest("[data-rebuttal-idx]");
+      if (rebBtn) {
+        Engine.resolveRebuttalChoice(state, Number(rebBtn.getAttribute("data-rebuttal-idx")));
+        renderAll();
+        return;
+      }
+
+      var btn = e.target.closest("[data-act]");
+      if (!btn) return;
+      var act = btn.getAttribute("data-act");
+
+      if (act === "next-paper") {
+        Engine.advanceNext(state);
+        renderAll();
+      } else if (act === "start-next-day") {
+        activeDrawer = null;
+        Engine.startNextDayFromSummary(state);
+        renderAll();
+      } else if (act === "open-shop") {
+        activeDrawer = "shop";
+        renderModals();
+      } else if (act === "open-poster") {
+        activeDrawer = "poster";
+        renderModals();
+      } else if (act === "apply-nick") {
+        syncNickFromInput();
+      } else if (act === "download-poster") {
+        syncNickFromInput();
+        if (latestPosterUrl) {
+          var prefix = isEn() ? "Reviewer2_Verdict_IF" : "Reviewer2_战绩鉴定卡_IF";
+          Poster.downloadDataUrl(latestPosterUrl, prefix + state.impactFactor.toFixed(1) + ".png");
+        }
+      } else if (act === "share-poster") {
+        syncNickFromInput();
+        if (latestPosterUrl) {
+          Poster.shareDataUrlNative(latestPosterUrl, state, function () {
+            window.alert(
+              isEn()
+                ? EN().UI.shareFallbackAlert
+                : "请直接【长按上方海报图片】保存到手机相册，或点击右侧【下载高清 PNG】！"
+            );
+          });
+        }
+      } else if (act === "copy-caption") {
+        syncNickFromInput();
+        var cap = Poster.buildSocialShareCaption(state);
+        var showPromptFallback = function () {
+          window.prompt(isEn() ? "Copy your post caption:" : "复制你的晒单文案：", cap);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(cap)
+            .then(function () {
+              window.alert(
+                isEn()
+                  ? EN().UI.copiedAlert
+                  : "已复制晒单文案到剪贴板！配上长按保存的海报图片就能直接发微信群或小红书啦！"
+              );
+            })
+            .catch(showPromptFallback);
+        } else {
+          showPromptFallback();
+        }
+      } else if (act === "tab-codex") {
+        activeDrawer = "codex";
+        renderModals();
+      } else if (act === "tab-ach") {
+        activeDrawer = "achievements";
+        renderModals();
+      } else if (act === "close-drawer") {
+        activeDrawer = null;
+        renderModals();
+      } else if (act === "new-campaign") {
+        activeDrawer = null;
+        state = Engine.createInitialState("campaign", state.lang);
+        Engine.saveGame(state);
+        renderAll();
+      } else if (act === "new-endless") {
+        activeDrawer = null;
+        state = Engine.createInitialState("endless", state.lang);
+        Engine.saveGame(state);
+        renderAll();
+      } else if (act === "switch-mode") {
+        var targetMode = state.mode === "campaign" ? "endless" : "campaign";
+        activeDrawer = null;
+        state = Engine.createInitialState(targetMode, state.lang);
+        Engine.saveGame(state);
+        renderAll();
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    bindEvents();
+    renderAll();
+  });
+})();

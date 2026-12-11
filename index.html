@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Papers, Please! Academic Peer-Review Border Control — A bioinformatics & academia desk-reject satire web game with 45 real science memes, dynamic SVG figures, rebuttal boss fights, and shareable Reviewer #2 Verdict Cards." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://carsonn-liu.github.io/papers-please-reviewer2/" />
+  <meta property="og:title" content="Papers, Please! (Reviewer #2 Edition) — 请出示论文" />
+  <meta property="og:description" content="Spot 45 real academic & bioinformatics bloopers (01-Mar Excel genes, mirrored volcano plots, 1pt white text, Ward-ID leakage) and slam DESK REJECT!" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🟥</text></svg>" />
+  <title>Papers, Please! (Reviewer #2 Edition) — 请出示论文</title>
+  <link rel="stylesheet" href="css/desk.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- 第一行：日期进度 + 三大核心生存指标 + UI界面语言切换(独立于稿件翻译器!) + 音效开关 -->
+    <header class="top-hud">
+      <div id="day-badge" class="day-badge">Day 1/7 · 稿 1/4</div>
+      <div class="stats-pills">
+        <span id="hud-if" class="stat-item" title="Journal Impact Factor (IF)">📈 4.5</span>
+        <span id="hud-money" class="stat-item" title="Cash / Stipend">💰 $55</span>
+        <span id="hud-morale" class="stat-item" title="Academic Integrity">❤️ 75</span>
+      </div>
+      <div class="hud-btns">
+        <button id="btn-lang" class="btn-hud btn-lang" title="仅切换操作界面语言 (UI Language)">🌐 UI:中</button>
+        <button id="btn-sound" class="btn-hud" aria-label="Sound Toggle">🔊</button>
+      </div>
+    </header>
+
+    <!-- 第二行：抽屉导航（守则 / 装备店 / 45梗图鉴&勋章 / 战绩海报）+ 桌面三大审稿工具 -->
+    <div class="inspector-toolbar">
+      <div class="hud-btns">
+        <button id="btn-open-rules" class="btn-hud">📜守则</button>
+        <button id="btn-open-shop" class="btn-hud">🛒装备</button>
+        <button id="btn-open-codex" class="btn-hud">🏆0/45</button>
+        <button id="btn-open-poster" class="btn-hud">📸战绩</button>
+      </div>
+      <div class="tool-switches">
+        <button id="btn-trans-ms" class="btn-tool" title="使用文献翻译器将英文 SCI 稿件译为中文（商店买 VIP 后永久免费自动译）">🈯译稿$3</button>
+        <button id="btn-ctrl-a" class="btn-tool" title="全选反白：揪出页缝1号白色隐形字">🔦反白</button>
+        <button id="btn-ping-link" class="btn-tool" title="测试开源仓库与推荐审稿人邮箱">🔗测链</button>
+      </div>
+    </div>
+
+    <!-- 今日红线滚动提示条（点击可展开完整红线手册） -->
+    <div id="rule-ticker" class="rule-strip" title="Click to open full rubric"></div>
+
+    <!-- 中央一页式投稿论文卡 -->
+    <main class="desk-stage">
+      <article id="manuscript-paper" class="manuscript-paper">
+        <div id="rubber-stamp-mark" class="rubber-stamp-mark">DESK REJECT</div>
+
+        <div class="paper-top-meta">
+          <span id="paper-journal-brand" class="paper-journal-brand">Nature Bioinfo Border Control</span>
+          <span id="paper-ms-id">MS-2026-1011</span>
+        </div>
+
+        <h1 id="paper-title" class="paper-title"></h1>
+        <div id="paper-authors" class="paper-authors"></div>
+
+        <div id="block-abstract" class="inspect-block"></div>
+        <div id="block-methods" class="inspect-block"></div>
+        <div id="block-figure" class="inspect-block" style="padding:4px"></div>
+        <div id="block-stats" class="inspect-block"></div>
+        <div id="block-code" class="inspect-block"></div>
+
+        <div id="sticky-note-box" class="sticky-note hidden"></div>
+      </article>
+    </main>
+
+    <!-- 底部大拇指双大印章 -->
+    <footer class="stamp-dock">
+      <div id="evidence-hint" class="evidence-hint">
+        💡 大拇指直接点上方有鬼的段落或图表可圈出证据，再盖底部大印章
+      </div>
+      <div class="stamp-buttons">
+        <button id="btn-stamp-reject" class="btn-stamp btn-reject">
+          <span id="lbl-reject-main">🟥 桌拒 REJECT</span>
+          <span id="lbl-reject-sub" class="stamp-sub">打回违规 / 水文</span>
+        </button>
+        <button id="btn-stamp-accept" class="btn-stamp btn-accept">
+          <span id="lbl-accept-main">🟩 放行 PASS</span>
+          <span id="lbl-accept-sub" class="stamp-sub">送审合规好文章</span>
+        </button>
+      </div>
+    </footer>
+
+    <!-- 统一弹窗层 -->
+    <div id="overlay-modal" class="overlay-modal hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div id="modal-title" class="modal-title"></div>
+        </div>
+        <div id="modal-body" style="display:flex;flex-direction:column;gap:10px"></div>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="js/memes_data.js"></script>
+  <script defer src="js/ms_zh.js"></script>
+  <script defer src="js/i18n_en.js"></script>
+  <script defer src="js/svg_plots.js"></script>
+  <script defer src="js/poster.js"></script>
+  <script defer src="js/engine.js"></script>
+  <script defer src="js/ui.js"></script>
+</body>
+</html>
