@@ -19,8 +19,8 @@ window.PapersGame.I18N_EN = {
     btnCtrlA: "🔦Select",
     btnCtrlAAlert: "🔦Select⚠️",
     btnPing: "🔗Ping",
-    brandTranslatedVip: "🈯 Zhiyun VIP Chinese View (Tap top bar for Original)",
-    brandTranslatedSingle: "🈯 Machine-Translated ZH (-$3 · Buy VIP in Shop)",
+    brandTranslatedVip: "📖 Zhiyun VIP Chinese View (Tap top bar for Original)",
+    brandTranslatedSingle: "📖 Machine-Translated ZH (-$3 · Buy VIP in Shop)",
     btnDaySummaryShop: "🛒 Visit Desk Gadget Shop",
     btnBackReceipt: "← Back to End-of-Day Receipt",
     tooltips: {
@@ -168,7 +168,7 @@ window.PapersGame.I18N_EN = {
 
   DESK_SHOP: {
     translator_vip: {
-      name: "🈯 Zhiyun Sci-Translator VIP Plugin",
+      name: "📖 Zhiyun Sci-Translator VIP Plugin",
       desc: "Waives the $3/paper translation API fee! Unlocks unlimited 1-click Chinese translation notes on every English SCI paper with auto-translate memory!"
     },
     espresso_pro: {

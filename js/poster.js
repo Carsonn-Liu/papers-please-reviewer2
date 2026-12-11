@@ -480,7 +480,7 @@ window.PapersGame = window.PapersGame || {};
         totalMemes +
         " real academic bloopers busted—including " +
         top3En +
-        ")! Play: https://carsonn-liu.github.io/papers-please-reviewer2/ #bioinformatics #AcademicChatter #PhDLife"
+        ")! Play: https://reviewer2.xcliu.me/ #bioinformatics #AcademicChatter #PhDLife"
       );
     }
     var top3Zh = unlockedNames.slice(-3).join("、") || "三月一日基因、镜像火山图";
@@ -497,7 +497,7 @@ window.PapersGame = window.PapersGame || {};
       unlockedNames.length +
       "/" +
       totalMemes +
-      " 个真实科研神梗）！来测测你是哪一级 Reviewer #2：https://carsonn-liu.github.io/papers-please-reviewer2/"
+      " 个真实科研神梗）！来测测你是哪一级 Reviewer #2：https://reviewer2.xcliu.me/"
     );
   }
 

@@ -121,26 +121,27 @@ window.PapersGame = window.PapersGame || {};
 
     // 1. 稿件翻译器按钮状态 (单篇 $3 临时机翻 vs 商店 $35 VIP 永久自动译)
     var transBtn = $("btn-trans-ms");
+    var transLbl = $("btn-trans-label") || transBtn;
     var hasVip = Engine.hasShopItem(state, "translator_vip");
     transBtn.classList.toggle("active", !!state.msTranslated);
     if (hasVip) {
-      transBtn.textContent = state.msTranslated
+      transLbl.textContent = state.msTranslated
         ? en
-          ? "🈯VIP:ZH"
-          : "🈯VIP译中"
+          ? "VIP:ZH"
+          : "VIP译中"
         : en
-        ? "🈯VIP:ORIG"
-        : "🈯看英文";
+        ? "VIP:ORIG"
+        : "看英文";
     } else if (state.currentPaperPaidTrans) {
-      transBtn.textContent = state.msTranslated
+      transLbl.textContent = state.msTranslated
         ? en
-          ? "🈯ZH:ON"
-          : "🈯译中/原"
+          ? "ZH:ON"
+          : "译中/原"
         : en
-        ? "🈯ZH:OFF"
-        : "🈯原/译中";
+        ? "ZH:OFF"
+        : "原/译中";
     } else {
-      transBtn.textContent = en ? "🈯ZH($3)" : "🈯译稿$3";
+      transLbl.textContent = en ? "ZH($3)" : "译稿$3";
     }
 
     // 2. 全选反白按钮
@@ -190,10 +191,10 @@ window.PapersGame = window.PapersGame || {};
       brandEl.textContent = hasVip
         ? en
           ? U.brandTranslatedVip
-          : "🈯 知云沉浸式 VIP 中文译稿 (点顶栏可切英文原稿)"
+          : "📖 知云沉浸式 VIP 中文译稿 (点顶栏可切英文原稿)"
         : en
         ? U.brandTranslatedSingle
-        : "🈯 临时机翻中文视图 (-$3 · 商店买VIP可永久自动译)";
+        : "📖 临时机翻中文视图 (-$3 · 商店买VIP可永久自动译)";
       brandEl.style.color = "#0b7285";
     } else {
       brandEl.textContent = "Nature Bioinfo Border Control · SCI Original";
@@ -264,7 +265,7 @@ window.PapersGame = window.PapersGame || {};
       hintEl.textContent = en
         ? U.hintIdle
         : !state.msTranslated && !hasVip
-        ? "💡 英文吃力可点上方【🈯译稿$3】或去【🛒装备】买永久翻译插件；点有鬼段落再盖章拿高额奖金"
+        ? "💡 英文吃力可点上方【译稿$3】或去【🛒装备】买永久翻译插件；点有鬼段落再盖章拿高额奖金"
         : "💡 大拇指直接点上方有鬼的段落或图表可圈出证据，再盖底部大印章";
     }
   }

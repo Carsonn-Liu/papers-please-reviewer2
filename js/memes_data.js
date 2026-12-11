@@ -63,7 +63,7 @@ window.PapersGame.DATA = {
   DESK_SHOP: [
     {
       id: "translator_vip",
-      name: "🈯 知云沉浸式文献翻译 VIP",
+      name: "📖 知云沉浸式文献翻译 VIP",
       cost: 35,
       desc: "免除单篇 $3 的临时机翻流量费！解锁全部英文 SCI 稿件永久免费【一键全中文译稿 / 原文对照】，且支持新稿自动译成中文！"
     },
