@@ -1200,7 +1200,7 @@ window.PapersGame = window.PapersGame || {};
         activeDrawer = "guide";
         renderModals();
       } else if (act === "toggle-guide-lang") {
-        Engine.toggleLanguage(state);
+        Engine.toggleLang(state);
         renderAll();
       } else if (act === "new-campaign") {
         activeDrawer = null;
