@@ -648,6 +648,155 @@ body {
   color: #7dd3fc;
 }
 
+/* 开局入职指南 / 玩法说明弹窗 */
+.guide-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.guide-stamp-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.55);
+  background: rgba(185, 28, 28, 0.16);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.guide-lead {
+  background: #1c2229;
+  border-left: 3px solid #dc2626;
+  border-radius: 5px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #e2e8f0;
+}
+
+.guide-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.guide-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  background: #1a2027;
+  border: 1px solid #2b3540;
+  border-radius: 7px;
+  padding: 8px 10px;
+}
+
+.guide-step-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #2b3642;
+  border: 1px solid #475569;
+  color: var(--gold-accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.guide-step-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.guide-step-title {
+  font-size: 12.8px;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-bottom: 2px;
+}
+
+.guide-step-desc {
+  font-size: 11.8px;
+  line-height: 1.45;
+  color: #cbd5e1;
+}
+
+.guide-tools-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.guide-tool-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: #cbd5e1;
+  line-height: 1.35;
+}
+
+.guide-tool-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #1f2730;
+  border: 1px solid #394858;
+  color: #bae6fd;
+  border-radius: 12px;
+  padding: 2px 7px;
+  font-size: 10.8px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.guide-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.guide-stat-chip {
+  background: #13181d;
+  border: 1px solid #2a333d;
+  border-radius: 6px;
+  padding: 6px 7px;
+  font-size: 11px;
+  color: #cbd5e1;
+  line-height: 1.35;
+}
+
+.guide-stat-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin-bottom: 2px;
+}
+
+.btn-guide-start {
+  background: linear-gradient(180deg, #dc2626 0%, #b91c1c 100%);
+  border: 1px solid #ef4444;
+  font-size: 14px;
+  padding: 11px 12px;
+  letter-spacing: 0.02em;
+}
+
+.btn-guide-start:hover:not(:disabled) {
+  background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
+}
+
 /* 手机竖屏防溢出适配（<= 480px 时顶部状态栏紧缩，工具栏自动分成舒适双排） */
 @media (max-width: 480px) {
   .top-hud {

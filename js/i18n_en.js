@@ -118,7 +118,33 @@ window.PapersGame.I18N_EN = {
     },
     btnGenPosterCTA: "📸 Generate Shareable 'Reviewer #2 Verdict Card' PNG",
     btnRestartCampaignCTA: "📖 Play 7-Day Campaign Again (Keep Codex & Badges)",
-    btnGoEndlessCTA: "♾️ Enter All-Rules [Endless PubPeer Sleuth Mode]"
+    btnGoEndlessCTA: "♾️ Enter All-Rules [Endless PubPeer Sleuth Mode]",
+    btnHowToPlay: "How to Play"
+  },
+
+  GUIDE: {
+    modalTitle: "Reviewer #2 Onboarding Briefing",
+    stampTag: "EDITORIAL DESK · DAY 1",
+    switchLangBtn: "切换中文界面",
+    lead: "Welcome to the Reviewer #2 desk. Survive a 7-day shift inspecting incoming papers: catch fabricated plots, statistical bloopers, and shady repos while letting solid research through.",
+    s1Title: "1. Spot & Tap the Flaw (Optional Bonus)",
+    s1Desc: "Each paper has 5 inspectable sections: Abstract, Methods, Figure, Stats, and Code. Tap the suspicious block to lock hard evidence before rejecting for a Sharp Reject bounty.",
+    s2Title: "2. Slam Your Stamp",
+    s2Desc: "Hit red DESK REJECT on flawed papers, or green PASS on clean ones. Letting junk through tanks Journal IF & gets you fined; rejecting good science angers the Editor-in-Chief.",
+    s3Title: "3. Use Your 3 Desk Tools",
+    tTransPill: "ZH $3",
+    tTransDesc: "Translate the English paper & figure labels to Chinese (free with Shop VIP).",
+    tRevealPill: "Reveal",
+    tRevealDesc: "Select-all highlight to expose hidden 1pt white-on-white text.",
+    tVerifyPill: "Verify",
+    tVerifyDesc: "Check code repo URLs & suggested reviewer emails for fakes.",
+    statIfTitle: "Journal IF",
+    statIfDesc: "Hits 0 = delisted",
+    statCashTitle: "Cash ($)",
+    statCashDesc: "-$25/day rent & coffee",
+    statMoraleTitle: "Integrity",
+    statMoraleDesc: "Shapes 5 endings",
+    btnStart: "Clock In · Start Reviewing →"
   },
 
   DAILY_RULES: [

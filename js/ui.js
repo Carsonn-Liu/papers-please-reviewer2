@@ -12,9 +12,26 @@ window.PapersGame = window.PapersGame || {};
   var Engine = window.PapersGame.Engine;
 
   var state = Engine.loadGame();
-  var activeDrawer = null; // null | "rules" | "shop" | "codex" | "achievements" | "poster"
+  var GUIDE_SEEN_KEY = "papers_reviewer2_seen_guide_v1";
+  var activeDrawer = null; // null | "guide" | "rules" | "shop" | "codex" | "achievements" | "poster"
   var latestPosterUrl = "";
   var stampAnimTimer = null;
+
+  function hasSeenGuide() {
+    try {
+      return typeof localStorage !== "undefined" && localStorage.getItem(GUIDE_SEEN_KEY) === "1";
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function markGuideSeen() {
+    try {
+      if (typeof localStorage !== "undefined") {
+        localStorage.setItem(GUIDE_SEEN_KEY, "1");
+      }
+    } catch (e) {}
+  }
 
   function $(id) {
     return document.getElementById(id);
@@ -622,6 +639,108 @@ window.PapersGame = window.PapersGame || {};
       return;
     }
 
+    if (activeDrawer === "guide") {
+      overlay.classList.remove("hidden");
+      var G = en && EN().GUIDE ? EN().GUIDE : null;
+      titleEl.textContent = G ? G.modalTitle : "审稿人入职指南 · 玩法说明";
+
+      var icoGlobe = '<svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5a14 14 0 0 1 0 19 14 14 0 0 1 0-19"/></svg>';
+      var icoTrans = '<svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>';
+      var icoReveal = '<svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M6.5 12s2.2-3.5 5.5-3.5S17.5 12 17.5 12s-2.2 3.5-5.5 3.5S6.5 12 6.5 12z"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>';
+      var icoVerify = '<svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+      var icoIf = '<svg class="ui-ico ico-if" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>';
+      var icoMoney = '<svg class="ui-ico ico-money" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M15 9.5a2.5 2.5 0 0 0-2.5-2h-1a2.2 2.2 0 0 0 0 4.4h1a2.2 2.2 0 0 1 0 4.4h-1A2.5 2.5 0 0 1 9 14.5"/><path d="M12 5.5v13"/></svg>';
+      var icoMorale = '<svg class="ui-ico ico-morale" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
+
+      bodyEl.innerHTML =
+        '<div class="guide-top-bar">' +
+        '<span class="guide-stamp-tag">' +
+        escapeHtml(G ? G.stampTag : "编辑部报到 · REVIEWER #2") +
+        "</span>" +
+        '<button class="btn-hud" data-act="toggle-guide-lang">' +
+        icoGlobe +
+        "<span>" +
+        escapeHtml(G ? G.switchLangBtn : "Switch to English") +
+        "</span></button></div>" +
+        '<div class="guide-lead">' +
+        escapeHtml(
+          G
+            ? G.lead
+            : "欢迎坐上传说中的 Reviewer #2 工位！接下来 7 天，你要审查每一篇投稿：揪出造假图表、统计翻车和假开源链接，同时把扎实的好研究放进外审。"
+        ) +
+        "</div>" +
+        '<div class="guide-steps">' +
+        '<div class="guide-step"><span class="guide-step-num">1</span><div class="guide-step-body">' +
+        '<div class="guide-step-title">' +
+        escapeHtml(G ? G.s1Title : "点选可疑区块，圈出实锤证据") +
+        "</div>" +
+        '<div class="guide-step-desc">' +
+        escapeHtml(
+          G
+            ? G.s1Desc
+            : "每篇稿件分为 摘要 / 方法 / 图表 / 统计 / 开源 五块。先点击你认为有鬼的区块（亮黄框锁定）再拒稿，可拿高额精准打假奖金！"
+        ) +
+        "</div></div></div>" +
+        '<div class="guide-step"><span class="guide-step-num">2</span><div class="guide-step-body">' +
+        '<div class="guide-step-title">' +
+        escapeHtml(G ? G.s2Title : "盖下桌拒或放行大印章") +
+        "</div>" +
+        '<div class="guide-step-desc">' +
+        escapeHtml(
+          G
+            ? G.s2Desc
+            : "底部红章【桌拒 REJECT】打回造假/违规稿，绿章【放行 PASS】送审合规文章。放过水文会暴跌期刊 IF 并罚钱，错杀好文也会被主编扣薪。"
+        ) +
+        "</div></div></div>" +
+        '<div class="guide-step"><span class="guide-step-num">3</span><div class="guide-step-body">' +
+        '<div class="guide-step-title">' +
+        escapeHtml(G ? G.s3Title : "善用顶部三件核查工具") +
+        "</div>" +
+        '<div class="guide-tools-list">' +
+        '<div class="guide-tool-row"><span class="guide-tool-pill">' +
+        icoTrans +
+        escapeHtml(G ? G.tTransPill : "翻译$3") +
+        "</span><span>" +
+        escapeHtml(G ? G.tTransDesc : "将英文原稿及图表译成中文（商店买 VIP 后永久免费）。") +
+        "</span></div>" +
+        '<div class="guide-tool-row"><span class="guide-tool-pill">' +
+        icoReveal +
+        escapeHtml(G ? G.tRevealPill : "查隐字") +
+        "</span><span>" +
+        escapeHtml(G ? G.tRevealDesc : "全选高亮页面，揪出页缝里 1 号白色隐形字。") +
+        "</span></div>" +
+        '<div class="guide-tool-row"><span class="guide-tool-pill">' +
+        icoVerify +
+        escapeHtml(G ? G.tVerifyPill : "验链接") +
+        "</span><span>" +
+        escapeHtml(G ? G.tVerifyDesc : "检测开源仓库与推荐审稿人邮箱是否造假。") +
+        "</span></div>" +
+        "</div></div></div></div>" +
+        '<div class="guide-stats-row">' +
+        '<div class="guide-stat-chip"><div class="guide-stat-head">' +
+        icoIf +
+        escapeHtml(G ? G.statIfTitle : "影响因子 IF") +
+        "</div><div>" +
+        escapeHtml(G ? G.statIfDesc : "归零即被踢出 SCI") +
+        "</div></div>" +
+        '<div class="guide-stat-chip"><div class="guide-stat-head">' +
+        icoMoney +
+        escapeHtml(G ? G.statCashTitle : "存款 $") +
+        "</div><div>" +
+        escapeHtml(G ? G.statCashDesc : "每日 -$25 房租咖啡") +
+        "</div></div>" +
+        '<div class="guide-stat-chip"><div class="guide-stat-head">' +
+        icoMorale +
+        escapeHtml(G ? G.statMoraleTitle : "学术良心") +
+        "</div><div>" +
+        escapeHtml(G ? G.statMoraleDesc : "影响 5 种大结局") +
+        "</div></div></div>" +
+        '<button class="btn-action-wide btn-guide-start" data-act="dismiss-guide">' +
+        escapeHtml(G ? G.btnStart : "打卡上班 · 开始审稿 →") +
+        "</button>";
+      return;
+    }
+
     if (activeDrawer === "shop") {
       overlay.classList.remove("hidden");
       var formattedCash = Engine.formatCash(state.money);
@@ -755,6 +874,9 @@ window.PapersGame = window.PapersGame || {};
         '<div style="display:flex;gap:8px;margin-top:10px">' +
         '<button class="btn-action-wide" data-act="close-drawer">' +
         (en ? U.btnBackDesk : "返回审稿桌") +
+        "</button>" +
+        '<button class="btn-action-wide" style="background:#334155" data-act="open-guide">' +
+        (en ? U.btnHowToPlay : "玩法说明") +
         "</button>" +
         '<button class="btn-action-wide" style="background:#0f766e" data-act="switch-mode">' +
         (state.mode === "campaign"
@@ -1070,6 +1192,16 @@ window.PapersGame = window.PapersGame || {};
       } else if (act === "close-drawer") {
         activeDrawer = null;
         renderModals();
+      } else if (act === "dismiss-guide") {
+        markGuideSeen();
+        activeDrawer = null;
+        renderModals();
+      } else if (act === "open-guide") {
+        activeDrawer = "guide";
+        renderModals();
+      } else if (act === "toggle-guide-lang") {
+        Engine.toggleLanguage(state);
+        renderAll();
       } else if (act === "new-campaign") {
         activeDrawer = null;
         state = Engine.createInitialState("campaign", state.lang);
@@ -1092,6 +1224,16 @@ window.PapersGame = window.PapersGame || {};
 
   document.addEventListener("DOMContentLoaded", function () {
     bindEvents();
+    if (
+      !hasSeenGuide() &&
+      !state.ending &&
+      !state.daySummary &&
+      !state.lastResult &&
+      !state.activeRebuttal &&
+      !state.rebuttalResult
+    ) {
+      activeDrawer = "guide";
+    }
     renderAll();
   });
 })();
