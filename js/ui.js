@@ -246,6 +246,13 @@ window.PapersGame = window.PapersGame || {};
     $("lbl-accept-main").textContent = en ? U.btnAcceptMain : "放行 PASS";
     $("lbl-accept-sub").textContent = en ? U.btnAcceptSub : "送审合规好文章";
 
+    var ghBtn = $("btn-github");
+    if (ghBtn) {
+      ghBtn.title = en
+        ? U.githubTooltip
+        : "GitHub 开源仓库 · 欢迎 Star 或提交 PR 贡献新梗";
+    }
+
     var toolsLbl = $("lbl-desk-tools");
     if (toolsLbl) toolsLbl.textContent = en ? "DESK INSPECTION TOOLS" : "桌面审稿核查工具";
     var navLbl = $("lbl-desk-nav");
@@ -946,7 +953,11 @@ window.PapersGame = window.PapersGame || {};
         "</div></div></div>" +
         '<button class="btn-action-wide btn-guide-start" data-act="dismiss-guide">' +
         escapeHtml(G ? G.btnStart : "打卡上班 · 开始审稿 →") +
-        "</button>";
+        "</button>" +
+        '<a class="guide-oss-link" href="https://github.com/Carsonn-Liu/papers-please-reviewer2" target="_blank" rel="noopener noreferrer">' +
+        '<svg class="ui-ico ico-github" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.38 9.38 0 0 1 12 6.95c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2z"/></svg>' +
+        escapeHtml(en ? U.githubGuideLink : "开源仓库 · 欢迎来 GitHub 逛逛或提 PR 贡献新梗 ↗") +
+        "</a>";
       return;
     }
 
@@ -1377,6 +1388,18 @@ window.PapersGame = window.PapersGame || {};
       }
       listHtml +=
         "</div>" +
+        '<div class="github-contrib-banner">' +
+        '<div class="github-contrib-text">' +
+        escapeHtml(
+          en
+            ? U.githubContribText
+            : "💡 遇到过更离谱的真实科研/生信黑幽默梗？欢迎去 GitHub 提交 Issue 或 PR 一起扩充图鉴！"
+        ) +
+        "</div>" +
+        '<a class="github-contrib-btn" href="https://github.com/Carsonn-Liu/papers-please-reviewer2" target="_blank" rel="noopener noreferrer">' +
+        '<svg class="ui-ico ico-github" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.38 9.38 0 0 1 12 6.95c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2z"/></svg>' +
+        escapeHtml(en ? U.githubContribBtn : "GitHub 贡献新梗 →") +
+        "</a></div>" +
         '<div style="display:flex;gap:8px;margin-top:8px">' +
         '<button class="btn-action-wide" style="background:#d97706" data-act="open-poster">' +
         (en ? U.btnPoster : "📸 生成战绩海报") +

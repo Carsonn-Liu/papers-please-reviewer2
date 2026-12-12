@@ -152,7 +152,11 @@ window.PapersGame.I18N_EN = {
       return "📊 Run Stats: Reviewed <strong>" + rev + "</strong> | Best Streak <strong>" + strk + "</strong> | Rebuttals Won <strong>" + reb + "</strong> | Memes <strong>" + u + "/" + t + "</strong>";
     },
     btnGenPosterCTA: "📸 Generate Shareable 'Reviewer #2 Verdict Card' PNG",
-    btnHowToPlay: "How to Play"
+    btnHowToPlay: "How to Play",
+    githubTooltip: "Open Source on GitHub · Star or open a PR to contribute new memes!",
+    githubGuideLink: "Open source on GitHub · Star or open a PR with new academic memes ↗",
+    githubContribText: "💡 Know an even wilder real academic or bioinfo blooper? Submit an Issue or PR on GitHub to add it to the Codex!",
+    githubContribBtn: "Contribute on GitHub →"
   },
 
   GUIDE: {
