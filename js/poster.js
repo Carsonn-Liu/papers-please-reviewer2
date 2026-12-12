@@ -121,7 +121,7 @@ window.PapersGame = window.PapersGame || {};
         "“p = 0.09 也能叫边缘显著，对称火山图更是对称美学——只要茶水费到位，今晚就能 Online！”"
       );
     }
-    if (state.flags && state.flags.saved_xiaolin && state.morale >= 75) {
+    if (state.flags && state.flags.saved_phd404 && state.morale >= 75) {
       return build(
         "PHD GUARDIAN",
         "#1b7a3d",

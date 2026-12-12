@@ -1171,10 +1171,10 @@ window.PapersGame = window.PapersGame || {};
         var bText = "";
         if (en && EN().BUTTERFLY[keys[b]]) {
           bText = EN().BUTTERFLY[keys[b]];
-        } else if (keys[b] === "xiaolinCandy") {
+        } else if (keys[b] === "phd404Candy") {
           bText =
             "🍬 【蝴蝶效应来信】Day 2 被你善意放过一马的博七延毕生 #404 顺利通过了毕业答辩！他寄来了一盒喜糖和 $15 咖啡礼金，感谢你救了他的家庭（良心 +20，存款 +$15）。";
-        } else if (keys[b] === "wangBacklash") {
+        } else if (keys[b] === "bigshotBacklash") {
           bText =
             "💣 【蝴蝶效应爆雷】糟了！Day 3 你迫于压力放行的创刊大牛教授“左右镜像对称火山图”被网友捅上了热搜，本刊被迫发撤稿声明，期刊 IF 暴跌 -1.3！";
         } else if (keys[b] === "reviserAward") {

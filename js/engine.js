@@ -12,8 +12,9 @@
 window.PapersGame = window.PapersGame || {};
 
 (function () {
-  var SAVE_KEY = "papers_please_bioinfo_v7";
+  var SAVE_KEY = "papers_please_bioinfo_v8";
   var PREV_KEYS = [
+    "papers_please_bioinfo_v7",
     "papers_please_bioinfo_v6",
     "papers_please_bioinfo_v5",
     "papers_please_bioinfo_v4",
@@ -257,7 +258,14 @@ window.PapersGame = window.PapersGame || {};
           if (oldObj) {
             if (!explicitLang && oldObj.lang) st.lang = oldObj.lang;
             st.reviewerName = st.lang === "en" ? "Anon Reviewer #2" : "匿名 Reviewer #2";
-            if (oldObj.unlockedCodex) st.unlockedCodex = oldObj.unlockedCodex;
+            if (oldObj.unlockedCodex) {
+              var oldKeys = Object.keys(oldObj.unlockedCodex);
+              for (var ck = 0; ck < oldKeys.length; ck++) {
+                if (oldObj.unlockedCodex[oldKeys[ck]] && DATA.MEME_CODEX[oldKeys[ck]]) {
+                  st.unlockedCodex[oldKeys[ck]] = true;
+                }
+              }
+            }
             if (oldObj.achievements) st.achievements = oldObj.achievements;
             if (oldObj.endlessBest) {
               st.endlessBest = {
@@ -1652,8 +1660,8 @@ window.PapersGame = window.PapersGame || {};
 
     if (state.flags.first_sharp_hit) grant("first_blood");
     if (state.flags.accepted_cat_author) grant("cat_friend");
-    if (state.flags.got_xiaolin_candy) grant("mercy_heart");
-    if (state.flags.rejected_wang_tyrant) grant("anti_tyrant");
+    if (state.flags.got_phd404_candy) grant("mercy_heart");
+    if (state.flags.rejected_bigshot_tyrant) grant("anti_tyrant");
     if (state.flags.revenged_ex_pi) grant("revenge_pi");
     if (state.flags.defended_true_science) grant("true_science");
     if (state.rebuttalWins >= 3) grant("rebuttal_king");
@@ -1667,7 +1675,7 @@ window.PapersGame = window.PapersGame || {};
     if ((state.crossCaught || 0) >= 3) grant("cross_detective");
     if ((state.aiOverrides || 0) >= 1) grant("ai_skeptic");
     if (state.flags.cleared_day10) grant("day10_clear");
-    if (state.flags.rejected_wang_tyrant && state.flags.double_rejected_bigshot) grant("double_slayer");
+    if (state.flags.rejected_bigshot_tyrant && state.flags.double_rejected_bigshot) grant("double_slayer");
     if (state.flags.couped_corrupt_eic) grant("coup_leader");
     if (state.flags.cleared_day14) grant("day14_clear");
     if (state.mode === "endless" && state.impactFactor >= 10.0) grant("endless_q1");
@@ -2129,17 +2137,17 @@ window.PapersGame = window.PapersGame || {};
     var rent = DATA.DAILY_LIVING_COST - (hasShopItem(state, "espresso_pro") ? 8 : 0);
     state.money -= rent;
 
-    if (state.day === 5 && state.flags.saved_xiaolin) {
+    if (state.day === 5 && state.flags.saved_phd404) {
       state.morale = Math.min(100, state.morale + 20);
       state.money += 15;
-      state.flags.got_xiaolin_candy = true;
+      state.flags.got_phd404_candy = true;
       dayNewAchIds = checkAchievements(state);
-      butterflyKeys.push("xiaolinCandy");
+      butterflyKeys.push("phd404Candy");
     }
 
-    if (state.day === 6 && state.flags.passed_wang_fraud) {
+    if (state.day === 6 && state.flags.passed_bigshot_fraud) {
       state.impactFactor = Math.max(0, +(state.impactFactor - 1.3).toFixed(2));
-      butterflyKeys.push("wangBacklash");
+      butterflyKeys.push("bigshotBacklash");
     }
 
     if (state.day === 10) {

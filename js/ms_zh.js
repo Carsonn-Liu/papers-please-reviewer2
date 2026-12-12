@@ -113,7 +113,7 @@ window.PapersGame.MS_ZH = {
     ai_regenerate: {
       content: "【机翻】上述多组学发现将彻底改变精准肿瘤学。[重新生成回答 Regenerate response] [复制文本] 免费研究预览版。"
     },
-    crappy_gabor: {
+    rival_draft_note: {
       content: "【机翻】本聚类算法显著优于既有启发式方法（给二作的内部批注：这里要不要顺便引一下隔壁课题组那篇巨水无比的垃圾旧论文凑引用数？交稿前千万记得删掉这句！）。"
     },
     tortured_phrases: {
@@ -149,7 +149,7 @@ window.PapersGame.MS_ZH = {
     umap_dinosaur: {
       content: "【机翻】通过精心微调 UMAP 参数 min_dist=0.001，肿瘤细胞降维散点呈现出清晰的霸王龙剪影轮廓，有力证明了癌细胞在演化上重演了侏罗纪恐龙返祖现象！"
     },
-    excel_gene_date: {
+    spreadsheet_gene_date: {
       content: "【机翻】从表格文件 final_v9.xlsx 导出的三大核心枢纽基因分别为“3月1日 (01-Mar)”、“9月2日 (02-Sep)”与“12月1日 (01-Dec)”，首次揭示了日历驱动的细胞信号通路。"
     },
     wrong_genome: {
@@ -279,7 +279,7 @@ window.PapersGame.MS_ZH = {
     peer_review_pay_to_pass: {
       content: "【机翻】极速审稿包过回执 #VIP-777：已支付 $4,800 特快版面费，享 48 小时保证录用通道。"
     },
-    github_commit_only_delete: {
+    repo_commit_only_delete: {
       content: "【机翻】开源仓库: shadow-lab/reproduce-me（完整公开发布版 v1.0）"
     },
     supplementary_500mb_pdf_table: {

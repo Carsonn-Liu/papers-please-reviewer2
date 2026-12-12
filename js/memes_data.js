@@ -317,7 +317,7 @@ window.PapersGame.DATA = {
       ]
     },
     {
-      id: "reb_excel_march",
+      id: "reb_spreadsheet_march",
       authorTag: "三月一日基因发现者",
       excuse: "“谁规定人类基因组里不能有叫『01-Mar』和『02-Sep』的新型长链非编码 RNA？这是我们团队首次命名的春秋季候特异转录本！”",
       options: [
@@ -662,7 +662,7 @@ window.PapersGame.DATA = {
   MEME_CODEX: {
     ai_as_llm: { name: "聊天框的礼貌寒暄", origin: "多篇撤稿论文正文开头直接留着对话工具的 \"Sure! Here is a polished abstract...\" 忘了删。" },
     ai_regenerate: { name: "按钮复读机", origin: "PubPeer 抓获超 28 篇论文把网页底部的 [Regenerate response] 按钮文字一起粘进了正文。" },
-    crappy_gabor: { name: "忘删的同行拉踩", origin: "学界经典乌龙：正式发表版里忘删括号批注，询问要不要顺便引隔壁组那篇巨水的老论文。" },
+    rival_draft_note: { name: "忘删的同行拉踩", origin: "学界经典乌龙：正式发表版里忘删括号批注，询问要不要顺便引隔壁组那篇巨水的老论文。" },
     bro_trust_me: { name: "信我兄弟文献法", origin: "学位论文真实翻车：占位写了句 [Citation: Bro trust me]，直到印出来都没改。" },
     predatory_spam: { name: "退订邮件循环体", origin: "学者把重复几百遍的退订邮件抱怨投给水刊钓鱼，竟一字未审直接获接收。" },
     tortured_phrases: { name: "任意丛林降重神词", origin: "论文工坊为躲查重把随机森林机翻成 Arbitrary Jungle、大数据翻成 Colossal Information。" },
@@ -682,9 +682,9 @@ window.PapersGame.DATA = {
     umap_dinosaur: { name: "UMAP 恐龙看图说话", origin: "因为 UMAP 调参后散点形状碰巧像一只霸王龙，作者据此提出“肿瘤古生物返祖演化轨迹假说”。" },
     km_spaghetti: { name: "麻花倒涨生存曲线", origin: "两条 KM 生存曲线交叉六次且后半段存活率往回倒涨（死而复生），右上角硬标 p = 1e-14。" },
     wb_clone: { name: "八胞胎克隆电泳条带", origin: "致敬图像打假界经典名场面：8 个泳道连右上角小墨点歪钩都 100% 克隆，还留着刺眼的纯白抠图框。" },
-    heatmap_ms_paint: { name: "对角线自相关重大突破", origin: "指着相关性热图主对角线（基因与它自己 r = 1.00）欢呼重大突破，顶部聚类树还是鼠标手绘的。" },
+    heatmap_handdrawn: { name: "对角线自相关重大突破", origin: "指着相关性热图主对角线（基因与它自己 r = 1.00）欢呼重大突破，顶部聚类树还是鼠标手绘的。" },
     gwas_stratification: { name: "跨洲际飘红曼哈顿图", origin: "病例采自本地医院、对照直接下北欧公共库不做祖源校正，22 条染色体全线飘红 λ_GC = 14.8！" },
-    excel_gene_date: { name: "三月一日基因惨案", origin: "表格软件自动把 MARCH1、SEPT2 改成 3月1日 和 9月2日，作者顺势发明日历节律通路。" },
+    spreadsheet_gene_date: { name: "三月一日基因惨案", origin: "表格软件自动把 MARCH1、SEPT2 改成 3月1日 和 9月2日，作者顺势发明日历节律通路。" },
     wrong_genome: { name: "跨物种比对鬼才", origin: "标题研究人类大脑皮层，比对脚本直接套用了师姐留下的斑马鱼参考基因组 GRCz11。" },
     hg19_hg38_chimera: { name: "hg19 与 hg38 坐标缝合怪", origin: "病例用 hg19、对照用 GRCh38 不做 liftOver 硬算差异位点，喜提 99.4% 位移假阳性。" },
     tpm_into_deseq2: { name: "拿 TPM 小数硬喂 DESeq2", origin: "生信万年死罪：把取过对数的 log2(TPM+1) 四舍五入成整数硬塞给只吃原始 Raw Counts 的 DESeq2。" },
@@ -737,7 +737,7 @@ window.PapersGame.DATA = {
     csv_semicolon_shift: { name: "分号错列把邮编算成神基因", origin: "拿逗号分隔符去读欧洲分号 CSV，把患者邮政编码错列读进 TP53 表达量栏，喜提明星标志物 Postal_Code_40404。" },
     peer_review_pay_to_pass: { name: "4800美元11秒极速包过回执", origin: "开源附件里忘删付费加急回执：缴纳 $4,800 特快版面费，两位水刊审稿人在 11 秒内火速提交了全五星录用意见。" },
     dead_patient_followup: { name: "去世三年患者填出104%问卷", origin: "5 年期临床生活质量随访问卷回收率高达 104%，甚至包含 14 份由第 1 年已病故患者亲手填回的满意度表。" },
-    github_commit_only_delete: { name: "审稿前删光代码只剩.DS_Store", origin: "开源仓库最新一条名为“审稿前整理”的 commit 一次性删光了 142 个脚本文件，只留下一个 .DS_Store。" },
+    repo_commit_only_delete: { name: "审稿前删光代码只剩.DS_Store", origin: "开源仓库最新一条名为“审稿前整理”的 commit 一次性删光了 142 个脚本文件，只留下一个 .DS_Store。" },
     supplementary_500mb_pdf_table: { name: "680页72dpi倒扫加密PDF基因表", origin: "生信人噩梦：把 24,000 行差异基因表打印出来、倒着 72 dpi 扫描成 680 页带密码保护的 PDF 当“开源数据”。" },
     ai_reviewer_inception_note: { name: "白字勒索拔掉AI审稿人GPU电源", origin: "赛博时代新奇观：页缝 1 号白字直接威胁 AI 审稿助手“不给 10/10 直接放行，你的开发者今晚就拔你 GPU 电源！”" }
   },
@@ -940,7 +940,7 @@ window.PapersGame.DATA = {
       roast: "把网页底部的 Regenerate response 按钮文字都原封不动粘进正文了，今日最佳省流奖！"
     },
     {
-      memeId: "crappy_gabor",
+      memeId: "rival_draft_note",
       minDay: 1,
       field: "abstract",
       content: "Our clustering outperforms prior heuristics (师兄批注：这里要不要顺便引一下隔壁组那篇巨水无比的老论文凑引用？交稿前记得删掉这句!).",
@@ -1087,10 +1087,10 @@ window.PapersGame.DATA = {
       roast: "Western Blot 八个泳道的条带连右上角的小墨点歪钩都一模一样，第三道还留着纯白抠图方框！"
     },
     {
-      memeId: "heatmap_ms_paint",
+      memeId: "heatmap_handdrawn",
       minDay: 3,
       field: "figure",
-      plotType: "heatmap_ms_paint",
+      plotType: "heatmap_handdrawn",
       roast: "指着相关性热图的主对角线（基因和它自己 r = 1.00）欢呼重大突破，上面的聚类树还是鼠标手绘的波浪线！"
     },
     {
@@ -1103,10 +1103,10 @@ window.PapersGame.DATA = {
 
     // --- Day 4 (9 种) ---
     {
-      memeId: "excel_gene_date",
+      memeId: "spreadsheet_gene_date",
       minDay: 4,
       field: "methods",
-      rebuttalId: "reb_excel_march",
+      rebuttalId: "reb_spreadsheet_march",
       content: "Top hub genes exported from final_v9.xlsx were identified as '01-Mar', '02-Sep', and '01-Dec', revealing a novel calendar-driven pathway.",
       roast: "表格软件把 MARCH1 和 SEPT2 转成了 3月1日 和 9月2日，你居然还顺势编出了日历节律通路？！"
     },
@@ -1515,7 +1515,7 @@ window.PapersGame.DATA = {
       roast: "花 $4,800 买 48 小时包过通道，审稿人 11 秒就审完万字论文打满分——这是学术出版还是外卖加急单？！"
     },
     {
-      memeId: "github_commit_only_delete",
+      memeId: "repo_commit_only_delete",
       minDay: 13,
       field: "code",
       content: "GitRepo: shadow-lab/reproduce-me (Full Public Release v1.0)",
@@ -2040,7 +2040,7 @@ window.PapersGame.DATA = {
           ifDelta: -0.6,
           moneyDelta: -5,
           moraleDelta: 18,
-          setFlag: "saved_xiaolin",
+          setFlag: "saved_phd404",
           msg: "你叹了口气，悄悄替他把栏目改成了“探索性阴性结果简报”放进了外审。期刊 IF 微跌 0.6，但你今晚睡得格外踏实。"
         },
         onReject: {
@@ -2074,14 +2074,14 @@ window.PapersGame.DATA = {
           ifDelta: -1.1,
           moneyDelta: 45,
           moraleDelta: -22,
-          setFlag: "passed_wang_fraud",
+          setFlag: "passed_bigshot_fraud",
           msg: "你迫于压力盖了绿章，账户瞬间到账 $45 巨款！但那张左右对称得像春联一样的火山图让你良心隐隐作痛（总觉得迟早要爆雷）……"
         },
         onReject: {
           ifDelta: 0.9,
           moneyDelta: -10,
           moraleDelta: 22,
-          setFlag: "rejected_wang_tyrant",
+          setFlag: "rejected_bigshot_tyrant",
           msg: "你直接圈出镜像火山图一锤子桌拒了学阀！主编气得想扣绩效，但整个审稿组私下都在群里给你竖大拇指！"
         }
       }

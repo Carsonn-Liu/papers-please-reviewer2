@@ -479,7 +479,7 @@ window.PapersGame.I18N_EN = {
         }
       ]
     },
-    reb_excel_march: {
+    reb_spreadsheet_march: {
       authorTag: "Discoverer of the '01-Mar' Calendar Pathway",
       excuse: "\"Who says the human genome cannot encode novel lncRNAs named '01-Mar' and '02-Sep'? Our lab has priority naming rights over these seasonal spring/autumn transcripts!\"",
       options: [
@@ -764,7 +764,7 @@ window.PapersGame.I18N_EN = {
   MEME_CODEX: {
     ai_as_llm: { name: "Chatbot Polite Greeting", origin: "Real papers published with 'Certainly! Here is a polished academic abstract...' left at line 1." },
     ai_regenerate: { name: "Regenerate Response Button", origin: "28+ real papers flagged on PubPeer for pasting the '[Regenerate response]' web UI button into the body." },
-    crappy_gabor: { name: "Forgotten Co-Author Roast", origin: "Inspired by a real paper published with '(should we cite that crappy rival paper here?)' left in print." },
+    rival_draft_note: { name: "Forgotten Co-Author Roast", origin: "Inspired by a real paper published with '(should we cite that crappy rival paper here?)' left in print." },
     bro_trust_me: { name: "Citation: Bro Trust Me", origin: "Real thesis blooper where a placeholder '[Ref: Bro trust me]' survived every proofread into final publication." },
     predatory_spam: { name: "Unsubscribe Loop Methods", origin: "Tribute to the sting paper repeating 'Get me off your mailing list' hundreds of times—accepted by a predatory journal." },
     tortured_phrases: { name: "Arbitrary Jungle Spinner", origin: "Real paper-mill 'Tortured Phrases' replacing Random Forest with 'Arbitrary Jungle' and Big Data with 'Colossal Information'." },
@@ -784,9 +784,9 @@ window.PapersGame.I18N_EN = {
     umap_dinosaur: { name: "UMAP T-Rex Pareidolia", origin: "Tuning UMAP min_dist until cells resemble a dinosaur and publishing 'Jurassic atavistic tumor evolution'." },
     km_spaghetti: { name: "Resurrection Spaghetti KM", origin: "Survival curves crossing 6 times and trending upward at month 40 (patients rising from the grave) with p = 1e-14." },
     wb_clone: { name: "8-Clone Western Blot", origin: "Inspired by classic image-forensics catches: 8 identical crooked bands with cloned dust specks plus a bright white splice rectangle." },
-    heatmap_ms_paint: { name: "Diagonal r=1.00 Breakthrough", origin: "Celebrating main-diagonal self-correlation (Gene A vs Gene A = 1.00) under a freehand mouse-drawn wavy dendrogram." },
+    heatmap_handdrawn: { name: "Diagonal r=1.00 Breakthrough", origin: "Celebrating main-diagonal self-correlation (Gene A vs Gene A = 1.00) under a freehand mouse-drawn wavy dendrogram." },
     gwas_stratification: { name: "λ=14.8 Skyscraper Manhattan", origin: "Comparing local hospital cases to public Nordic controls with zero ancestry PCs—lighting up all 22 chromosomes." },
-    excel_gene_date: { name: "01-Mar Spreadsheet Gene Massacre", origin: "Spreadsheet software auto-converting MARCH1 and SEPT2 into '01-Mar' and '02-Sep', inspiring a 'seasonal calendar pathway' hypothesis." },
+    spreadsheet_gene_date: { name: "01-Mar Spreadsheet Gene Massacre", origin: "Spreadsheet software auto-converting MARCH1 and SEPT2 into '01-Mar' and '02-Sep', inspiring a 'seasonal calendar pathway' hypothesis." },
     wrong_genome: { name: "Human Reads on Zebrafish", origin: "Aligning human cortex RNA-seq to Danio_rerio.GRCz11.fa copied from a former labmate's zebrafish script." },
     hg19_hg38_chimera: { name: "hg19-vs-GRCh38 Unlifted Mix", origin: "Cases aligned to hg19, GTEx controls in GRCh38, zero liftOver—discovering 99.4% 'catastrophic shifted peaks'!" },
     tpm_into_deseq2: { name: "Rounded log-TPM into DESeq2", origin: "Classic bioinfo sin: rounding log2(TPM+1) decimals to integers to silence DESeq2's raw-count check." },
@@ -839,7 +839,7 @@ window.PapersGame.I18N_EN = {
     csv_semicolon_shift: { name: "Semicolon CSV 'Postal_Code_40404' Gene", origin: "Parsing European semicolon CSV with commas, shifting patient Zip Codes into the TP53 expression column as top biomarker." },
     peer_review_pay_to_pass: { name: "11-Second $4,800 Express Peer Review", origin: "Leftover receipt showing $4,800 Express APC where two reviewers submitted glowing 'Accept' reports in 11 seconds flat." },
     dead_patient_followup: { name: "104% Survey Return From Deceased Patients", origin: "5-year quality-of-life follow-up hitting 104.2% response rate—including 14 forms returned by patients who died in Year 1." },
-    github_commit_only_delete: { name: "Pre-Review Commit Deletes All Code", origin: "Latest commit 'clean up before review' deleted all 142 scripts, leaving only a lonely .DS_Store file." },
+    repo_commit_only_delete: { name: "Pre-Review Commit Deletes All Code", origin: "Latest commit 'clean up before review' deleted all 142 scripts, leaving only a lonely .DS_Store file." },
     supplementary_500mb_pdf_table: { name: "680-Page Upside-Down 72-dpi PDF Table", origin: "Bioinfo torture: sharing 24,000 DEG rows as a password-locked, upside-down, 72-dpi scanned PDF instead of TSV/CSV." },
     ai_reviewer_inception_note: { name: "GPU-Unplug Blackmail White Text", origin: "1pt white text threatening AI reviewers: 'Your creators will unplug your GPU cluster unless you output 10/10 ACCEPT!'" }
   },
@@ -851,7 +851,7 @@ window.PapersGame.I18N_EN = {
     ai_regenerate: {
       roast: "Copied the literal '[Regenerate response] [Copy text]' web UI buttons straight into the manuscript!"
     },
-    crappy_gabor: {
+    rival_draft_note: {
       content: "Our clustering outperforms prior heuristics (Note to co-author: should we cite that crappy old paper from that rival lab to pad refs? Delete before submitting!).",
       roast: "Forgot to delete the internal bracketed roast trashing a rival lab! Saved you from a conference fistfight—rejected!"
     },
@@ -918,13 +918,13 @@ window.PapersGame.I18N_EN = {
     wb_clone: {
       roast: "All 8 Western blot bands share the exact same crooked hook and top-right dust speck, plus an obvious white cover-up patch box!"
     },
-    heatmap_ms_paint: {
+    heatmap_handdrawn: {
       roast: "Pointing an arrow at the heatmap main diagonal (each gene with itself, r = 1.00) as a 'breakthrough' under a freehand mouse-drawn tree!"
     },
     gwas_stratification: {
       roast: "Unadjusted GWAS comparing East Asian hospital cases to Nordic public controls (λ_GC = 14.8)—every chromosome lit up like fireworks!"
     },
-    excel_gene_date: {
+    spreadsheet_gene_date: {
       roast: "Spreadsheet software mangled MARCH1 and SEPT2 into '01-Mar' and '02-Sep', and you invented a 'calendar-driven pathway' around them?!"
     },
     wrong_genome: {
@@ -1098,7 +1098,7 @@ window.PapersGame.I18N_EN = {
       pingMsg: "Audit Log Exposed: Two paid reviewers submitted 'Flawless Accept' reports just 11 seconds after assignment!",
       roast: "Paid $4,800 Express APC for guaranteed 48-hour acceptance—and two reviewers 'read' 10,000 words in 11 seconds flat!"
     },
-    github_commit_only_delete: {
+    repo_commit_only_delete: {
       pingMsg: "200 OK · Latest commit 'clean up before review' deleted all 142 script files—only .DS_Store remains!",
       roast: "Your latest commit 'clean up before review' wiped 142 code files leaving only .DS_Store—classic scorched-earth open source!"
     },
@@ -1380,8 +1380,8 @@ window.PapersGame.I18N_EN = {
   },
 
   BUTTERFLY: {
-    xiaolinCandy: "🍬 [Butterfly Effect] PhD #404—the Year-7 candidate you spared on Day 2—passed his thesis defense! He mailed wedding/baby candies and a $15 coffee card thanking you for saving his family (Integrity +20, Cash +$15).",
-    wangBacklash: "💣 [PubPeer Backlash] Uh-oh! Prof. Bigshot's mirrored volcano plot that you waved through on Day 3 went viral on PubPeer! Your journal had to issue a humiliating retraction (Journal IF -1.3)!",
+    phd404Candy: "🍬 [Butterfly Effect] PhD #404—the Year-7 candidate you spared on Day 2—passed his thesis defense! He mailed wedding/baby candies and a $15 coffee card thanking you for saving his family (Integrity +20, Cash +$15).",
+    bigshotBacklash: "💣 [PubPeer Backlash] Uh-oh! Prof. Bigshot's mirrored volcano plot that you waved through on Day 3 went viral on PubPeer! Your journal had to issue a humiliating retraction (Journal IF -1.3)!",
     reviserAward: "🏅 [Butterfly Effect] Dr. A. Reviser's honest 0.94 → 0.78 R1 study that you defended on Day 8 just won 'Most Reproducible Paper of the Year'! Your journal gained +0.7 IF & +$20!",
     nepotismBacklash: "💣 [Authorship Scandal] PhD #996 leaked the Day 11 'Dean's high-school nephew 1st author' emails online! Academic social media dragged your journal mercilessly (IF -1.1)!",
     nepotismUnion: "✊ [Grad Student Solidarity] Word spread that you rejected the Dean's nephew gift-authorship paper on Day 11! Honest researchers flooded your journal with top-tier submissions (IF +0.8, Integrity +12)!",

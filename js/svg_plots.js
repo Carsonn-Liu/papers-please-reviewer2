@@ -51,7 +51,7 @@ window.PapersGame = window.PapersGame || {};
         return drawWesternBlot(true, en);
       case "wb_ok":
         return drawWesternBlot(false, en);
-      case "heatmap_ms_paint":
+      case "heatmap_handdrawn":
         return drawHeatmap(rng, true, en);
       case "heatmap_ok":
         return drawHeatmap(rng, false, en);
