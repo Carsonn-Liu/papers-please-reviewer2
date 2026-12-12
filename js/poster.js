@@ -488,7 +488,7 @@ window.PapersGame = window.PapersGame || {};
     var endlessTagZh =
       state.mode === "endless" ? " | 无尽第 " + (state.endlessIssue || 1) + " 期" : "";
     if (state.lang === "en") {
-      var top3En = unlockedNames.slice(-3).join(", ") || "01-Mar Excel genes & mirrored volcano plots";
+      var top3En = unlockedNames.slice(-3).join(", ") || "01-Mar spreadsheet genes & mirrored volcano plots";
       return (
         "I reached Journal IF " +
         state.impactFactor.toFixed(1) +

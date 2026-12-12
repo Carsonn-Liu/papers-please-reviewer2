@@ -1,9 +1,9 @@
 /* ==========================================================================
    《Papers, Please! 请出示论文》
-   English Localization & r/bioinformatics Roast Pack (js/i18n_en.js)
+   English Localization & Bioinformatics Roast Pack (js/i18n_en.js)
    --------------------------------------------------------------------------
    Provides 100% native English UI, Reviewer #2 roasts, Rebuttal duels,
-   Story encounters, 45-Meme Codex, Shop items, Achievements, and Poster copy.
+   Story encounters, 80-Meme Codex, Shop items, Achievements, and Poster copy.
    ========================================================================== */
 
 window.PapersGame = window.PapersGame || {};
@@ -145,7 +145,7 @@ window.PapersGame.I18N_EN = {
     btnSharePoster: "📤 Native Share",
     btnDownloadPoster: "💾 Download PNG",
     btnCopyPostText: "📋 Copy Reddit / X Post Text",
-    copiedAlert: "Copied viral post caption to clipboard! Attach your downloaded PNG card on r/bioinformatics or X!",
+    copiedAlert: "Copied viral post caption to clipboard! Attach your downloaded PNG card and share on Reddit or X!",
     shareFallbackAlert: "Long-press the card image above to save to Photos, or tap [Download PNG]!",
     btnBackEnding: "← Back to Ending Summary",
     endingStatsLine: function (rev, strk, reb, u, t) {
@@ -240,9 +240,9 @@ window.PapersGame.I18N_EN = {
     },
     {
       day: 4,
-      shortTip: "Day 4+: Reject [Excel 01-Mar genes], [TPM fed to DESeq2], [hg19/hg38 mix], [chrY=0 prostate], [AI gibberish]",
+      shortTip: "Day 4+: Reject [01-Mar spreadsheet genes], [TPM fed to DESeq2], [hg19/hg38 mix], [chrY=0 prostate], [AI gibberish]",
       ruleTitle: "Day 4 Rubric: Bioinformatics Pipeline Sins & AI Gibberish",
-      detail: "Reject Excel date-mangled genes (01-Mar), rounded log2(TPM) fed into DESeq2, summing FASTQ ASCII quality chars as expression, mixing hg19 cases with GRCh38 controls without liftOver, prostate cohorts with 0x chrY, cat-typed FASTA motifs, and 'testtomcels' AI pathway diagrams!"
+      detail: "Reject spreadsheet date-mangled genes (01-Mar), rounded log2(TPM) fed into DESeq2, summing FASTQ ASCII quality chars as expression, mixing hg19 cases with GRCh38 controls without liftOver, prostate cohorts with 0x chrY, cat-typed FASTA motifs, and 'testtomcels' AI pathway diagrams!"
     },
     {
       day: 5,
@@ -457,7 +457,7 @@ window.PapersGame.I18N_EN = {
       options: [
         {
           text: "\"And I suppose '[Copy text] Free Preview Version' right next to it is a novel hepatic cytokine? Appeal denied!\"",
-          feedback: "Three minutes of dead silence later, the author quietly withdrew the appeal! Editorial Slack exploded laughing!"
+          feedback: "Three minutes of dead silence later, the author quietly withdrew the appeal! The editorial group chat exploded laughing!"
         },
         {
           text: "\"Ah, regenerative medicine jargon! My apologies, switching to Minor Revision...\"",
@@ -475,7 +475,7 @@ window.PapersGame.I18N_EN = {
         },
         {
           text: "\"Electromagnetic quantum biology sounds cutting-edge! Let's add a caveat and publish.\"",
-          feedback: "r/bioinformatics turned your journal into the meme of the month!"
+          feedback: "Bioinformatics forums turned your journal into the meme of the month!"
         }
       ]
     },
@@ -484,8 +484,8 @@ window.PapersGame.I18N_EN = {
       excuse: "\"Who says the human genome cannot encode novel lncRNAs named '01-Mar' and '02-Sep'? Our lab has priority naming rights over these seasonal spring/autumn transcripts!\"",
       options: [
         {
-          text: "\"HGNC renamed MARCH1 to MARCHF1 four years ago specifically because people like you double-click TSVs in Excel! Rejected!\"",
-          feedback: "Bioinformatics fatality! The author shamefully disabled Excel auto-date conversion!"
+          text: "\"HGNC renamed MARCH1 to MARCHF1 four years ago specifically because people like you double-click TSVs in spreadsheet software! Rejected!\"",
+          feedback: "Bioinformatics fatality! The author shamefully disabled spreadsheet auto-date conversion!"
         },
         {
           text: "\"Fair point, discoverers do get naming rights. Keep the calendar genes.\"",
@@ -523,7 +523,7 @@ window.PapersGame.I18N_EN = {
     },
     reb_wb_clone: {
       authorTag: "8-Twin Cloned Western Blot Lab",
-      excuse: "\"You accuse our 8 identical actin bands and matching top-right dust specks of Photoshop cloning—when in fact this proves our pipetting reproducibility has reached atomic perfection!\"",
+      excuse: "\"You accuse our 8 identical actin bands and matching top-right dust specks of image-editor cloning—when in fact this proves our pipetting reproducibility has reached atomic perfection!\"",
       options: [
         {
           text: "\"Reproducing the exact dust bubble across 8 lanes violates thermodynamics. Upload uncropped full-membrane raw blots or goodbye!\"",
@@ -540,7 +540,7 @@ window.PapersGame.I18N_EN = {
       excuse: "\"Our code IS open-source! I shared 'MyPC/Desktop/New_Folder(3)' on our dorm LAN—if reviewers can't open it, that's their fault for not connecting to Dorm Building #3 Wi-Fi!\"",
       options: [
         {
-          text: "\"Should we also buy Reviewer #2 a train ticket to sit on your bunk bed? Put it on GitHub/Zenodo with a DOI or stay rejected!\"",
+          text: "\"Should we also buy Reviewer #2 a train ticket to sit on your bunk bed? Put it in a public Git repo / Zenodo with a DOI or stay rejected!\"",
           feedback: "Legendary clapback pinned to the editorial office wall of fame!"
         },
         {
@@ -573,7 +573,7 @@ window.PapersGame.I18N_EN = {
         },
         {
           text: "\"Saving toner is admirable—add a tiny footnote and we'll publish.\"",
-          feedback: "Data-viz Twitter roasted your chart as Worst Crime Against Axes of the Year!"
+          feedback: "Data-viz forums roasted your chart as Worst Crime Against Axes of the Year!"
         }
       ]
     },
@@ -699,7 +699,7 @@ window.PapersGame.I18N_EN = {
         },
         {
           text: "\"Proactively citing future science is visionary—granting Major Revision.\"",
-          feedback: "Crossref sent an official compliance warning to your publisher!"
+          feedback: "The DOI registry sent an official compliance warning to your publisher!"
         }
       ]
     },
@@ -779,14 +779,14 @@ window.PapersGame.I18N_EN = {
     pseudoreplication_n1: { name: "1 Mouse × 30 Technical Reps", origin: "Measuring the exact same tube of blood from 1 mouse 30 times in one afternoon and calling it n = 30 independent animals." },
     pca_2pts_ellipse: { name: "2-Point 95% Confidence Ellipse", origin: "Drawing giant 95% confidence ellipses around n = 2 dots per group after manually crossing out the 3rd outlier dot." },
     zero_dropout_corr: { name: "Double-Zero Dropout r=0.999", origin: "Computing raw Pearson r across 99.95%-zero scRNA-seq dropouts so two unexpressed genes correlate at r = 0.9994." },
-    volcano_mirror: { name: "Pixel-Mirrored Volcano Plot", origin: "Flipping up-regulated dots horizontally in Photoshop to invent perfectly symmetrical down-regulated genes." },
+    volcano_mirror: { name: "Pixel-Mirrored Volcano Plot", origin: "Flipping up-regulated dots horizontally in an image editor to invent perfectly symmetrical down-regulated genes." },
     umap_batch: { name: "Friday Blackout UMAP Batch", origin: "Two crisp scRNA clusters: 100% of cases sequenced Tuesday, 100% of controls sequenced Friday after a server blackout." },
     umap_dinosaur: { name: "UMAP T-Rex Pareidolia", origin: "Tuning UMAP min_dist until cells resemble a dinosaur and publishing 'Jurassic atavistic tumor evolution'." },
     km_spaghetti: { name: "Resurrection Spaghetti KM", origin: "Survival curves crossing 6 times and trending upward at month 40 (patients rising from the grave) with p = 1e-14." },
     wb_clone: { name: "8-Clone Western Blot", origin: "Inspired by classic image-forensics catches: 8 identical crooked bands with cloned dust specks plus a bright white splice rectangle." },
-    heatmap_ms_paint: { name: "Diagonal r=1.00 Breakthrough", origin: "Celebrating main-diagonal self-correlation (Gene A vs Gene A = 1.00) under a freehand Paint wavy dendrogram." },
+    heatmap_ms_paint: { name: "Diagonal r=1.00 Breakthrough", origin: "Celebrating main-diagonal self-correlation (Gene A vs Gene A = 1.00) under a freehand mouse-drawn wavy dendrogram." },
     gwas_stratification: { name: "λ=14.8 Skyscraper Manhattan", origin: "Comparing local hospital cases to public Nordic controls with zero ancestry PCs—lighting up all 22 chromosomes." },
-    excel_gene_date: { name: "01-Mar Excel Gene Massacre", origin: "Excel auto-converting MARCH1 and SEPT2 into '01-Mar' and '02-Sep', inspiring a 'seasonal calendar pathway' hypothesis." },
+    excel_gene_date: { name: "01-Mar Spreadsheet Gene Massacre", origin: "Spreadsheet software auto-converting MARCH1 and SEPT2 into '01-Mar' and '02-Sep', inspiring a 'seasonal calendar pathway' hypothesis." },
     wrong_genome: { name: "Human Reads on Zebrafish", origin: "Aligning human cortex RNA-seq to Danio_rerio.GRCz11.fa copied from a former labmate's zebrafish script." },
     hg19_hg38_chimera: { name: "hg19-vs-GRCh38 Unlifted Mix", origin: "Cases aligned to hg19, GTEx controls in GRCh38, zero liftOver—discovering 99.4% 'catastrophic shifted peaks'!" },
     tpm_into_deseq2: { name: "Rounded log-TPM into DESeq2", origin: "Classic bioinfo sin: rounding log2(TPM+1) decimals to integers to silence DESeq2's raw-count check." },
@@ -820,7 +820,7 @@ window.PapersGame.I18N_EN = {
     adapter_novel_virus: { name: "Sequencing Adapter Novel Virus", origin: "Forgetting to trim universal adapter AGATCGGAAGAGC and assembling a 'novel virus' found in ultrapure water." },
     mito_88_stemcell: { name: "88% Mito Dead-Cell Stem Cell", origin: "Skipping scRNA-seq QC and naming an 88%-mitochondrial ruptured-cell cluster 'Hyper-Energetic Stem Cells'." },
     mouse_caps_human_go: { name: "Case-Mismatch 'Uncharted Biology'", origin: "Querying ALL-CAPS human genes against a Title-Case mouse GO library and calling 0 hits 'brand-new biology'." },
-    repo_coming_soon: { name: "3-Year 'Coming Soon' Empty Repo", origin: "Open-source link leading to an empty GitHub repo with one 3-year-old README: 'Coming soon after acceptance :)'." },
+    repo_coming_soon: { name: "3-Year 'Coming Soon' Empty Repo", origin: "Open-source link leading to an empty public Git repo with one 3-year-old README: 'Coming soon after acceptance :)'." },
     fake_doi_hallucination: { name: "Hallucinated 2028 Ghost DOI", origin: "Citing an LLM-fabricated future 2028 paper from an imaginary journal with a 404 DOI." },
     coi_99_equity: { name: "Zero-COI 99.4% Equity Owner", origin: "Solemnly declaring 'zero conflicts of interest' while owning 99.4% equity in the tested supplement company." },
     retracted_cite_chain: { name: "12-Retraction Meta-Analysis", origin: "Pooling 14 trials for a miraculous HR = 0.21 when 12 of the 14 studies were already retracted for fraud." },
@@ -835,8 +835,8 @@ window.PapersGame.I18N_EN = {
     box_plot_n2_quartiles: { name: "n = 2 Full Quartile Boxplot", origin: "Drawing an elaborate box-and-whisker plot with median, Q1, Q3, and whiskers from literally two data points per group." },
     correlation_two_points_r1: { name: "2-Dot Ruler-Line R² = 1.0000", origin: "Fitting a 'Nobel-tier linear law' with R² = 1.0000 (p = NaN) across exactly n = 2 points." },
     salami_slicing_part14: { name: "Salami-Slicing Part 14 of 18", origin: "Peak publication inflation: slicing one 24-mouse experiment into 18 papers—Part 14 examines Mouse #7's left ear on Thursdays." },
-    ghost_instrument_404: { name: "3D-Sculpted Phantom Cryo-EM", origin: "Claiming a 900-kV Super-Titan microscope when the institute owns zero electron microscopes—map was hand-sculpted in a 3D app." },
-    csv_semicolon_shift: { name: "Semicolon CSV 'Postal_Code_90210' Gene", origin: "Parsing European semicolon CSV with commas, shifting patient Zip Codes into the TP53 expression column as top biomarker." },
+    ghost_instrument_404: { name: "3D-Sculpted Phantom Cryo-EM", origin: "Claiming a 900-kV Ultra-Cryo microscope when the institute owns zero electron microscopes—map was hand-sculpted in a 3D app." },
+    csv_semicolon_shift: { name: "Semicolon CSV 'Postal_Code_40404' Gene", origin: "Parsing European semicolon CSV with commas, shifting patient Zip Codes into the TP53 expression column as top biomarker." },
     peer_review_pay_to_pass: { name: "11-Second $4,800 Express Peer Review", origin: "Leftover receipt showing $4,800 Express APC where two reviewers submitted glowing 'Accept' reports in 11 seconds flat." },
     dead_patient_followup: { name: "104% Survey Return From Deceased Patients", origin: "5-year quality-of-life follow-up hitting 104.2% response rate—including 14 forms returned by patients who died in Year 1." },
     github_commit_only_delete: { name: "Pre-Review Commit Deletes All Code", origin: "Latest commit 'clean up before review' deleted all 142 scripts, leaving only a lonely .DS_Store file." },
@@ -904,7 +904,7 @@ window.PapersGame.I18N_EN = {
       roast: "Drawing giant 95% confidence ellipses around n = 2 dots per group while crossing out the 3rd dot that landed in the wrong cluster!"
     },
     volcano_mirror: {
-      roast: "Left and right sides of the Volcano Plot are 100% pixel-identical horizontal mirrors! Lazy Photoshop flip busted!"
+      roast: "Left and right sides of the Volcano Plot are 100% pixel-identical horizontal mirrors! Lazy image-editor mirror flip busted!"
     },
     umap_batch: {
       roast: "100% of Tumors sequenced Tuesday, 100% of Controls sequenced Friday after a server power outage—you clustered the utility blackout schedule!"
@@ -916,16 +916,16 @@ window.PapersGame.I18N_EN = {
       roast: "Kaplan-Meier curves cross 6 times AND trend upward at the end (did deceased patients resurrect?!) while claiming p = 1e-14!"
     },
     wb_clone: {
-      roast: "All 8 Western blot bands share the exact same crooked hook and top-right dust speck, plus an obvious white Photoshop patch box!"
+      roast: "All 8 Western blot bands share the exact same crooked hook and top-right dust speck, plus an obvious white cover-up patch box!"
     },
     heatmap_ms_paint: {
-      roast: "Pointing an arrow at the heatmap main diagonal (each gene with itself, r = 1.00) as a 'breakthrough' under a freehand Paint tree!"
+      roast: "Pointing an arrow at the heatmap main diagonal (each gene with itself, r = 1.00) as a 'breakthrough' under a freehand mouse-drawn tree!"
     },
     gwas_stratification: {
       roast: "Unadjusted GWAS comparing East Asian hospital cases to Nordic public controls (λ_GC = 14.8)—every chromosome lit up like fireworks!"
     },
     excel_gene_date: {
-      roast: "Excel mangled MARCH1 and SEPT2 into '01-Mar' and '02-Sep', and you invented a 'calendar-driven pathway' around them?!"
+      roast: "Spreadsheet software mangled MARCH1 and SEPT2 into '01-Mar' and '02-Sep', and you invented a 'calendar-driven pathway' around them?!"
     },
     wrong_genome: {
       content: "Human cortex RNA-seq reads were aligned to Danio_rerio.GRCz11.fa (copied a labmate's zebrafish script without changing the index path).",
@@ -1083,7 +1083,7 @@ window.PapersGame.I18N_EN = {
       roast: "Your institute owns zero electron microscopes—you literally hand-sculpted the '900-kV cryo-EM map' in a 3D modeling app!"
     },
     csv_semicolon_shift: {
-      roast: "Parsed a semicolon CSV with commas, shifting patient zip codes into TP53 expression to 'discover' biomarker Postal_Code_90210!"
+      roast: "Parsed a semicolon CSV with commas, shifting patient zip codes into TP53 expression to 'discover' biomarker Postal_Code_40404!"
     },
     western_blot_upside_down: {
       roast: "Cranked Western blot exposure to 400% solid black void and called an overexposed ink brick 'ubiquitous high expression'!"
@@ -1247,7 +1247,7 @@ window.PapersGame.I18N_EN = {
       authors: "A. Purrson & Dr. Meow Whiskers (2nd author is the 1st author's office tabby cat)",
       pingMsg: "200 OK · Elegant code, includes paw-print checksum signed by Dr. Meow",
       stickyNote: "🐱 Author's Honest Note (Tribute to the 1975 cat co-author physics legend): \"Dear Editor, I wrote this alone but realized I typed 'we' 300 times. Too lazy to replace 'we' with 'I', so I added my office mouse-hunting tabby cat Whiskers as 2nd author. The T2T algorithm & benchmarks are 100% rigorous!\"",
-      onAcceptMsg: "Charmed by the geeky honesty, you stamped PASS! Dr. Meow Whiskers became the first tabby cat in bioinformatics with an H-index, going viral across Academic Twitter!",
+      onAcceptMsg: "Charmed by the geeky honesty, you stamped PASS! Dr. Meow Whiskers became the first tabby cat in bioinformatics with an H-index, going viral across academic social media!",
       onRejectMsg: "By strict authorship policy, you made him global-replace 300 'we's to 'I' and remove the cat. Technically compliant, though science lost a legendary footnote."
     },
     2: {
@@ -1285,7 +1285,7 @@ window.PapersGame.I18N_EN = {
       methods: "Top features selected on full cohort prior to train/test split; Feature #1 weight = Inpatient_Oncology_Ward_ID.",
       pingMsg: "200 OK · Still contains utility functions YOU wrote 3 years ago without credit!",
       stickyNote: "😤 Karma Arrives: Your toxic ex-advisor submitted a '100% accurate cancer foundation model' to YOUR desk! Look closely at his AUROC = 1.0000—Feature #1 is literally whether the patient's room number is in the Oncology Ward!",
-      onAcceptMsg: "You let your ex-advisor's data-leakage fluff pass?! Watching him brag on LinkedIn kept you awake until 4 AM.",
+      onAcceptMsg: "You let your ex-advisor's data-leakage fluff pass?! Watching him brag across professional social media kept you awake until 4 AM.",
       onRejectMsg: "SWEET REVENGE!! You attached a blistering 3,000-word textbook breakdown of his Ward-ID data leakage and slammed a crimson DESK REJECT onto his paper! Pure catharsis!"
     },
     7: {
@@ -1383,7 +1383,7 @@ window.PapersGame.I18N_EN = {
     xiaolinCandy: "🍬 [Butterfly Effect] PhD #404—the Year-7 candidate you spared on Day 2—passed his thesis defense! He mailed wedding/baby candies and a $15 coffee card thanking you for saving his family (Integrity +20, Cash +$15).",
     wangBacklash: "💣 [PubPeer Backlash] Uh-oh! Prof. Bigshot's mirrored volcano plot that you waved through on Day 3 went viral on PubPeer! Your journal had to issue a humiliating retraction (Journal IF -1.3)!",
     reviserAward: "🏅 [Butterfly Effect] Dr. A. Reviser's honest 0.94 → 0.78 R1 study that you defended on Day 8 just won 'Most Reproducible Paper of the Year'! Your journal gained +0.7 IF & +$20!",
-    nepotismBacklash: "💣 [Authorship Scandal] PhD #996 leaked the Day 11 'Dean's high-school nephew 1st author' emails online! Academic Twitter dragged your journal mercilessly (IF -1.1)!",
+    nepotismBacklash: "💣 [Authorship Scandal] PhD #996 leaked the Day 11 'Dean's high-school nephew 1st author' emails online! Academic social media dragged your journal mercilessly (IF -1.1)!",
     nepotismUnion: "✊ [Grad Student Solidarity] Word spread that you rejected the Dean's nephew gift-authorship paper on Day 11! Honest researchers flooded your journal with top-tier submissions (IF +0.8, Integrity +12)!",
     cartelAudit: "🚨 [Citation-Stacking Penalty] The Indexing Board busted the 12-lab citation cartel you joined on Day 13! Emergency citation suppression slapped your journal with -2.4 IF!"
   },
@@ -1438,7 +1438,7 @@ window.PapersGame.I18N_EN = {
     m4Val: function (u, t) { return u + " / " + t + " Caught"; },
     m4Sub: function (a, t) { return "Badges Unlocked: " + a + " / " + t; },
     showcaseHeader: "🔍 Hall of Shame — Busted Live on My Desk:",
-    showcaseEmpty: "✦ No frauds caught yet — go bust some mirrored volcano plots & Excel genes!",
+    showcaseEmpty: "✦ No frauds caught yet — go bust some mirrored volcano plots & 01-Mar spreadsheet genes!",
     footerLeft: "Papers, Please! (Reviewer #2 Edition)",
     footerRight: "80 Real Science Bloopers · Test Your Reviewer #2 Rank",
     personas: {
@@ -1468,7 +1468,7 @@ window.PapersGame.I18N_EN = {
       },
       sleuth: {
         title: "Human PubPeer Image Sleuth",
-        quote: "\"Excel 01-Mar genes, Friday-blackout UMAPs, 8-clone blots, λ=14.8 Manhattans—spotted in 0.5 seconds flat!\""
+        quote: "\"01-Mar spreadsheet genes, Friday-blackout UMAPs, 8-clone blots, λ=14.8 Manhattans—spotted in 0.5 seconds flat!\""
       },
       probation: {
         title: "Probationary Desk Editor",

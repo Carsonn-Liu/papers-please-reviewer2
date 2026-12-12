@@ -322,7 +322,7 @@ window.PapersGame.DATA = {
       excuse: "“谁规定人类基因组里不能有叫『01-Mar』和『02-Sep』的新型长链非编码 RNA？这是我们团队首次命名的春秋季候特异转录本！”",
       options: [
         {
-          text: "“HGNC 早在四年前就把 MARCH1 改名叫 MARCHF1 防你们用 Excel 双击打开了！驳回！”",
+          text: "“HGNC 早在四年前就把 MARCH1 改名叫 MARCHF1 防你们用表格软件双击打开了！驳回！”",
           correct: true,
           feedback: "生信专业降维打击！作者羞愧地关掉了默认自动转日期的表格设置！"
         },
@@ -696,7 +696,7 @@ window.PapersGame.DATA = {
     code_404_local: { name: "本地桌面路径开源", origin: "开源声明慷慨写着代码地址：MyPC/Desktop/新建文件夹(3)/run_final_v9.R。" },
     reasonable_request: { name: "合理请求=已读不回", origin: "实证研究显示，声明“合理请求即提供数据”的论文超 93% 借口硬盘泡水永远要不到数据。" },
     fake_self_reviewer: { name: "自己审自己马甲邮箱", origin: "作者推荐“诺奖级大牛”当审稿人，留的却是自己手机号刚注册的免费邮箱小号企图自审自夸。" },
-    unacknowledgement_rat_food: { name: "反致谢与鼠粮发票套现", origin: "致谢栏阴阳怪气基金委连拒 5 次申请，顺带自爆拿 400 袋动物房鼠粮发票报销版面费。" },
+    unacknowledgement_rat_food: { name: "反致谢与鼠粮发票套现", origin: "致谢栏阴阳怪气资助机构连拒 5 次申请，顺带自爆拿 400 袋动物房鼠粮发票报销版面费。" },
     script_wipe_disk: { name: "格式化硬盘式开源代码", origin: "开源一键复现脚本第一行试图递归清空审稿人服务器根目录腾空间，谁复现谁重装系统。" },
     citation_cement_68: { name: "自引68篇水泥抗冻论文", origin: "生信论文 70 篇参考文献里 68 篇是通讯作者自引，甚至硬塞进了自己早年写的《混凝土抗冻性研究》。" },
     reviewer_placeholder_cite: { name: "露骨求审稿人赐引占位符", origin: "正文忘删模板句：[此处等一审意见回来，哪个审稿人逼我们引他的文章就把他名字填这儿]。" },
@@ -734,7 +734,7 @@ window.PapersGame.DATA = {
     correlation_two_points_r1: { name: "两点连一线 R²=1.000", origin: "总共只有 n = 2 个点，拿直尺一连宣布发现诺奖级 R² = 1.0000 完美线性定律（p = NaN）。" },
     salami_slicing_part14: { name: "一根香肠狂切14篇水文", origin: "顶级切香肠灌水：同一批 24 只鼠连拆 18 篇论文，本篇是第 14 篇——专门研究第 7 号鼠周四下午左耳转录组。" },
     ghost_instrument_404: { name: "3D软件手捏虚拟电镜图", origin: "方法宣称用 900 千伏超级冷冻电镜采集数据，括号却暴露全校根本没买电镜、电子密度图是用 3D 建模软件手捏的。" },
-    csv_semicolon_shift: { name: "分号错列把邮编算成神基因", origin: "拿逗号分隔符去读欧洲分号 CSV，把患者邮政编码错列读进 TP53 表达量栏，喜提明星标志物 Postal_Code_90210。" },
+    csv_semicolon_shift: { name: "分号错列把邮编算成神基因", origin: "拿逗号分隔符去读欧洲分号 CSV，把患者邮政编码错列读进 TP53 表达量栏，喜提明星标志物 Postal_Code_40404。" },
     peer_review_pay_to_pass: { name: "4800美元11秒极速包过回执", origin: "开源附件里忘删付费加急回执：缴纳 $4,800 特快版面费，两位水刊审稿人在 11 秒内火速提交了全五星录用意见。" },
     dead_patient_followup: { name: "去世三年患者填出104%问卷", origin: "5 年期临床生活质量随访问卷回收率高达 104%，甚至包含 14 份由第 1 年已病故患者亲手填回的满意度表。" },
     github_commit_only_delete: { name: "审稿前删光代码只剩.DS_Store", origin: "开源仓库最新一条名为“审稿前整理”的 commit 一次性删光了 142 个脚本文件，只留下一个 .DS_Store。" },
@@ -1220,7 +1220,7 @@ window.PapersGame.DATA = {
       minDay: 5,
       field: "abstract",
       content: "Unacknowledgements: We thank the funding agency for rejecting us 5 times; APC was reimbursed using 400 bags of lab mouse-feed invoices (#MF-882).",
-      roast: "在致谢里阴阳怪气基金委就算了，居然还自爆拿四百袋小鼠饲料发票套现交版面费，财务处已经在路上了！"
+      roast: "在致谢里阴阳怪气资助机构就算了，居然还自爆拿四百袋小鼠饲料发票套现交版面费，财务处已经在路上了！"
     },
     {
       memeId: "citation_cement_68",
@@ -1376,7 +1376,7 @@ window.PapersGame.DATA = {
       minDay: 5,
       field: "code",
       rebuttalId: "reb_ai_hallucinate_ref",
-      content: "Benchmark Baseline & Data DOI: 10.1000/j.imagbio.2028.99999 (J. Doe et al., Journal of Imaginary Genomics, 2028)",
+      content: "Benchmark Baseline & Data DOI: 10.1000/j.imagbio.2028.99999 (A. Nonymous et al., Journal of Imaginary Genomics, 2028)",
       pingStatus: "dead",
       pingMsg: "404 DOI 不存在 · 查无此刊且发表年份为 2028 年，疑似大模型凭空捏造的幻觉文献！",
       roast: "直接引用大模型编造的 2028 年未来期刊论文与假 DOI，连查都没查就交稿！"
@@ -1473,15 +1473,15 @@ window.PapersGame.DATA = {
       memeId: "ghost_instrument_404",
       minDay: 11,
       field: "methods",
-      content: "Atomic-resolution cryo-EM densities were acquired on a 900-kV Super-Titan microscope (Disclosure: our institute owns zero electron microscopes; the 3D map was sculpted manually in a 3D modeling app).",
+      content: "Atomic-resolution cryo-EM densities were acquired on a 900-kV Ultra-Cryo microscope (Disclosure: our institute owns zero electron microscopes; the 3D map was sculpted manually in a 3D modeling app).",
       roast: "全校压根没买冷冻电镜，所谓的原子级电子密度图居然是用 3D 建模软件手捏出来的？！"
     },
     {
       memeId: "csv_semicolon_shift",
       minDay: 12,
       field: "methods",
-      content: "European semicolon-delimited CSV tables were parsed with a comma separator, shifting Patient Age and Zip Code into the TP53 column and discovering top prognostic gene 'Postal_Code_90210'.",
-      roast: "分号 CSV 用逗号读串了列，把病人邮政编码算进基因表达量还吹成头号明星基因 Postal_Code_90210！"
+      content: "European semicolon-delimited CSV tables were parsed with a comma separator, shifting Patient Age and Zip Code into the TP53 column and discovering top prognostic gene 'Postal_Code_40404'.",
+      roast: "分号 CSV 用逗号读串了列，把病人邮政编码算进基因表达量还吹成头号明星基因 Postal_Code_40404！"
     },
     {
       memeId: "western_blot_upside_down",
@@ -1785,7 +1785,7 @@ window.PapersGame.DATA = {
       plotType: "overfit_curve_ok",
       stats: "Median TM-score improved from 0.78 to 0.85 (paired Wilcoxon FDR q = 0.0011).",
       code: {
-        text: "Benchmark Baseline & Data DOI: 10.1000/j.imagbio.2028.99999 (J. Doe et al., Journal of Imaginary Genomics, 2028)",
+        text: "Benchmark Baseline & Data DOI: 10.1000/j.imagbio.2028.99999 (A. Nonymous et al., Journal of Imaginary Genomics, 2028)",
         pingStatus: "dead",
         pingMsg: "404 DOI 不存在 · 查无此刊且发表年份为 2028 年，疑似大模型凭空捏造的幻觉文献！"
       },

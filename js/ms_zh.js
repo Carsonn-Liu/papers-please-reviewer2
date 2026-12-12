@@ -189,7 +189,7 @@ window.PapersGame.MS_ZH = {
       content: "【机翻】运行环境说明：R 语言（课题组服务器 login02 上装的那个版本）、Seurat 包（上周二半夜刚更新的最新版），未记录具体版本号。"
     },
     unacknowledgement_rat_food: {
-      content: "【机翻】反致谢声明：特别“感谢”基金委连续 5 年毙掉我们的诚实本子；本文高昂的开放获取版面费（APC）已通过报销动物房 400 袋小鼠饲料发票（单号 #MF-882）顺利解决。"
+      content: "【机翻】反致谢声明：特别“感谢”资助机构连续 5 年毙掉我们的诚实本子；本文高昂的开放获取版面费（APC）已通过报销动物房 400 袋小鼠饲料发票（单号 #MF-882）顺利解决。"
     },
     citation_cement_68: {
       content: "【机翻】全文共 70 篇参考文献，其中第 [1–68] 篇均引用通讯作者本人早年发表的论文，包括 [文献 42：硅酸盐水泥混凝土冻融耐久性研究, 2014]。"
@@ -235,7 +235,7 @@ window.PapersGame.MS_ZH = {
       content: "【机翻】代码仓库: fast-omics/pan-cancer-ai（完整可复现开源发布版）"
     },
     fake_doi_hallucination: {
-      content: "【机翻】基线对照与数据 DOI: 10.1000/j.imagbio.2028.99999（J. Doe 等，《虚构基因组学杂志》，2028 年）"
+      content: "【机翻】基线对照与数据 DOI: 10.1000/j.imagbio.2028.99999（A. Nonymous 等，《虚构基因组学杂志》，2028 年）"
     },
     coi_99_equity: {
       content: "【机翻】利益冲突声明：全体作者庄严声明不存在任何商业利益冲突（备注：通讯作者持有神药公司 MiraclePill Inc. 99.4% 股权及全部独家专利）。"
@@ -274,7 +274,7 @@ window.PapersGame.MS_ZH = {
       content: "【机翻】原子级冷冻电镜密度图采集自 900 千伏超级电镜（声明：本单位并无任何电子显微镜，该 3D 密度图系在 3D 建模软件中纯手工捏制）。"
     },
     csv_semicolon_shift: {
-      content: "【机翻】采用逗号分隔符直接解析欧洲分号格式 CSV 表格，将患者年龄与邮政编码串列移入 TP53 表达列，从而发现了头号预后神基因 'Postal_Code_90210'。"
+      content: "【机翻】采用逗号分隔符直接解析欧洲分号格式 CSV 表格，将患者年龄与邮政编码串列移入 TP53 表达列，从而发现了头号预后神基因 'Postal_Code_40404'。"
     },
     peer_review_pay_to_pass: {
       content: "【机翻】极速审稿包过回执 #VIP-777：已支付 $4,800 特快版面费，享 48 小时保证录用通道。"
@@ -376,7 +376,7 @@ window.PapersGame.MS_ZH = {
       abstract: "【机翻】应二号审稿人要求，我们增补了与最新里程碑基线研究的全面对比，并更新了全部基准数据集 DOI。",
       methods: "【机翻】在非冗余 PDB 划分（序列一致性 <30%）上采用盲法 RMSD 指标评测。",
       stats: "【机翻】中位 TM-score 从 0.78 提升至 0.85（配对 Wilcoxon FDR q = 0.0011）。",
-      codeText: "基线对照与数据 DOI: 10.1000/j.imagbio.2028.99999（J. Doe 等，《虚构基因组学杂志》，2028 年）"
+      codeText: "基线对照与数据 DOI: 10.1000/j.imagbio.2028.99999（A. Nonymous 等，《虚构基因组学杂志》，2028 年）"
     }
   },
 
