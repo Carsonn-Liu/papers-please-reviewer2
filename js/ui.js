@@ -1066,17 +1066,21 @@ window.PapersGame = window.PapersGame || {};
     }, 320);
   }
 
-  function syncNickFromInput() {
+  function syncNickFromInput(forceRegen) {
     var inp = $("reviewer-nick-input");
     if (!inp) return;
     var trimmed = inp.value.trim();
     var defaultName = isEn() ? "Anon Reviewer #2" : "匿名 Reviewer #2";
-    state.reviewerName = (trimmed || defaultName).slice(0, 20);
-    inp.value = state.reviewerName;
-    Engine.saveGame(state);
-    latestPosterUrl = Poster.generatePosterDataUrl(state);
-    var imgEl = $("poster-img-el");
-    if (imgEl) imgEl.src = latestPosterUrl;
+    var nextName = (trimmed || defaultName).slice(0, 20);
+    var changed = nextName !== state.reviewerName;
+    state.reviewerName = nextName;
+    inp.value = nextName;
+    if (changed || forceRegen || !latestPosterUrl) {
+      Engine.saveGame(state);
+      latestPosterUrl = Poster.generatePosterDataUrl(state);
+      var imgEl = $("poster-img-el");
+      if (imgEl) imgEl.src = latestPosterUrl;
+    }
   }
 
   function bindEvents() {
@@ -1224,21 +1228,30 @@ window.PapersGame = window.PapersGame || {};
         activeDrawer = "poster";
         renderModals();
       } else if (act === "apply-nick") {
-        syncNickFromInput();
+        syncNickFromInput(true);
       } else if (act === "download-poster") {
-        syncNickFromInput();
+        syncNickFromInput(false);
         if (latestPosterUrl) {
-          var prefix = isEn() ? "Reviewer2_Verdict_IF" : "Reviewer2_战绩鉴定卡_IF";
-          Poster.downloadDataUrl(latestPosterUrl, prefix + state.impactFactor.toFixed(1) + ".png");
+          Poster.downloadDataUrl(
+            latestPosterUrl,
+            "Reviewer2_Verdict_IF" + state.impactFactor.toFixed(1) + ".png",
+            function () {
+              window.alert(
+                isEn()
+                  ? "Long-press the verdict card image above and choose 'Save to Photos' to save the HD PNG!"
+                  : "iOS 浏览器若拦截了自动保存，请直接【长按上方海报图片】→ 选择「存储到“照片”」即可保存高清原图！"
+              );
+            }
+          );
         }
       } else if (act === "share-poster") {
-        syncNickFromInput();
+        syncNickFromInput(false);
         if (latestPosterUrl) {
           Poster.shareDataUrlNative(latestPosterUrl, state, function () {
             window.alert(
               isEn()
                 ? EN().UI.shareFallbackAlert
-                : "请直接【长按上方海报图片】保存到手机相册，或点击右侧【下载高清 PNG】！"
+                : "请直接【长按上方海报图片】→ 选择「存储到“照片”」保存高清原图！"
             );
           });
         }

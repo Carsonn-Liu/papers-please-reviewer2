@@ -501,37 +501,101 @@ window.PapersGame = window.PapersGame || {};
     );
   }
 
-  function downloadDataUrl(dataUrl, filename) {
-    var a = document.createElement("a");
-    a.href = dataUrl;
-    a.download = filename || "reviewer2-verdict-card.png";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+  function isIOSDevice() {
+    var ua = (typeof navigator !== "undefined" && navigator.userAgent) || "";
+    var plat = (typeof navigator !== "undefined" && navigator.platform) || "";
+    var touch = (typeof navigator !== "undefined" && navigator.maxTouchPoints) || 0;
+    return /iP(ad|hone|od)/i.test(ua) || (plat === "MacIntel" && touch > 1);
+  }
+
+  function dataUrlToBlob(dataUrl) {
+    var parts = dataUrl.split(",");
+    var mimeMatch = parts[0].match(/:(.*?);/);
+    var mime = mimeMatch ? mimeMatch[1] : "image/png";
+    var bstr = atob(parts[1]);
+    var n = bstr.length;
+    var u8arr = new Uint8Array(n);
+    while (n--) {
+      u8arr[n] = bstr.charCodeAt(n);
+    }
+    return new Blob([u8arr], { type: mime });
+  }
+
+  function openBlobInNewTab(blob, onFallback) {
+    try {
+      var blobUrl = URL.createObjectURL(blob);
+      var win = window.open(blobUrl, "_blank");
+      if (!win) {
+        URL.revokeObjectURL(blobUrl);
+        if (onFallback) onFallback();
+        return;
+      }
+      setTimeout(function () {
+        URL.revokeObjectURL(blobUrl);
+      }, 60000);
+    } catch (e) {
+      if (onFallback) onFallback();
+    }
+  }
+
+  function downloadDataUrl(dataUrl, filename, onFallback) {
+    var safeName = (filename || "reviewer2-verdict-card.png").replace(/[^\w.-]+/g, "_");
+    try {
+      var blob = dataUrlToBlob(dataUrl);
+
+      // iOS Safari silently drops <a download> on data: URLs; use native Share Sheet (Save Image) or Blob preview
+      if (isIOSDevice()) {
+        if (typeof File !== "undefined" && navigator.share && navigator.canShare) {
+          var file = new File([blob], safeName, { type: "image/png" });
+          if (navigator.canShare({ files: [file] })) {
+            navigator.share({ files: [file] }).catch(function (err) {
+              if (err && err.name === "AbortError") return;
+              if (onFallback) onFallback();
+            });
+            return;
+          }
+        }
+        openBlobInNewTab(blob, onFallback);
+        return;
+      }
+
+      var blobUrl = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = blobUrl;
+      a.download = safeName;
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        if (a.parentNode) a.parentNode.removeChild(a);
+        URL.revokeObjectURL(blobUrl);
+      }, 60000);
+    } catch (e) {
+      if (onFallback) onFallback();
+    }
   }
 
   function shareDataUrlNative(dataUrl, state, onFallback) {
     try {
-      if (!navigator.share || !navigator.canShare) {
+      if (!navigator.share || !navigator.canShare || typeof File === "undefined") {
         if (onFallback) onFallback();
         return;
       }
-      var parts = dataUrl.split(",");
-      var bstr = atob(parts[1]);
-      var n = bstr.length;
-      var u8arr = new Uint8Array(n);
-      while (n--) {
-        u8arr[n] = bstr.charCodeAt(n);
-      }
-      var file = new File([u8arr], "reviewer2-card.png", { type: "image/png" });
+      var blob = dataUrlToBlob(dataUrl);
+      var file = new File([blob], "reviewer2-verdict-card.png", { type: "image/png" });
       if (navigator.canShare({ files: [file] })) {
-        navigator
-          .share({
-            title: state.lang === "en" ? "My Reviewer #2 Verdict Card" : "我的 Reviewer #2 审稿战绩鉴定卡",
-            text: buildSocialShareCaption(state),
-            files: [file]
-          })
-          .catch(function () {});
+        // iOS Safari frequently drops the image or rejects when text + files are mixed; send files-only on iOS
+        var payload = isIOSDevice()
+          ? { files: [file] }
+          : {
+              title: state.lang === "en" ? "My Reviewer #2 Verdict Card" : "我的 Reviewer #2 审稿战绩鉴定卡",
+              text: buildSocialShareCaption(state),
+              files: [file]
+            };
+        navigator.share(payload).catch(function (err) {
+          if (err && err.name === "AbortError") return;
+          if (onFallback) onFallback();
+        });
         return;
       }
     } catch (e) {}
