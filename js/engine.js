@@ -1266,10 +1266,10 @@ window.PapersGame = window.PapersGame || {};
       if (state.day === 9 && (state.paperIndexInDay === 1 || Math.random() < 0.5)) {
         return buildCrossPaper(state);
       }
-      if (state.day === 10) {
+      if (state.day >= 10) {
         var d10Roll = Math.random();
-        if (d10Roll < 0.25) return buildR1Paper(state);
-        if (d10Roll < 0.5) return buildCrossPaper(state);
+        if (d10Roll < 0.22) return buildR1Paper(state);
+        if (d10Roll < 0.42) return buildCrossPaper(state);
       }
     } else {
       var modId = state.endlessModifierId || "normal_flow";
@@ -1661,11 +1661,15 @@ window.PapersGame = window.PapersGame || {};
     if (codexCnt >= 20) grant("codex_20");
     if (codexCnt >= 35) grant("codex_35");
     if (codexCnt >= 55) grant("codex_55");
+    if (codexCnt >= 70) grant("codex_70");
     if ((state.r1FakeCaught || 0) >= 3) grant("r1_hunter");
     if ((state.r1GoodPassed || 0) >= 1) grant("r1_fair_judge");
     if ((state.crossCaught || 0) >= 3) grant("cross_detective");
     if ((state.aiOverrides || 0) >= 1) grant("ai_skeptic");
     if (state.flags.cleared_day10) grant("day10_clear");
+    if (state.flags.rejected_wang_tyrant && state.flags.double_rejected_bigshot) grant("double_slayer");
+    if (state.flags.couped_corrupt_eic) grant("coup_leader");
+    if (state.flags.cleared_day14) grant("day14_clear");
     if (state.mode === "endless" && state.impactFactor >= 10.0) grant("endless_q1");
     if (state.endlessBest && state.endlessBest.issues >= 5) grant("endless_issue5");
 
@@ -2138,6 +2142,32 @@ window.PapersGame = window.PapersGame || {};
       butterflyKeys.push("wangBacklash");
     }
 
+    if (state.day === 10) {
+      state.flags.cleared_day10 = true;
+      if (state.flags.honored_r1_postdoc) {
+        state.impactFactor = +(state.impactFactor + 0.7).toFixed(2);
+        state.money += 20;
+        butterflyKeys.push("reviserAward");
+      }
+      dayNewAchIds = dayNewAchIds.concat(checkAchievements(state));
+    }
+
+    if (state.day === 12) {
+      if (state.flags.passed_nepotism_gift) {
+        state.impactFactor = Math.max(0, +(state.impactFactor - 1.1).toFixed(2));
+        butterflyKeys.push("nepotismBacklash");
+      } else if (state.flags.rejected_nepotism_gift) {
+        state.impactFactor = +(state.impactFactor + 0.8).toFixed(2);
+        state.morale = Math.min(100, state.morale + 12);
+        butterflyKeys.push("nepotismUnion");
+      }
+    }
+
+    if (state.day === 13 && state.flags.joined_citation_cartel) {
+      state.impactFactor = Math.max(0, +(state.impactFactor - 2.4).toFixed(2));
+      butterflyKeys.push("cartelAudit");
+    }
+
     if (state.impactFactor <= 0) {
       state.ending = { id: "delisted" };
       saveGame(state);
@@ -2151,7 +2181,7 @@ window.PapersGame = window.PapersGame || {};
     }
 
     if (state.day >= DATA.MAX_DAYS) {
-      state.flags.cleared_day10 = true;
+      state.flags.cleared_day14 = true;
       checkAchievements(state);
       state.ending = computeCampaignVictoryEnding(state);
       saveGame(state);
@@ -2190,14 +2220,17 @@ window.PapersGame = window.PapersGame || {};
   }
 
   function computeCampaignVictoryEnding(state) {
+    if (state.flags.took_eic_puppet_throne) {
+      return { id: "puppet_chief" };
+    }
     if (
-      (state.flags.defended_true_science || state.flags.defended_q1_finale) &&
-      state.impactFactor >= 7.0 &&
+      (state.flags.couped_corrupt_eic || state.flags.defended_true_science || state.flags.defended_q1_finale) &&
+      state.impactFactor >= 7.5 &&
       state.morale >= 75
     ) {
       return { id: "legend_editor" };
     }
-    if (state.flags.took_papermill_bribe || state.morale < 40) {
+    if (state.flags.took_papermill_bribe || state.flags.joined_citation_cartel || state.morale < 40) {
       return { id: "corrupt_mogul" };
     }
     return { id: "robin_hood" };
@@ -2225,30 +2258,37 @@ window.PapersGame = window.PapersGame || {};
           formatCash(state.money) +
           "）。你转行在大学城摆摊卖“Reviewer #2 手打柠檬茶”，专门给被拒稿的博士生免单第二杯。"
       },
-      legend_editor: {
-        title: "👑 真结局：学术界传奇铁面守门人！",
+      puppet_chief: {
+        title: "🪑 隐藏暗黑结局：学术门阀新掌门（傀儡主编）",
         body:
-          "10 天高强度审稿圆满收官！你不仅精准揪出了外星乱码神图、假 R1 返修、跨栏矛盾缝合怪与抗衰财团伪相关，还在申诉对线里把狡辩作者怼得哑口无言！本刊最新影响因子飙升至 IF " +
+          "第 14 天你悄悄给自家主编的 6 点过拟合水文盖下了绿章，顺理成章坐上了真皮主编大椅并收下 $150 金色降落伞（最终存款 " +
+          formatCash(state.money) +
+          "）。从今往后，换你给下一位满怀理想的 Reviewer #2 递加密小纸条了……"
+      },
+      legend_editor: {
+        title: "👑 真结局：大义灭亲·改革派传奇铁面主编！",
+        body:
+          "14 天两周高强度审稿圆满收官！你二杀学阀、识破引用黑帮与 80 种学术奇观，甚至在终局当场桌拒了自家主编的匿名水文，被全体编委推举为清流新主编！本刊影响因子飙升至 IF " +
           state.impactFactor.toFixed(1) +
-          "，现可携带全部存款与装备升任常驻编委进入【无尽季度模式】！"
+          "，现可携带全部存款与装备无缝进入【真·程序化无尽模式】！"
       },
       corrupt_mogul: {
         title: "🕶️ 黑色幽默结局：敛财有道的灰色特刊大亨",
         body:
-          "你顺利熬过了 10 天考核并攒下了 " +
+          "你顺利熬过了 14 天两周考核并攒下了 " +
           formatCash(state.money) +
-          " 巨款，但在金钱与财团面前多次选择了睁一只眼闭一只眼。半年后你独立门户创办了《万能边缘显著期刊 (p = 0.09)》，专收边缘显著特刊，赚得盆满钵满。"
+          " 巨款，但在金钱、门阀与互引黑帮面前多次睁一只眼闭一只眼。半年后你独立门户创办了《万能边缘显著期刊 (p = 0.09)》，赚得盆满钵满。"
       },
       robin_hood: {
         title: "🎓 温暖结局：科研寒冬里的温和守夜人",
         body:
-          "恭喜完成 10 天审稿生涯（最终期刊 IF " +
+          "恭喜完成 14 天两周审稿生涯（最终期刊 IF " +
           state.impactFactor.toFixed(1) +
           " | 存款 " +
           formatCash(state.money) +
           " | 良心 " +
           state.morale +
-          "）！你在狠狠打击造假水文与敷衍返修的同时，也为艰难求生的诚实科研人留了一扇窗。现可带全套装备继续挑战【无尽季度模式】！"
+          "）！你在狠狠打击造假水文、关系挂名与敷衍返修的同时，也为艰难求生的诚实科研人留了一扇窗。现可带全套装备继续挑战【真·程序化无尽模式】！"
       }
     };
     return zhMap[id] || zhMap.robin_hood;

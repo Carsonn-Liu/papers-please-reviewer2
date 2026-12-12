@@ -620,7 +620,8 @@ window.PapersGame = window.PapersGame || {};
         state.mode === "campaign" &&
         (state.ending.id === "legend_editor" ||
           state.ending.id === "corrupt_mogul" ||
-          state.ending.id === "robin_hood");
+          state.ending.id === "robin_hood" ||
+          state.ending.id === "puppet_chief");
       var bestLineHtml = "";
       if (state.endlessBest && state.endlessBest.reviewed > 0) {
         var eb = state.endlessBest;
@@ -679,7 +680,7 @@ window.PapersGame = window.PapersGame || {};
         (en ? U.btnGenPosterCTA : "📸 一键生成“Reviewer #2 审稿战绩鉴定卡”海报") +
         "</button>" +
         '<button class="btn-action-wide" data-act="new-campaign">' +
-        (en ? U.btnRestartCampaignCTA : "📖 重新开启 10 日主编战役（保留图鉴与勋章）") +
+        (en ? U.btnRestartCampaignCTA : "📖 重新开启 14 日两周战役（保留图鉴与勋章）") +
         "</button>" +
         '<button class="btn-action-wide" style="background:#0f766e" data-act="new-endless">' +
         (en ? U.btnGoEndlessCTA : "♾️ 全新开局：无尽季度加班模式") +
@@ -868,7 +869,7 @@ window.PapersGame = window.PapersGame || {};
         escapeHtml(
           G
             ? G.lead
-            : "欢迎坐上传说中的 Reviewer #2 工位！接下来 10 天（通关可无缝进入无尽季度模式），你要审查每一篇投稿：揪出造假神图、敷衍 R1 返修、跨栏矛盾与假开源链接，同时把扎实的好研究放进外审。"
+            : "欢迎坐上传说中的 Reviewer #2 工位！接下来 14 天两周任期（通关可无缝进入真·程序化无尽模式），你要审查每一篇投稿：揪出 80 种学术奇观、造假神图、敷衍返修与关系户挂名，同时把扎实的好研究放进外审。"
         ) +
         "</div>" +
         '<div class="guide-steps">' +
@@ -941,7 +942,7 @@ window.PapersGame = window.PapersGame || {};
         icoMorale +
         escapeHtml(G ? G.statMoraleTitle : "学术良心") +
         "</div><div>" +
-        escapeHtml(G ? G.statMoraleDesc : "影响 5 种大结局") +
+        escapeHtml(G ? G.statMoraleDesc : "影响 6 种大结局") +
         "</div></div></div>" +
         '<button class="btn-action-wide btn-guide-start" data-act="dismiss-guide">' +
         escapeHtml(G ? G.btnStart : "打卡上班 · 开始审稿 →") +
@@ -1176,6 +1177,18 @@ window.PapersGame = window.PapersGame || {};
         } else if (keys[b] === "wangBacklash") {
           bText =
             "💣 【蝴蝶效应爆雷】糟了！Day 3 你迫于压力放行的创刊大牛教授“左右镜像对称火山图”被网友捅上了热搜，本刊被迫发撤稿声明，期刊 IF 暴跌 -1.3！";
+        } else if (keys[b] === "reviserAward") {
+          bText =
+            "🏅 【蝴蝶效应佳音】Day 8 你力排众议放行的博后 Dr. A. Reviser 诚实返修论文（0.94 → 0.78）获评“年度最具可复现性示范论文”！本刊声望大涨（IF +0.7，奖金 +$20）！";
+        } else if (keys[b] === "nepotismBacklash") {
+          bText =
+            "💣 【署名丑闻爆雷】Day 11 被挤到第 19 作者的博士生 #996 在网上曝光了“院长高二外甥挂一作”邮件链！学界群情激愤，本刊口碑重挫（IF -1.1）！";
+        } else if (keys[b] === "nepotismUnion") {
+          bText =
+            "✊ 【博士生联盟声援】你 Day 11 霸气拒掉院长亲戚关系户的事迹传遍各大高校茶水间，诚实课题组纷纷把顶配好稿投向本刊（IF +0.8，良心 +12）！";
+        } else if (keys[b] === "cartelAudit") {
+          bText =
+            "🚨 【引文审计重罚】检索机构查出了你 Day 13 放行的“十二实验室互引黑帮”异常引文堆积，当场对本刊实施引文镇压（IF 暴跌 -2.4）！";
         }
         if (bText) {
           bfHtml +=
@@ -1281,7 +1294,7 @@ window.PapersGame = window.PapersGame || {};
             : "♾️ 无尽季度模式"
           : en
           ? U.btnToCampaign
-          : "📖 重开10日战役") +
+          : "📖 重开14日战役") +
         "</button></div>";
       bodyEl.innerHTML = rulesHtml;
       return;

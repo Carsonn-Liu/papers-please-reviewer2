@@ -91,6 +91,15 @@ window.PapersGame = window.PapersGame || {};
         "“拒掉了所有红包水文，最后败给了房租和冰美式。现在校门口摆摊，被拒稿博士第二杯半价。”"
       );
     }
+    if (endId === "puppet_chief") {
+      return build(
+        "PUPPET CHIEF",
+        "#9333ea",
+        "puppet",
+        "傀儡主编 · 学术门阀新掌门",
+        "“给自家主编的 6 点过拟合水文盖了绿章，接过真皮大椅——从明天起，换我给下属发加密小纸条！”"
+      );
+    }
     if (
       endId === "legend_editor" ||
       (!endId && state.flags && state.flags.defended_true_science && state.impactFactor >= 6.5 && state.morale >= 75)

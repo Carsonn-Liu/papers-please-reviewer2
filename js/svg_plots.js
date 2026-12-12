@@ -95,6 +95,18 @@ window.PapersGame = window.PapersGame || {};
         return drawMicroscopy(rng, true, en);
       case "microscopy_ok":
         return drawMicroscopy(rng, false, en);
+      case "wb_overexposed":
+        return drawOverexposedBlot(true, en);
+      case "wb_clean2_ok":
+        return drawOverexposedBlot(false, en);
+      case "box_n2_bad":
+        return drawBoxplotN2(true, en);
+      case "box_ok":
+        return drawBoxplotN2(false, en);
+      case "scatter_2pts_bad":
+        return drawScatter2Pts(true, en);
+      case "scatter_ok":
+        return drawScatter2Pts(false, en);
       case "roc_ok":
       default:
         return drawRoc(false, en);
@@ -982,6 +994,114 @@ window.PapersGame = window.PapersGame || {};
       '<text x="140" y="116" font-size="8.8" text-anchor="middle" fill="#333">' +
       title +
       "</text></svg>"
+    );
+  }
+
+  function drawOverexposedBlot(isVoid, en) {
+    if (!isVoid) {
+      return (
+        '<svg viewBox="0 0 280 120" width="100%" height="112" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="0" y="0" width="280" height="120" rx="4" fill="#fbfaf6" stroke="#d6d0c4"/>' +
+        '<rect x="26" y="16" width="228" height="72" rx="2" fill="#e2e8f0" stroke="#94a3b8"/>' +
+        '<ellipse cx="64" cy="38" rx="16" ry="5" fill="#334155"/><ellipse cx="114" cy="37" rx="14" ry="4.5" fill="#475569"/>' +
+        '<ellipse cx="166" cy="39" rx="15" ry="5.5" fill="#1e293b"/><ellipse cx="216" cy="38" rx="17" ry="6" fill="#0f172a"/>' +
+        '<ellipse cx="64" cy="68" rx="15" ry="4.2" fill="#334155"/><ellipse cx="114" cy="68" rx="15" ry="4.4" fill="#334155"/>' +
+        '<ellipse cx="166" cy="68" rx="15" ry="4.3" fill="#334155"/><ellipse cx="216" cy="68" rx="15" ry="4.5" fill="#334155"/>' +
+        '<text x="20" y="41" font-size="7.5" text-anchor="end" fill="#333">Tgt</text>' +
+        '<text x="20" y="71" font-size="7.5" text-anchor="end" fill="#333">Act</text>' +
+        '<text x="140" y="106" font-size="9" text-anchor="middle" fill="#333">' +
+        (en ? "Fig.18 Full-Membrane Linear Exposure Blot (kDa Labeled)" : "Fig.18 线性曝光完整电泳原胶（含分子量标尺）") +
+        "</text></svg>"
+      );
+    }
+    return (
+      '<svg viewBox="0 0 280 120" width="100%" height="112" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect x="0" y="0" width="280" height="120" rx="4" fill="#fbfaf6" stroke="#d6d0c4"/>' +
+      '<rect x="24" y="16" width="232" height="68" rx="2" fill="#09090b" stroke="#dc2626" stroke-width="1.6"/>' +
+      '<text x="140" y="45" font-size="10" font-weight="bold" text-anchor="middle" fill="#f87171">' +
+      (en ? "400% OVEREXPOSED SOLID BLACK VOID" : "400% 极限过曝纯黑砖块（条带全糊死）") +
+      "</text>" +
+      '<text x="140" y="63" font-size="8.4" text-anchor="middle" fill="#fca5a5">' +
+      (en ? "\"Proves Ubiquitous High Expression Across All Lanes!\"" : "作者注解：“强有力证明全泳道普遍超高表达！”") +
+      "</text>" +
+      '<text x="140" y="106" font-size="9" text-anchor="middle" fill="#991b1b">Fig.18 Western Blot (Saturation 400%)</text>' +
+      "</svg>"
+    );
+  }
+
+  function drawBoxplotN2(isN2, en) {
+    if (!isN2) {
+      return (
+        '<svg viewBox="0 0 280 120" width="100%" height="112" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="0" y="0" width="280" height="120" rx="4" fill="#fbfaf6" stroke="#d6d0c4"/>' +
+        '<line x1="34" y1="94" x2="246" y2="94" stroke="#333" stroke-width="1.1"/>' +
+        '<line x1="34" y1="18" x2="34" y2="94" stroke="#333" stroke-width="1.1"/>' +
+        '<line x1="94" y1="44" x2="94" y2="86" stroke="#475569" stroke-width="1.4"/>' +
+        '<rect x="74" y="56" width="40" height="22" fill="#cbd5e1" stroke="#334155" stroke-width="1.3"/>' +
+        '<line x1="74" y1="68" x2="114" y2="68" stroke="#0f172a" stroke-width="2"/>' +
+        '<line x1="186" y1="22" x2="186" y2="62" stroke="#0f766e" stroke-width="1.4"/>' +
+        '<rect x="166" y="32" width="40" height="22" fill="#99f6e4" stroke="#0f766e" stroke-width="1.3"/>' +
+        '<line x1="166" y1="43" x2="206" y2="43" stroke="#134e4a" stroke-width="2"/>' +
+        '<text x="94" y="104" font-size="8.2" text-anchor="middle" fill="#444">Ctrl (n=24)</text>' +
+        '<text x="186" y="104" font-size="8.2" text-anchor="middle" fill="#0f766e">Drug (n=24)</text>' +
+        '<text x="140" y="116" font-size="8.8" text-anchor="middle" fill="#333">Fig.19 Boxplot with IQR &amp; Jitter (q = 0.002)</text>' +
+        "</svg>"
+      );
+    }
+    return (
+      '<svg viewBox="0 0 280 120" width="100%" height="112" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect x="0" y="0" width="280" height="120" rx="4" fill="#fbfaf6" stroke="#d6d0c4"/>' +
+      '<line x1="34" y1="94" x2="246" y2="94" stroke="#333" stroke-width="1.1"/>' +
+      '<line x1="34" y1="18" x2="34" y2="94" stroke="#333" stroke-width="1.1"/>' +
+      '<line x1="94" y1="36" x2="94" y2="86" stroke="#b91c1c" stroke-width="1.4"/>' +
+      '<rect x="72" y="48" width="44" height="26" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>' +
+      '<line x1="72" y1="61" x2="116" y2="61" stroke="#991b1b" stroke-width="2"/>' +
+      '<circle cx="94" cy="48" r="3.4" fill="#111"/><circle cx="94" cy="74" r="3.4" fill="#111"/>' +
+      '<line x1="186" y1="24" x2="186" y2="70" stroke="#b91c1c" stroke-width="1.4"/>' +
+      '<rect x="164" y="34" width="44" height="24" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>' +
+      '<line x1="164" y1="46" x2="208" y2="46" stroke="#991b1b" stroke-width="2"/>' +
+      '<circle cx="186" cy="34" r="3.4" fill="#111"/><circle cx="186" cy="58" r="3.4" fill="#111"/>' +
+      '<text x="142" y="15" font-size="8.2" font-weight="bold" text-anchor="middle" fill="#991b1b">' +
+      (en ? "Full Quartiles + Whiskers Drawn on n = 2 Samples/Grp!" : "每组仅 n = 2 个点硬画四分位箱线图+上下须!") +
+      "</text>" +
+      '<text x="94" y="104" font-size="8.2" text-anchor="middle" fill="#991b1b">Ctrl (n=2)</text>' +
+      '<text x="186" y="104" font-size="8.2" text-anchor="middle" fill="#991b1b">Drug (n=2)</text>' +
+      '<text x="140" y="116" font-size="8.8" text-anchor="middle" fill="#333">Fig.19 \"Distribution\" Boxplot (n = 2)</text>' +
+      "</svg>"
+    );
+  }
+
+  function drawScatter2Pts(isTwoPts, en) {
+    if (!isTwoPts) {
+      return (
+        '<svg viewBox="0 0 280 120" width="100%" height="112" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="0" y="0" width="280" height="120" rx="4" fill="#fbfaf6" stroke="#d6d0c4"/>' +
+        '<line x1="34" y1="94" x2="248" y2="94" stroke="#333" stroke-width="1.1"/>' +
+        '<line x1="34" y1="18" x2="34" y2="94" stroke="#333" stroke-width="1.1"/>' +
+        '<line x1="44" y1="84" x2="238" y2="28" stroke="#0d9488" stroke-width="2"/>' +
+        '<circle cx="52" cy="80" r="2.5" fill="#0f766e"/><circle cx="68" cy="78" r="2.5" fill="#0f766e"/>' +
+        '<circle cx="84" cy="70" r="2.5" fill="#0f766e"/><circle cx="102" cy="69" r="2.5" fill="#0f766e"/>' +
+        '<circle cx="122" cy="60" r="2.5" fill="#0f766e"/><circle cx="144" cy="56" r="2.5" fill="#0f766e"/>' +
+        '<circle cx="164" cy="48" r="2.5" fill="#0f766e"/><circle cx="186" cy="44" r="2.5" fill="#0f766e"/>' +
+        '<circle cx="206" cy="36" r="2.5" fill="#0f766e"/><circle cx="228" cy="32" r="2.5" fill="#0f766e"/>' +
+        '<text x="240" y="84" font-size="8.4" text-anchor="end" fill="#0f766e">Spearman ρ = 0.81 (n=32, q=0.001)</text>' +
+        '<text x="140" y="111" font-size="9" text-anchor="middle" fill="#333">Fig.20 Biomarker Validation Correlation</text>' +
+        "</svg>"
+      );
+    }
+    return (
+      '<svg viewBox="0 0 280 120" width="100%" height="112" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect x="0" y="0" width="280" height="120" rx="4" fill="#fbfaf6" stroke="#d6d0c4"/>' +
+      '<line x1="34" y1="94" x2="248" y2="94" stroke="#333" stroke-width="1.1"/>' +
+      '<line x1="34" y1="18" x2="34" y2="94" stroke="#333" stroke-width="1.1"/>' +
+      '<line x1="68" y1="78" x2="216" y2="30" stroke="#dc2626" stroke-width="2.4"/>' +
+      '<circle cx="68" cy="78" r="4.5" fill="#111"/><circle cx="216" cy="30" r="4.5" fill="#111"/>' +
+      '<text x="142" y="16" font-size="8.4" font-weight="bold" text-anchor="middle" fill="#991b1b">' +
+      (en ? "n = 2 Dots Connected by Straight Line: R² = 1.0000!" : "就 2 个散点拿直尺连成一线，狂吹 R² = 1.0000!") +
+      "</text>" +
+      '<text x="238" y="84" font-size="8.4" font-weight="bold" text-anchor="end" fill="#b91c1c">R² = 1.0000 (p = NaN)</text>' +
+      '<text x="140" y="111" font-size="9" text-anchor="middle" fill="#333">Fig.20 Nobel-Tier Perfect Linear Law (n = 2)</text>' +
+      "</svg>"
     );
   }
 

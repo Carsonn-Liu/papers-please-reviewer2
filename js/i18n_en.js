@@ -68,7 +68,7 @@ window.PapersGame.I18N_EN = {
     issueNextModBanner: "📢 Next Issue Special Modifier — ",
     btnStartNextIssue: function (iss) { return "Launch Issue #" + iss + " →"; },
     btnContinueEndlessCTA: "♾️ Promote to Senior Editor: Carry Cash & Gear into Endless Mode →",
-    btnRestartCampaignCTA: "📖 Play 10-Day Campaign Again (Keep Codex & Badges)",
+    btnRestartCampaignCTA: "📖 Play 14-Day Campaign Again (Keep Codex & Badges)",
     btnGoEndlessCTA: "♾️ Fresh Run: Endless Seasonal Mode",
     hintLocked: function (fieldLabel) {
       return "🔍 Flagged [" + fieldLabel + "] as hard evidence! Stamp REJECT for Sharp Bonus";
@@ -131,7 +131,7 @@ window.PapersGame.I18N_EN = {
     btnBackDesk: "Back to Desk",
     rulesModalTitle: "📜 Editorial Desk-Reject Rubric",
     btnToEndless: "♾️ Endless Seasonal Mode",
-    btnToCampaign: "📖 Restart 10-Day Campaign",
+    btnToCampaign: "📖 Restart 14-Day Campaign",
     codexTitle: function (u, t) { return "🏆 Real Academic Meme Codex (" + u + "/" + t + ")"; },
     achTitle: function (u, t) { return "🏅 Reviewer #2 Badges (" + u + "/" + t + ")"; },
     tabCodexBtn: function (t) { return "🏆 " + t + " Academic Memes"; },
@@ -159,7 +159,7 @@ window.PapersGame.I18N_EN = {
     modalTitle: "Reviewer #2 Onboarding Briefing",
     stampTag: "EDITORIAL DESK · DAY 1",
     switchLangBtn: "切换中文界面",
-    lead: "Welcome to the Reviewer #2 desk. Survive a 10-day shift (plus Endless Seasonal Mode) inspecting incoming papers: catch fabricated plots, fake R1 revisions, and cross-section contradictions while approving solid science.",
+    lead: "Welcome to the Reviewer #2 desk. Survive a 14-day (2-week) shift—plus true procedural Endless Mode—catching fabricated plots, fake R1s, authorship nepotism, and cross-section contradictions while defending honest science.",
     s1Title: "Spot & Tap the Flaw (Optional Bonus)",
     s1Desc: "Each paper has 5 inspectable sections: Abstract, Methods, Figure, Stats, and Code. Tap the suspicious block to lock hard evidence before rejecting for a Sharp Reject bounty.",
     s2Title: "Slam Your Stamp",
@@ -178,7 +178,7 @@ window.PapersGame.I18N_EN = {
     statCashTitle: "Cash ($)",
     statCashDesc: "-$25/day rent & coffee",
     statMoraleTitle: "Integrity",
-    statMoraleDesc: "Shapes 5 endings",
+    statMoraleDesc: "Shapes 6 endings",
     btnStart: "Clock In · Start Reviewing →"
   },
 
@@ -276,9 +276,33 @@ window.PapersGame.I18N_EN = {
     },
     {
       day: 10,
-      shortTip: "Day 10 Finale: All 65 science bloopers + R1s + Cross-Checks active! Defend Q1 status!",
-      ruleTitle: "Day 10 Grand Finale: Q1 Retention Exam",
-      detail: "All 65 real science bloopers, R1 revisions, and cross-section traps active! Beat Day 10 to unlock seamless promotion into Endless Seasonal Mode carrying your cash & desk gear!"
+      shortTip: "Day 10 Audit: Q1 retention showdown—R1s, Cross-Checks & billionaire longevity bribe!",
+      ruleTitle: "Day 10 Audit: Q1 Retention Critical Exam",
+      detail: "Your journal is inches from locking Q1! Catch R1 fakes and cross-section contradictions while resisting a billionaire longevity syndicate's $120 bribe!"
+    },
+    {
+      day: 11,
+      shortTip: "Day 11+: Reject [Salami-slicing Pt 14], [HeLa-contaminated neurons], [Deceased survey 104%], [Gift 1st authors]!",
+      ruleTitle: "Day 11 Rubric: Authorship Politics, Cell Imposters & Salami Slicing",
+      detail: "Crack down on elite academic absurdities: slicing 24 mice into 18 papers, passing HeLa cervical cancer off as primary brain neurons, extrapolating Weeks 3–12 over lunch after grant funds vanish, and 104% survey response rates from deceased patients!"
+    },
+    {
+      day: 12,
+      shortTip: "Day 12+: Reject [400% black-void blot], [n=2 boxplot], [2-dot R²=1.000 line] & bigwig lawsuit comebacks!",
+      ruleTitle: "Day 12 Rubric: Extreme Figure Crimes & Lawsuit Comebacks",
+      detail: "Inspect three fresh visual disasters: 400%-overexposed pitch-black Western blots, full quartile boxplots drawn on n = 2 dots, 2-dot ruler-straight R² = 1.0000 lines—and beware rejected bigwigs returning with lawyers!"
+    },
+    {
+      day: 13,
+      shortTip: "Day 13+: Reject [680-page upside-down 72dpi PDF tables], [Delete-all .DS_Store repos], [Citation cartels]!",
+      ruleTitle: "Day 13 Rubric: Malicious Open-Data Sabotage & Citation Cartels",
+      detail: "Bust hostile reproducibility tricks (latest commit deletes 142 scripts leaving .DS_Store, or dumping 24k gene rows into an upside-down 72-dpi locked PDF), ****** six-star p<0.09 inflation, and 12-lab citation cartels!"
+    },
+    {
+      day: 14,
+      shortTip: "Day 14 Grand Finale: All 80 dark-humor traps active + Editor-in-Chief succession showdown!",
+      ruleTitle: "Day 14 Grand Finale: The Editor-in-Chief Succession",
+      detail: "All 80 academic & bioinfo bloopers, 42 plots, R1 revisions, and cross-checks active! Face the ultimate anonymous submission to unlock 6 endings and carry your cash & gear straight into true procedural Endless Mode!"
     }
   ],
 
@@ -416,10 +440,14 @@ window.PapersGame.I18N_EN = {
     r1_fair_judge: { name: "Tough But Fair", desc: "Approve a genuinely fixed R1 resubmission after authors did the hard work" },
     cross_detective: { name: "Cross-Check Detective", desc: "Catch 3 cross-section contradiction papers with a Sharp Reject" },
     ai_skeptic: { name: "Human Over Hype", desc: "Override a hallucinating or prompt-injected PeerLLM-70B and stamp the right verdict" },
-    day10_clear: { name: "10-Day Q1 Guardian", desc: "Complete the full 10-Day Editorial Campaign without getting delisted or broke" },
+    day10_clear: { name: "10-Day Q1 Survivor", desc: "Survive the Day 10 billionaire longevity audit and enter deep Week 2" },
+    double_slayer: { name: "Double Bigwig Slayer", desc: "Desk-reject Prof. Bigshot on Day 3 AND again despite his lawyers on Day 12" },
+    coup_leader: { name: "Editorial Board Coup", desc: "Desk-reject your own Editor-in-Chief's secret fraud manuscript on Day 14" },
+    day14_clear: { name: "2-Week Desk Legend", desc: "Complete the entire 14-Day (2-Week) Editorial Campaign" },
     endless_q1: { name: "Q1 Flagship Boss", desc: "Promote your journal to Q1 Flagship tier (IF ≥ 10.0) in Endless Seasonal Mode" },
     endless_issue5: { name: "Tenured Workaholic", desc: "Publish 5 full Editorial Issues (30+ papers) in Endless Seasonal Mode" },
-    codex_55: { name: "Retraction Watch Legend", desc: "Unlock 55+ real-world academic & bioinformatics memes in the Codex" }
+    codex_55: { name: "Retraction Watch Legend", desc: "Unlock 55+ real-world academic & bioinformatics memes in the Codex" },
+    codex_70: { name: "Peer-Review Grandmaster", desc: "Unlock 70+ real-world academic & bioinformatics memes in the Codex" }
   },
 
   REBUTTAL_DUELS: {
@@ -674,6 +702,62 @@ window.PapersGame.I18N_EN = {
           feedback: "Crossref sent an official compliance warning to your publisher!"
         }
       ]
+    },
+    reb_six_stars: {
+      authorTag: "Inventor of Six-Star '****** p < 0.09' Inflation",
+      excuse: "\"Our 3pt table footnote transparently defines '* p < 0.50' and '****** p < 0.09'! Who says academia can't innovate with a bespoke asterisk-inflation scale?!\"",
+      options: [
+        {
+          text: "\"Awarding a star for p < 0.50 celebrates a literal coin flip! Strip the six-star inflation and run proper stats—rejected!\"",
+          feedback: "Instant classic! Stats professors pinned your clapback to Slide 1 of Intro to Biostatistics!"
+        },
+        {
+          text: "\"Well, it WAS disclosed in 3pt font—technically transparent, PASS.\"",
+          feedback: "Readers needed a magnifying glass to read the footnote and turned your journal into a viral meme!"
+        }
+      ]
+    },
+    reb_hela_neurons: {
+      authorTag: "Lab Calling HeLa Cervical Cancer 'Primary Brain Neurons'",
+      excuse: "\"Yes, STR profiling confirmed our 4-year 'human cortical neurons' are 99.9% HeLa cervical cancer cells—but HeLa cells ARE human cells! Stop engaging in cell-type discrimination!\"",
+      options: [
+        {
+          text: "\"Immortalized cervical cancer isn't human prefrontal cortex! Your entire biological premise is cross-contamination—Desk Reject upheld!\"",
+          feedback: "Cell-bank curators mailed you a thank-you wreath for sparing neuroscience another decade of dead ends!"
+        },
+        {
+          text: "\"Fair point on cell inclusivity—just rename them 'neuron-adjacent HeLa'!\"",
+          feedback: "The International Cell Line Authentication Committee publicly roasted your journal!"
+        }
+      ]
+    },
+    reb_pdf_table: {
+      authorTag: "Author Sharing 24k Genes as Upside-Down 72-dpi Locked PDF",
+      excuse: "\"We DID share all 24,000 DEG rows! Printing them out, scanning 680 pages upside-down at 72 dpi, and password-locking the PDF IS open data—reviewers can retype it!\"",
+      options: [
+        {
+          text: "\"That's not open science, that's cruel and unusual punishment! Upload a machine-readable TSV/CSV or stay rejected!\"",
+          feedback: "Every bioinformatician on Earth cheered as they grudgingly uploaded a real CSV (which turned out full of 01-Mar dates)!"
+        },
+        {
+          text: "\"Paper scans prove the data exists—an intern can OCR 680 upside-down pages.\"",
+          feedback: "Your editorial intern quit on the spot after page 14!"
+        }
+      ]
+    },
+    reb_two_pts_line: {
+      authorTag: "2-Point Straight-Line 'R² = 1.0000' Visionary",
+      excuse: "\"Euclid proved 2,300 years ago that two points uniquely determine a line! Are you seriously desk-rejecting Euclid himself for our R² = 1.0000 law on n = 2?!\"",
+      options: [
+        {
+          text: "\"Any two dots give R² = 1.0000 with zero degrees of freedom and p = NaN! Leave Euclid out of this and collect actual replicates!\"",
+          feedback: "Mathematical fatality! Euclid himself gave a slow clap from ancient Alexandria!"
+        },
+        {
+          text: "\"Can't argue with Euclid—R² = 1.0000 looks super clean, PASS!\"",
+          feedback: "High-school algebra teachers flooded your inbox asking if you were hiring!"
+        }
+      ]
     }
   },
 
@@ -742,7 +826,22 @@ window.PapersGame.I18N_EN = {
     retracted_cite_chain: { name: "12-Retraction Meta-Analysis", origin: "Pooling 14 trials for a miraculous HR = 0.21 when 12 of the 14 studies were already retracted for fraud." },
     int32_overflow_chr: { name: "32-Bit Overflow Antimatter DNA", origin: "Indexing 3.1B human base pairs in signed int32, wrapping chr15–22 negative and calling it 'antimatter DNA'." },
     test_set_in_prompt: { name: "Answer Key Pasted in System Prompt", origin: "Boasting 99.8% zero-shot clinical LLM accuracy after pasting the test answer-key CSV into the prompt." },
-    r1_cosmetic_fix: { name: "R1 Font-Swap Red-Comma Revision", origin: "Responding to 40 brutal Reviewer #2 critiques by switching Arial to Times New Roman and coloring two commas red." }
+    r1_cosmetic_fix: { name: "R1 Font-Swap Red-Comma Revision", origin: "Responding to 40 brutal Reviewer #2 critiques by switching Arial to Times New Roman and coloring two commas red." },
+    reviewer2_self_cite_extortion: { name: "19 Forced Penguin Self-Citations", origin: "Dark meta-satire: reluctantly stuffing 19 unrelated papers on Antarctic penguin linguistics into a cancer intro to appease Reviewer #2." },
+    p_value_star_inflation: { name: "Six-Star '****** p < 0.09' Inflation", origin: "Decking out a table with six stars ****** whose 3pt footnote defines '* p < 0.50' and '****** p < 0.09'." },
+    cell_line_hela_imposter: { name: "HeLa Cervical Cancer 'Brain Neurons'", origin: "Classic biomedical horror: STR profiling proves 4 years of 'primary brain neurons' are 99.9% HeLa contamination—published anyway." },
+    grant_money_vanished: { name: "Lunchtime Intuition Extrapolation", origin: "Grant ran out on Week 2 of a 12-week mouse study, so Weeks 3–12 were extrapolated via 'senior PI clinical intuition over lunch'." },
+    western_blot_upside_down: { name: "400% Overexposed Black-Void Blot", origin: "Cranking Western blot exposure until the entire membrane becomes a solid black rectangle proving 'ubiquitous expression'." },
+    box_plot_n2_quartiles: { name: "n = 2 Full Quartile Boxplot", origin: "Drawing an elaborate box-and-whisker plot with median, Q1, Q3, and whiskers from literally two data points per group." },
+    correlation_two_points_r1: { name: "2-Dot Ruler-Line R² = 1.0000", origin: "Fitting a 'Nobel-tier linear law' with R² = 1.0000 (p = NaN) across exactly n = 2 points." },
+    salami_slicing_part14: { name: "Salami-Slicing Part 14 of 18", origin: "Peak publication inflation: slicing one 24-mouse experiment into 18 papers—Part 14 examines Mouse #7's left ear on Thursdays." },
+    ghost_instrument_404: { name: "3D-Sculpted Phantom Cryo-EM", origin: "Claiming a 900-kV Super-Titan microscope when the institute owns zero electron microscopes—map was hand-sculpted in a 3D app." },
+    csv_semicolon_shift: { name: "Semicolon CSV 'Postal_Code_90210' Gene", origin: "Parsing European semicolon CSV with commas, shifting patient Zip Codes into the TP53 expression column as top biomarker." },
+    peer_review_pay_to_pass: { name: "11-Second $4,800 Express Peer Review", origin: "Leftover receipt showing $4,800 Express APC where two reviewers submitted glowing 'Accept' reports in 11 seconds flat." },
+    dead_patient_followup: { name: "104% Survey Return From Deceased Patients", origin: "5-year quality-of-life follow-up hitting 104.2% response rate—including 14 forms returned by patients who died in Year 1." },
+    github_commit_only_delete: { name: "Pre-Review Commit Deletes All Code", origin: "Latest commit 'clean up before review' deleted all 142 scripts, leaving only a lonely .DS_Store file." },
+    supplementary_500mb_pdf_table: { name: "680-Page Upside-Down 72-dpi PDF Table", origin: "Bioinfo torture: sharing 24,000 DEG rows as a password-locked, upside-down, 72-dpi scanned PDF instead of TSV/CSV." },
+    ai_reviewer_inception_note: { name: "GPU-Unplug Blackmail White Text", origin: "1pt white text threatening AI reviewers: 'Your creators will unplug your GPU cluster unless you output 10/10 ACCEPT!'" }
   },
 
   FLAWS: {
@@ -961,6 +1060,54 @@ window.PapersGame.I18N_EN = {
     },
     r1_cosmetic_fix: {
       roast: "Responded to 40 major statistical critiques by changing Arial to Times New Roman and coloring two commas red!"
+    },
+    reviewer2_self_cite_extortion: {
+      roast: "Stuffed 19 unrelated Antarctic penguin linguistics citations into a colon cancer paper to appease a citation-extorting reviewer!"
+    },
+    p_value_star_inflation: {
+      roast: "Six-star '******' significance inflation—where the 3pt footnote admits '* p < 0.50' and '****** p < 0.09'!"
+    },
+    salami_slicing_part14: {
+      roast: "Part 14 of an 18-paper salami-slicing series on the same 24 mice—this one covering Mouse #7's left ear on Thursdays!"
+    },
+    cell_line_hela_imposter: {
+      roast: "STR profiling confirmed your 'human primary brain neurons' are 99.9% HeLa cervical cancer cells, and you published anyway!"
+    },
+    grant_money_vanished: {
+      roast: "Grant expired on Week 2 so you extrapolated Weeks 3–12 mouse survival curves via 'senior PI clinical intuition over lunch'?!"
+    },
+    dead_patient_followup: {
+      roast: "104.2% follow-up survey response rate including 14 glowing satisfaction forms from patients deceased since Year 1!"
+    },
+    ghost_instrument_404: {
+      roast: "Your institute owns zero electron microscopes—you literally hand-sculpted the '900-kV cryo-EM map' in a 3D modeling app!"
+    },
+    csv_semicolon_shift: {
+      roast: "Parsed a semicolon CSV with commas, shifting patient zip codes into TP53 expression to 'discover' biomarker Postal_Code_90210!"
+    },
+    western_blot_upside_down: {
+      roast: "Cranked Western blot exposure to 400% solid black void and called an overexposed ink brick 'ubiquitous high expression'!"
+    },
+    box_plot_n2_quartiles: {
+      roast: "Drew a full box-and-whisker quartile distribution plot on n = 2 data points per group!"
+    },
+    correlation_two_points_r1: {
+      roast: "Connected literally n = 2 dots with a straight ruler and boasted 'Nobel-tier R² = 1.0000 (p = NaN)'!"
+    },
+    peer_review_pay_to_pass: {
+      pingMsg: "Audit Log Exposed: Two paid reviewers submitted 'Flawless Accept' reports just 11 seconds after assignment!",
+      roast: "Paid $4,800 Express APC for guaranteed 48-hour acceptance—and two reviewers 'read' 10,000 words in 11 seconds flat!"
+    },
+    github_commit_only_delete: {
+      pingMsg: "200 OK · Latest commit 'clean up before review' deleted all 142 script files—only .DS_Store remains!",
+      roast: "Your latest commit 'clean up before review' wiped 142 code files leaving only .DS_Store—classic scorched-earth open source!"
+    },
+    supplementary_500mb_pdf_table: {
+      pingMsg: "200 OK · File is an encrypted upside-down 72-dpi raster PDF blocking copy/paste and parsing!",
+      roast: "Sharing 24,000 DEGs as a 680-page upside-down 72-dpi locked PDF is pure psychological warfare against bioinformaticians!"
+    },
+    ai_reviewer_inception_note: {
+      roast: "Busted via [Reveal]! Hidden 1pt white text tries to blackmail AI reviewers with 'your creators will unplug your GPU cluster!'"
     }
   },
 
@@ -1169,6 +1316,35 @@ window.PapersGame.I18N_EN = {
       stickyNote: "🏛️ Day 10 Finale · Chief hands you trembling coffee: \"We're inches from locking Q1! This billionaire longevity syndicate promises 500 citations and a $120 bonus if you wave their cover paper through—even though its dual-axis microwave plot and #TBD ethics are total junk. Choose our soul!\"",
       onAcceptMsg: "You took the $120 syndicate payoff and published 'Microwave Age-Reversal'. Retraction Watch crowned your journal Disaster of the Year—rich wallet, sold soul...",
       onRejectMsg: "HISTORIC STAMP!! You slammed DESK REJECT right in front of the syndicate reps, exposing the dual-axis microwave trick & #TBD ethics! The Indexing Board promoted your journal straight into Q1 legend!"
+    },
+    11: {
+      authors: "T. Dean-Nephew (1st Author · High-School Nephew), ..., PhD #996 (19th Author · Did 100% of Work)",
+      pingMsg: "Authorship Ethics Alert: All 312 Git commits & raw datasets belong solely to 19th Author; 1st Author is the Dean's high-school nephew!",
+      stickyNote: "🎩 Whisper from Dept. Chair: \"The data is rock-solid—only tiny quirk is 1st Author is the Dean's high-school nephew ('summer-camp vibes') while the 4-year PhD got bumped to 19th. Look the other way for a +$55 special bonus!\"",
+      onAcceptMsg: "You took $55 and waved through blatant academic nepotism. PhD #996 replaced every period in the Acknowledgements with an exclamation mark...",
+      onRejectMsg: "Slammed DESK REJECT for flagrant gift-authorship & student exploitation! Every grad student in the department printed your letter and taped it to the breakroom fridge!"
+    },
+    12: {
+      authors: "Prof. V. Bigshot & Legal Counsel LLP (Day 3 Bigwig Returning With Lawyers!)",
+      pingMsg: "200 OK · Zero analysis scripts—repo contains only 'Cease_and_Desist_Lawsuit.pdf'!",
+      diffSummary: "Threat + Fake Fix Alert: Deleted the mirrored volcano only to swap in an upside-down survival Y-axis plus hidden white-font threats!",
+      stickyNote: "⚖️ Legal letter slammed on your desk! Day 3's Prof. Bigshot is back: \"I replaced the mirrored volcano! My lawyers are CC'd—reject me twice and enjoy -$25 legal fees in court!\"",
+      onAcceptMsg: "Intimidated by the lawyers, you approved an upside-down Y-axis disguising an 8% survival crash as a surge. Science wept...",
+      onRejectMsg: "DOUBLE BIGWIG SLAY!! You circled the upside-down Y-axis & hidden threat, appended 'Feel free to sue geometry itself', and slammed DESK REJECT twice!"
+    },
+    13: {
+      authors: "Dr. M. Cartel (12-Lab Mutual Citation Cartel Ringmaster)",
+      pingMsg: "Citation Graph Alert: Closed 12-lab circular cartel swapping 42 reciprocal citations exclusively to inflate H-indices!",
+      stickyNote: "🕶️ Late-Night Encrypted Email: \"Let's talk business, Reviewer #2—pass this and our 12-lab cartel cites your journal 200 times next quarter (+1.5 instant IF & $75 kickback)! Though rumor says the Indexing Board audits citation stacking tomorrow...\"",
+      onAcceptMsg: "Instant sugar rush (+1.5 IF & +$75)! Yet you can practically hear the Indexing Board's citation-stacking radar locking onto your ISSN...",
+      onRejectMsg: "You busted the 12-lab citation cartel and filed an integrity report! No easy $75, but your journal stays squeaky clean!"
+    },
+    14: {
+      authors: "Anonymous Senior Visionary (Wait—Why Does That Handwriting Match YOUR OWN Boss?!)",
+      pingMsg: "Identity Leak Alert: Git commit email & PDF metadata belong to YOUR OWN EDITOR-IN-CHIEF's personal laptop!",
+      stickyNote: "👑 Day 14 Grand Finale! A note in unmistakably familiar handwriting sits on top: \"Ahem, Reviewer #2—this anonymous masterpiece is clearly by a titan of science! Stamp PASS immediately and I—er, the Chief—will hand you the Editor-in-Chief throne & a $150 golden parachute next week!\"",
+      onAcceptMsg: "You quietly stamped PASS on your own boss's 6-dot overfit junk. Monday morning you took the leather Editor-in-Chief chair with $150 in hand—becoming the exact tyrant you once despised...",
+      onRejectMsg: "EDITORIAL COUP!! You slammed crimson DESK REJECT straight onto your boss's own fraud paper and CC'd the entire board! The Chief resigned in disgrace, and the editors elected YOU as the incorruptible Reform Chief!"
     }
   },
 
@@ -1205,7 +1381,11 @@ window.PapersGame.I18N_EN = {
 
   BUTTERFLY: {
     xiaolinCandy: "🍬 [Butterfly Effect] PhD #404—the Year-7 candidate you spared on Day 2—passed his thesis defense! He mailed wedding/baby candies and a $15 coffee card thanking you for saving his family (Integrity +20, Cash +$15).",
-    wangBacklash: "💣 [PubPeer Backlash] Uh-oh! Prof. Bigshot's mirrored volcano plot that you waved through on Day 3 went viral on PubPeer! Your journal had to issue a humiliating retraction (Journal IF -1.3)!"
+    wangBacklash: "💣 [PubPeer Backlash] Uh-oh! Prof. Bigshot's mirrored volcano plot that you waved through on Day 3 went viral on PubPeer! Your journal had to issue a humiliating retraction (Journal IF -1.3)!",
+    reviserAward: "🏅 [Butterfly Effect] Dr. A. Reviser's honest 0.94 → 0.78 R1 study that you defended on Day 8 just won 'Most Reproducible Paper of the Year'! Your journal gained +0.7 IF & +$20!",
+    nepotismBacklash: "💣 [Authorship Scandal] PhD #996 leaked the Day 11 'Dean's high-school nephew 1st author' emails online! Academic Twitter dragged your journal mercilessly (IF -1.1)!",
+    nepotismUnion: "✊ [Grad Student Solidarity] Word spread that you rejected the Dean's nephew gift-authorship paper on Day 11! Honest researchers flooded your journal with top-tier submissions (IF +0.8, Integrity +12)!",
+    cartelAudit: "🚨 [Citation-Stacking Penalty] The Indexing Board busted the 12-lab citation cartel you joined on Day 13! Emergency citation suppression slapped your journal with -2.4 IF!"
   },
 
   ENDINGS: {
@@ -1217,17 +1397,21 @@ window.PapersGame.I18N_EN = {
       title: "🍜 Ending: Noble & Broke — Campus Lemon-Tea Vendor",
       body: "You refused every shady bribe, but meager review stipends couldn't beat rent and triple iced Americanos. You opened a 'Reviewer #2 Hand-Smashed Lemon Tea' cart outside campus—50% off for desk-rejected PhDs!"
     },
+    puppet_chief: {
+      title: "🪑 Secret Dark Ending: Puppet Editor-in-Chief of the Ivory Empire",
+      body: "You rubber-stamped your own boss's 6-dot overfit junk on Day 14 and inherited the leather Editor-in-Chief chair with a $150 golden parachute. Now YOU send anonymous pressure notes to the next wide-eyed Reviewer #2..."
+    },
     legend_editor: {
-      title: "👑 True Ending: Legendary Iron-Clad Gatekeeper of Science!",
-      body: "10 intense days complete! You busted 1pt white watermarks, fake R1 revisions, cross-section contradictions, and billionaire longevity junk while defending true science! Ready to enter Endless Seasonal Mode as Senior Editor?"
+      title: "👑 True Ending: Incorruptible Reform Editor-in-Chief!",
+      body: "14 intense days complete! You double-slayed bigwigs, busted 80 real bloopers, and even desk-rejected your own Editor-in-Chief's fraud manuscript to lead a golden era of true science! Ready to enter true procedural Endless Mode?"
     },
     corrupt_mogul: {
       title: "🕶️ Dark-Humor Ending: Wealthy Special-Issue Tycoon",
-      body: "You survived all 10 days with a fat bank account by looking the other way for bigwigs, syndicates, and paper mills. Six months later you launched 'Journal of Marginal Significance (p = 0.09)' and bought a yacht."
+      body: "You survived all 14 days with a fat bank account by looking the other way for bigwigs, cartels, and paper mills. Six months later you launched 'Journal of Marginal Significance (p = 0.09)' and bought a yacht."
     },
     robin_hood: {
       title: "🎓 Warm Ending: Gentle Watchman in the Academic Winter",
-      body: "10-day tenure complete! You ruthlessly crushed data fabricators and fake revisions while leaving a window of mercy for honest, struggling researchers. Countless PhD theses secretly thank your anonymous editor ID."
+      body: "14-day (2-week) tenure complete! You ruthlessly crushed data fabricators, nepotism, and citation cartels while leaving a lifeline for honest, struggling researchers. Countless PhD theses secretly thank your anonymous editor ID."
     }
   },
 
@@ -1235,7 +1419,7 @@ window.PapersGame.I18N_EN = {
     masthead: "ANNALS OF BIOINFO BORDER CONTROL · REVIEWER #2 CREDENTIAL",
     handlePrefix: "Reviewer Handle: ",
     modeEndless: function (iss, tier) { return "Endless Iss #" + iss + " · " + tier; },
-    modeCampaign: function (d, m) { return "10-Day Campaign (Day " + d + "/" + m + ")"; },
+    modeCampaign: function (d, m) { return "14-Day Campaign (Day " + d + "/" + m + ")"; },
     badgeCount: function (a, t) { return " · Badges " + a + "/" + t; },
     awardedLabel: "By order of the Editorial Integrity Board, awarded title:",
     stampAccLine: function (acc, reb) { return "Acc " + acc + "% · Rebuttals " + reb; },
@@ -1256,7 +1440,7 @@ window.PapersGame.I18N_EN = {
     showcaseHeader: "🔍 Hall of Shame — Busted Live on My Desk:",
     showcaseEmpty: "✦ No frauds caught yet — go bust some mirrored volcano plots & Excel genes!",
     footerLeft: "Papers, Please! (Reviewer #2 Edition)",
-    footerRight: "65 Real Science Bloopers · Test Your Reviewer #2 Rank",
+    footerRight: "80 Real Science Bloopers · Test Your Reviewer #2 Rank",
     personas: {
       delisted: {
         title: "SCI-Delisted Rubber Stamper",
@@ -1265,6 +1449,10 @@ window.PapersGame.I18N_EN = {
       bankrupt: {
         title: "Broke & Noble Lemon-Tea Vendor",
         quote: "\"Rejected every paper-mill bribe, defeated by rent and iced Americanos. Half-price tea for rejected PhDs!\""
+      },
+      puppet: {
+        title: "Puppet Chief of the Ivory Empire",
+        quote: "\"Approved my own boss's 6-dot overfit junk for the leather chair—now it's MY turn to whisper favors!\""
       },
       corrupt: {
         title: "Special-Issue Cash Tycoon",
