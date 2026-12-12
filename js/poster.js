@@ -468,12 +468,12 @@ window.PapersGame = window.PapersGame || {};
 
     ctx.textAlign = "left";
     ctx.fillStyle = "#1b2024";
-    ctx.font = "bold 18px -apple-system, 'PingFang SC', sans-serif";
+    ctx.font = (en ? "bold 16px " : "bold 18px ") + "-apple-system, 'PingFang SC', sans-serif";
     ctx.fillText(en ? P.footerLeft : "《Papers, Please! 请出示论文》", pad + 38, footY + 4);
 
     ctx.textAlign = "right";
     ctx.fillStyle = "#5b636a";
-    ctx.font = "600 15px -apple-system, 'PingFang SC', sans-serif";
+    ctx.font = (en ? "600 14px " : "600 15px ") + "-apple-system, 'PingFang SC', sans-serif";
     ctx.fillText(en ? P.footerRight : totalMemes + "大真梗 · 生信与科研人的学术打假模拟器", W - pad - 38, footY + 4);
 
     return canvas.toDataURL("image/png");

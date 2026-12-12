@@ -1124,10 +1124,10 @@ window.PapersGame = window.PapersGame || {};
   /* 21. 柱状图手打大写字母 T 假装误差棒 vs 正常 ±SD 柱状图 */
   function drawCapitalTBar(isBad, en) {
     var bars = [
-      { label: "Ctrl", h: 24, col: "#64748b", sd: 6 },
-      { label: "Low", h: 36, col: "#3b82f6", sd: 7 },
-      { label: "Med", h: 48, col: "#f59e0b", sd: 8 },
-      { label: "High", h: 58, col: "#dc2626", sd: 9 }
+      { label: "Ctrl", h: 20, col: "#64748b", sd: 5 },
+      { label: "Low", h: 30, col: "#3b82f6", sd: 6 },
+      { label: "Med", h: 39, col: "#f59e0b", sd: 7 },
+      { label: "High", h: 48, col: "#dc2626", sd: 8 }
     ];
     var parts = "";
     for (var i = 0; i < bars.length; i++) {

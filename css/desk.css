@@ -771,8 +771,9 @@ body {
 }
 
 .poster-preview-img {
-  width: 100%;
-  max-width: 340px;
+  width: auto;
+  max-width: min(100%, 340px);
+  max-height: 44vh;
   height: auto;
   border-radius: 6px;
   display: block;

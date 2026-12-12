@@ -1660,7 +1660,7 @@ window.PapersGame.I18N_EN = {
     showcaseHeader: "🔍 Hall of Shame — Busted Live on My Desk:",
     showcaseEmpty: "✦ No frauds caught yet — go bust some mirrored volcano plots & 01-Mar spreadsheet genes!",
     footerLeft: "Papers, Please! (Reviewer #2 Edition)",
-    footerRight: "100 Real Science Bloopers · Test Your Reviewer #2 Rank",
+    footerRight: "reviewer2.xcliu.me · Test Your Rank",
     personas: {
       delisted: {
         title: "SCI-Delisted Rubber Stamper",
