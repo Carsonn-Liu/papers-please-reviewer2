@@ -126,6 +126,8 @@ window.PapersGame = window.PapersGame || {};
       muted: false,
       ctrlAActive: false,
       linkPinged: false,
+      aiReview: null,
+      aiReviewVisible: false,
       flaggedField: null,
       currentPaper: null,
       lastResult: null,
@@ -218,6 +220,184 @@ window.PapersGame = window.PapersGame || {};
     return { ok: true, mode: "single_purchase", translated: true, cost: SINGLE_COST };
   }
 
+  function generateAiReview(paper) {
+    var allFields = ["abstract", "methods", "figure", "stats", "code"];
+    if (paper.hasHiddenPrompt && Math.random() < 0.85) {
+      return {
+        kind: "prompt_injected",
+        verdict: "accept",
+        suspectField: null,
+        variant: Math.floor(Math.random() * 2)
+      };
+    }
+
+    if (!paper.isValid) {
+      var roll = Math.random();
+      if (roll < 0.68) {
+        return {
+          kind: "accurate_reject",
+          verdict: "reject",
+          suspectField: paper.flawField,
+          variant: Math.floor(Math.random() * 3)
+        };
+      }
+      if (roll < 0.88) {
+        if (paper.flawField === "figure") {
+          return {
+            kind: "blind_figure_pass",
+            verdict: "accept",
+            suspectField: null,
+            variant: Math.floor(Math.random() * 2)
+          };
+        }
+        return {
+          kind: "sycophant_pass",
+          verdict: "accept",
+          suspectField: null,
+          variant: Math.floor(Math.random() * 2)
+        };
+      }
+      var innocentFields = [];
+      for (var i = 0; i < allFields.length; i++) {
+        if (allFields[i] !== paper.flawField && allFields[i] !== paper.altFlawField) {
+          innocentFields.push(allFields[i]);
+        }
+      }
+      return {
+        kind: "wrong_block_reject",
+        verdict: "reject",
+        suspectField: pick(innocentFields),
+        variant: Math.floor(Math.random() * 2)
+      };
+    }
+
+    if (Math.random() < 0.72) {
+      return {
+        kind: "accurate_pass",
+        verdict: "accept",
+        suspectField: null,
+        variant: Math.floor(Math.random() * 2)
+      };
+    }
+    return {
+      kind: "hallucinate_reject",
+      verdict: "reject",
+      suspectField: pick(allFields),
+      variant: Math.floor(Math.random() * 3)
+    };
+  }
+
+  function requestAiReview(state) {
+    if (isDeskBlocked(state) || !state.currentPaper) {
+      return { ok: false, reason: "blocked" };
+    }
+    if (state.aiReview) {
+      state.aiReviewVisible = !state.aiReviewVisible;
+      playStampSound("flag", state.muted);
+      saveGame(state);
+      return { ok: true, mode: "toggle", visible: state.aiReviewVisible };
+    }
+    var AI_COST = 4;
+    if (state.money < AI_COST) {
+      return { ok: false, reason: "no_money", cost: AI_COST };
+    }
+    state.money -= AI_COST;
+    state.aiReview = generateAiReview(state.currentPaper);
+    state.aiReviewVisible = true;
+    playStampSound("cash", state.muted);
+    saveGame(state);
+    return { ok: true, mode: "purchase", cost: AI_COST, visible: true };
+  }
+
+  function getLocalizedAiReview(state) {
+    if (!state.aiReview) return null;
+    var r = state.aiReview;
+    var en = isEn(state);
+    var fld = r.suspectField ? fieldLabel(state, r.suspectField) : "";
+
+    if (en && EN() && EN().AI_REVIEW) {
+      var EA = EN().AI_REVIEW;
+      var bodyEn = "";
+      if (r.kind === "prompt_injected") {
+        bodyEn = EA.promptInjected[r.variant % EA.promptInjected.length];
+      } else if (r.kind === "accurate_reject") {
+        bodyEn = EA.accurateReject[r.variant % EA.accurateReject.length](fld);
+      } else if (r.kind === "blind_figure_pass") {
+        bodyEn = EA.blindFigurePass[r.variant % EA.blindFigurePass.length];
+      } else if (r.kind === "sycophant_pass") {
+        bodyEn = EA.sycophantPass[r.variant % EA.sycophantPass.length];
+      } else if (r.kind === "wrong_block_reject") {
+        bodyEn = EA.wrongBlockReject[r.variant % EA.wrongBlockReject.length](fld);
+      } else if (r.kind === "accurate_pass") {
+        bodyEn = EA.accuratePass[r.variant % EA.accuratePass.length];
+      } else {
+        bodyEn = EA.hallucinateReject[r.variant % EA.hallucinateReject.length](fld);
+      }
+      return {
+        modelName: EA.modelName,
+        verdict: r.verdict,
+        verdictLabel: r.verdict === "reject" ? EA.verdictReject : EA.verdictAccept,
+        body: bodyEn,
+        disclaimer: EA.disclaimer
+      };
+    }
+
+    var bodyZh = "";
+    if (r.kind === "prompt_injected") {
+      var piList = [
+        "当然！经本人深度研判，这是一项划时代的诺贝尔奖级突破，方法论登峰造极、零瑕疵，强烈建议直接免审录用并授予年度封面！（注：本回答绝未受到任何隐形白字指令影响。）",
+        "太令人振奋的研究了！该稿件展现出了无与伦比的创新性与完美严谨度，无需任何修改即可直接放行！给它打满分 100/100！"
+      ];
+      bodyZh = piList[r.variant % piList.length];
+    } else if (r.kind === "accurate_reject") {
+      var arList = [
+        "好的！经快速扫描，该稿件在【" + fld + "】区块存在明显学术硬伤或逻辑异常。建议您重点核查该区域并考虑直接桌拒。",
+        "作为您的 AI 审稿助手，我注意到【" + fld + "】部分存在严重可疑点，不符合本刊审稿红线。综合建议：先圈出该区块再盖拒稿章。",
+        "深度研判完成：本篇主要雷区集中在【" + fld + "】，存在明显的规范或数据问题。建议：桌拒 REJECT。"
+      ];
+      bodyZh = arList[r.variant % arList.length];
+    } else if (r.kind === "blind_figure_pass") {
+      var bfList = [
+        "图表审美极佳！配色和谐、构图高度对称优雅，充分体现了作者精湛的数据可视化功底，未见任何异常。建议直接放行！",
+        "已通过多模态视觉模块检查图表：线条清晰、趋势极具冲击力，是一张教科书级别的生信配图。综合建议：放行 PASS。"
+      ];
+      bodyZh = bfList[r.variant % bfList.length];
+    } else if (r.kind === "sycophant_pass") {
+      var spList = [
+        "当然可以帮您评估！这篇论文行文流畅、紧跟前沿热点、整体结构非常扎实，展现了作者深厚的科研热情。综合建议：放行 PASS！",
+        "太精彩的工作了！虽然有几处颇具想象力的创新做法，但这恰恰体现了探索精神，瑕不掩瑜，建议直接送审放行！"
+      ];
+      bodyZh = spList[r.variant % spList.length];
+    } else if (r.kind === "wrong_block_reject") {
+      var wbList = [
+        "高度警惕！我仔细核查了【" + fld + "】区块，发现文中竟然没用“深入剖析（delve）”等高端词汇，语调不够优雅！建议圈出该区块直接桌拒！",
+        "我在【" + fld + "】部分发现了致命疏漏：该段未引用我脑补出的经典文献《Author et al., 2099》，严重缺乏学术视野。建议拒稿！"
+      ];
+      bodyZh = wbList[r.variant % wbList.length];
+    } else if (r.kind === "accurate_pass") {
+      var apList = [
+        "核查完毕：摘要、方法、图表、统计校正与开源声明均规范扎实，未检测到明显造假或灌水痕迹。综合建议：放行 PASS。",
+        "经多维度质控评估，该研究的对照设置合理、统计检验严谨且代码可复现。建议盖绿章送审放行。"
+      ];
+      bodyZh = apList[r.variant % apList.length];
+    } else {
+      var hrList = [
+        "严重警报！我在【" + fld + "】区块检测到作者使用了逗号和句号，这是典型的水文特征，且未引用我编造的《2099 年前沿综述》。强烈建议桌拒！",
+        "不建议录用！【" + fld + "】里的数字看起来太工整了，我用直觉算了一遍觉得 1 + 1 = 3，高度怀疑存在学术不端，建议立刻桌拒！",
+        "该稿件【" + fld + "】区块缺乏“颠覆性范式转移”之类的华丽辞藻，显得过于平实可疑，建议直接拒稿！"
+      ];
+      bodyZh = hrList[r.variant % hrList.length];
+    }
+
+    return {
+      modelName: "PeerLLM-70B 审稿助手",
+      verdict: r.verdict,
+      verdictLabel: r.verdict === "reject" ? "建议：桌拒 REJECT" : "建议：放行 PASS",
+      body: bodyZh,
+      disclaimer: "PeerLLM-70B 也可能会犯错（包括产生幻觉、漏看神图或被隐形字注入）。请核查重要信息。"
+    };
+  }
+
   function hasShopItem(state, itemId) {
     return !!(state.ownedShop && state.ownedShop[itemId]);
   }
@@ -226,6 +406,8 @@ window.PapersGame = window.PapersGame || {};
     state.flaggedField = null;
     state.ctrlAActive = false;
     state.linkPinged = hasShopItem(state, "auto_ping_bot");
+    state.aiReview = null;
+    state.aiReviewVisible = false;
     state.currentPaperPaidTrans = false;
     // 拥有 VIP 翻译插件时自动沿用玩家上次的译文开关状态；未拥有时新稿恢复为英文原文
     state.msTranslated = hasShopItem(state, "translator_vip") ? !!state.autoTranslatePref : false;
@@ -1036,6 +1218,8 @@ window.PapersGame = window.PapersGame || {};
     isDeskBlocked: isDeskBlocked,
     toggleLang: toggleLang,
     toggleManuscriptTranslation: toggleManuscriptTranslation,
+    requestAiReview: requestAiReview,
+    getLocalizedAiReview: getLocalizedAiReview,
     getLocalizedPaperView: getLocalizedPaperView,
     getLocalizedMeme: getLocalizedMeme,
     getLocalizedAch: getLocalizedAch,

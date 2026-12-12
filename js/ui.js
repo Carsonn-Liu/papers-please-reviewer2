@@ -113,6 +113,7 @@ window.PapersGame = window.PapersGame || {};
       $("btn-trans-ms").title = U.tooltips.btnTransMs;
       $("btn-ctrl-a").title = U.tooltips.btnCtrlA;
       $("btn-ping-link").title = U.tooltips.btnPing;
+      $("btn-ai-review").title = U.tooltips.btnAiReview;
       $("rule-ticker").title = U.tooltips.ruleTicker;
     } else {
       $("hud-if").title = "期刊影响因子 (IF)";
@@ -122,6 +123,7 @@ window.PapersGame = window.PapersGame || {};
       $("btn-trans-ms").title = "使用文献翻译器将英文 SCI 稿件译为中文（商店买 VIP 后永久免费自动译）";
       $("btn-ctrl-a").title = "查隐形字：全选高亮文本，揪出页缝里的 1 号白色隐形字";
       $("btn-ping-link").title = "核验链接：检测开源代码仓库与推荐审稿人邮箱是否真实";
+      $("btn-ai-review").title = "花 $4 请 AI 审稿助手帮审一遍（但 AI 可能会产生幻觉或被隐形字忽悠）";
       $("rule-ticker").title = "点击展开完整红线手册";
     }
 
@@ -187,6 +189,22 @@ window.PapersGame = window.PapersGame || {};
     var pingLbl = $("btn-ping-label") || pingBtn;
     pingBtn.classList.toggle("active", !!state.linkPinged);
     pingLbl.textContent = en ? U.btnPing : "验链接";
+
+    // 4. AI 辅助审稿按钮（单篇 $4，已购后可免费展开/收起）
+    var aiBtn = $("btn-ai-review");
+    var aiLbl = $("btn-ai-label") || aiBtn;
+    aiBtn.classList.toggle("active", !!(state.aiReview && state.aiReviewVisible));
+    if (state.aiReview) {
+      aiLbl.textContent = state.aiReviewVisible
+        ? en
+          ? U.btnAiOn
+          : "AI:开"
+        : en
+        ? U.btnAiOff
+        : "AI:关";
+    } else {
+      aiLbl.textContent = en ? U.btnAiReview : "AI审$4";
+    }
 
     // 底部双大印章文案
     $("lbl-reject-main").textContent = en ? U.btnRejectMain : "桌拒 REJECT";
@@ -264,6 +282,39 @@ window.PapersGame = window.PapersGame || {};
     for (var i = 0; i < fields.length; i++) {
       var f = fields[i];
       $("block-" + f).classList.toggle("flagged", state.flaggedField === f);
+    }
+
+    var aiBox = $("ai-review-box");
+    var aiView = state.aiReview && state.aiReviewVisible ? Engine.getLocalizedAiReview(state) : null;
+    if (aiView) {
+      var aiSparkSvg =
+        '<svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>';
+      var aiInfoSvg =
+        '<svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>';
+      var vCls = aiView.verdict === "reject" ? "reject" : "accept";
+      aiBox.classList.remove("hidden");
+      aiBox.innerHTML =
+        '<div class="ai-review-head">' +
+        '<span class="ai-review-title">' +
+        aiSparkSvg +
+        escapeHtml(aiView.modelName) +
+        "</span>" +
+        '<span class="ai-verdict-pill ' +
+        vCls +
+        '">' +
+        escapeHtml(aiView.verdictLabel) +
+        "</span></div>" +
+        '<div class="ai-review-body">' +
+        escapeHtml(aiView.body) +
+        "</div>" +
+        '<div class="ai-review-disclaimer">' +
+        aiInfoSvg +
+        "<span>" +
+        escapeHtml(aiView.disclaimer) +
+        "</span></div>";
+    } else {
+      aiBox.classList.add("hidden");
+      aiBox.innerHTML = "";
     }
 
     var noteBox = $("sticky-note-box");
@@ -648,6 +699,7 @@ window.PapersGame = window.PapersGame || {};
       var icoTrans = '<svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>';
       var icoReveal = '<svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M6.5 12s2.2-3.5 5.5-3.5S17.5 12 17.5 12s-2.2 3.5-5.5 3.5S6.5 12 6.5 12z"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>';
       var icoVerify = '<svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+      var icoAi = '<svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>';
       var icoIf = '<svg class="ui-ico ico-if" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>';
       var icoMoney = '<svg class="ui-ico ico-money" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M15 9.5a2.5 2.5 0 0 0-2.5-2h-1a2.2 2.2 0 0 0 0 4.4h1a2.2 2.2 0 0 1 0 4.4h-1A2.5 2.5 0 0 1 9 14.5"/><path d="M12 5.5v13"/></svg>';
       var icoMorale = '<svg class="ui-ico ico-morale" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
@@ -694,7 +746,7 @@ window.PapersGame = window.PapersGame || {};
         "</div></div></div>" +
         '<div class="guide-step"><span class="guide-step-num">3</span><div class="guide-step-body">' +
         '<div class="guide-step-title">' +
-        escapeHtml(G ? G.s3Title : "善用顶部三件核查工具") +
+        escapeHtml(G ? G.s3Title : "善用顶部四件核查工具") +
         "</div>" +
         '<div class="guide-tools-list">' +
         '<div class="guide-tool-row"><span class="guide-tool-pill">' +
@@ -714,6 +766,12 @@ window.PapersGame = window.PapersGame || {};
         escapeHtml(G ? G.tVerifyPill : "验链接") +
         "</span><span>" +
         escapeHtml(G ? G.tVerifyDesc : "检测开源仓库与推荐审稿人邮箱是否造假。") +
+        "</span></div>" +
+        '<div class="guide-tool-row"><span class="guide-tool-pill" style="border-color:#6366f1;color:#c7d2fe">' +
+        icoAi +
+        escapeHtml(G ? G.tAiPill : "AI审$4") +
+        "</span><span>" +
+        escapeHtml(G ? G.tAiDesc : "花 $4 请 AI 帮你预审（注意：AI 也会产生幻觉或被隐形字忽悠）。") +
         "</span></div>" +
         "</div></div></div></div>" +
         '<div class="guide-stats-row">' +
@@ -1095,6 +1153,27 @@ window.PapersGame = window.PapersGame || {};
       if (stampAnimTimer || activeDrawer) return;
       Engine.pingCodeLink(state);
       renderAll();
+    });
+    $("btn-ai-review").addEventListener("click", function () {
+      if (stampAnimTimer || activeDrawer) return;
+      var res = Engine.requestAiReview(state);
+      if (!res.ok) {
+        if (res.reason === "no_money") {
+          window.alert(
+            isEn()
+              ? "Not enough cash ($4 needed for AI review API tokens)! Time to read the paper yourself."
+              : "存款不足 $4，付不起 AI 审稿 API Token 啦！只能自己肉眼审稿咯。"
+          );
+        }
+        return;
+      }
+      renderAll();
+      if (res.visible) {
+        var aiBox = $("ai-review-box");
+        if (aiBox && aiBox.scrollIntoView) {
+          aiBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
     });
 
     $("btn-stamp-reject").addEventListener("click", function () {

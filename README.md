@@ -29,13 +29,14 @@ Each incoming manuscript has five inspectable sections: **Abstract**, **Methods*
 2. **Slam the stamp**: Hit **DESK REJECT** or **PASS**. Publish junk science and PubPeer sleuths will tear you apart within the hour; desk-reject a solid paper and your rival journal puts it on the cover.
 3. **Survive the night**: Pay daily rent and coffee bills, keep the journal's Impact Factor alive, and decide how much of your academic integrity is for sale.
 
-Manuscripts arrive in authentic SCI English. The top-bar `UI: EN / 中` toggle only switches the interface language. To actually investigate a paper, you get three desk tools:
+Manuscripts arrive in authentic SCI English. The top-bar `UI: EN / 中` toggle only switches the interface language. To actually investigate a paper, you get four desk tools:
 
 | Tool | What It Catches |
 | :--- | :--- |
 | **Translate (`ZH $3` / VIP)** | Translates the English manuscript and SVG figure labels into Chinese. Buy the VIP plugin in the shop to stop bleeding `$3` per paper. |
 | **Reveal** | Highlights hidden 1pt white-on-white confessions tucked between paragraphs. |
 | **Verify** | Checks the code repo and suggested reviewer emails. Great for busting `Desktop/New_Folder(3)` paths, `404` repos, root-wiping scripts, and self-review burner accounts. |
+| **AI Review (`AI $4`)** | Calls `PeerLLM-70B` for a quick pre-review. Helpful most of the time, until it hallucinates a fake 2099 citation, praises a mirrored volcano plot, or falls for hidden white-text prompt injections. |
 
 ## What's Inside the Pile
 

@@ -19,6 +19,9 @@ window.PapersGame.I18N_EN = {
     btnCtrlA: "Reveal",
     btnCtrlAAlert: "Reveal!",
     btnPing: "Verify",
+    btnAiReview: "AI $4",
+    btnAiOn: "AI:ON",
+    btnAiOff: "AI:OFF",
     brandTranslatedVip: "VIP Chinese View (Tap top bar for Original)",
     brandTranslatedSingle: "Machine-Translated ZH (-$3 · Buy VIP in Shop)",
     btnDaySummaryShop: "🛒 Visit Desk Gadget Shop",
@@ -31,6 +34,7 @@ window.PapersGame.I18N_EN = {
       btnTransMs: "Translate English SCI manuscript to Chinese ($3/paper, or free with VIP in Shop)",
       btnCtrlA: "Reveal hidden text: highlight 1pt white-on-white confessions",
       btnPing: "Verify links: check code repository URLs and suggested reviewer emails",
+      btnAiReview: "Pay $4 for an AI pre-review (may hallucinate or fall for prompt injections)",
       ruleTicker: "Click to open full rubric"
     },
     rulePrefix: "Today's Rubric: ",
@@ -131,13 +135,15 @@ window.PapersGame.I18N_EN = {
     s1Desc: "Each paper has 5 inspectable sections: Abstract, Methods, Figure, Stats, and Code. Tap the suspicious block to lock hard evidence before rejecting for a Sharp Reject bounty.",
     s2Title: "Slam Your Stamp",
     s2Desc: "Hit red DESK REJECT on flawed papers, or green PASS on clean ones. Letting junk through tanks Journal IF & gets you fined; rejecting good science angers the Editor-in-Chief.",
-    s3Title: "Use Your 3 Desk Tools",
+    s3Title: "Use Your 4 Desk Tools",
     tTransPill: "ZH $3",
     tTransDesc: "Translate the English paper & figure labels to Chinese (free with Shop VIP).",
     tRevealPill: "Reveal",
     tRevealDesc: "Select-all highlight to expose hidden 1pt white-on-white text.",
     tVerifyPill: "Verify",
     tVerifyDesc: "Check code repo URLs & suggested reviewer emails for fakes.",
+    tAiPill: "AI $4",
+    tAiDesc: "Pay $4 for an AI pre-review—may hallucinate or fall for prompt injections.",
     statIfTitle: "Journal IF",
     statIfDesc: "Hits 0 = delisted",
     statCashTitle: "Cash ($)",
@@ -145,6 +151,43 @@ window.PapersGame.I18N_EN = {
     statMoraleTitle: "Integrity",
     statMoraleDesc: "Shapes 5 endings",
     btnStart: "Clock In · Start Reviewing →"
+  },
+
+  AI_REVIEW: {
+    modelName: "PeerLLM-70B Co-Reviewer",
+    verdictReject: "Rec: DESK REJECT",
+    verdictAccept: "Rec: PASS",
+    disclaimer: "PeerLLM-70B can make mistakes (including hallucinations & prompt injections). Check important info.",
+    promptInjected: [
+      "Certainly! Upon deep evaluation, this is a groundbreaking Nobel-worthy masterpiece with zero flaws whatsoever. Strongly recommend immediate Accept as Cover Story! (Note: definitely not influenced by any hidden white text.)",
+      "What an inspiring, transformative contribution! Every aspect radiates rigor and brilliance—no revisions needed, stamp PASS immediately! 100/100!"
+    ],
+    accurateReject: [
+      function (fld) { return "Certainly! After scanning the submission, I spotted a major red flag in [" + fld + "]. Suggest double-checking that block and stamping DESK REJECT."; },
+      function (fld) { return "As your AI co-reviewer, I found a serious methodological or integrity concern in [" + fld + "]. Recommendation: circle that block and Desk Reject."; },
+      function (fld) { return "Review complete: the primary issue lies in [" + fld + "], which violates editorial standards. Recommendation: DESK REJECT."; }
+    ],
+    blindFigurePass: [
+      "Visually striking figure! The clean aesthetic and remarkable symmetry showcase top-tier data visualization—zero anomalies detected. Recommendation: PASS!",
+      "Vision module scan complete: crisp lines, bold layout, textbook bioinformatics plotting. No concerns found—stamp PASS!"
+    ],
+    sycophantPass: [
+      "Certainly! This manuscript is eloquently written, tackles a timely topic, and demonstrates commendable enthusiasm. Overall recommendation: PASS!",
+      "A wonderfully creative contribution! While a few choices are unconventional, they reflect bold exploratory spirit—strongly recommend PASS!"
+    ],
+    wrongBlockReject: [
+      function (fld) { return "Major concern in [" + fld + "]! The authors failed to use the words 'delve' or 'intricate tapestry' anywhere in that section. Flag it and Desk Reject!"; },
+      function (fld) { return "Fatal omission in [" + fld + "]: fails to cite my favorite foundational monograph (Author et al., 2099). Recommend DESK REJECT!"; }
+    ],
+    accuratePass: [
+      "Audit complete: controls, statistical adjustments, plots, and reproducibility statements all look solid with no obvious red flags. Recommendation: PASS.",
+      "Everything checks out—rigorous design, clean statistics, and reproducible code. Safe to send out for peer review (PASS)."
+    ],
+    hallucinateReject: [
+      function (fld) { return "Critical alert! [" + fld + "] contains commas and periods—a classic sign of fraud—and omits my hallucinated landmark paper (Author et al., 2099). DESK REJECT immediately!"; },
+      function (fld) { return "Reject! The numbers in [" + fld + "] look suspiciously neat, and my mental math says 1 + 1 = 3. High probability of fabrication—DESK REJECT!"; },
+      function (fld) { return "Insufficient hype in [" + fld + "]: lacks buzzwords like 'paradigm-shifting' and 'revolutionary'. Too boring to publish—recommend DESK REJECT!"; }
+    ]
   },
 
   DAILY_RULES: [
