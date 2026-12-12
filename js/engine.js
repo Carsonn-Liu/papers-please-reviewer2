@@ -219,9 +219,9 @@ window.PapersGame = window.PapersGame || {};
       aiOverrides: 0,
       streak: 0,
       bestStreak: 0,
-      impactFactor: 4.5,
-      money: 55,
-      morale: 75,
+      impactFactor: 4.0,
+      money: 40,
+      morale: 70,
       reviewerName: lang === "en" ? "Anon Reviewer #2" : "匿名 Reviewer #2",
       muted: false,
       ctrlAActive: false,
@@ -244,7 +244,7 @@ window.PapersGame = window.PapersGame || {};
       flags: {},
       unlockedCodex: {},
       achievements: {},
-      endlessBest: { issues: 0, reviewed: 0, streak: 0, maxIf: 4.5 }
+      endlessBest: { issues: 0, reviewed: 0, streak: 0, maxIf: 4.0 }
     };
 
     try {
@@ -272,7 +272,7 @@ window.PapersGame = window.PapersGame || {};
                 issues: Number(oldObj.endlessBest.issues) || 0,
                 reviewed: Number(oldObj.endlessBest.reviewed) || 0,
                 streak: Number(oldObj.endlessBest.streak) || 0,
-                maxIf: Number(oldObj.endlessBest.maxIf) || 4.5
+                maxIf: Number(oldObj.endlessBest.maxIf) || 4.0
               };
             }
             if (oldObj.reviewerName) {
@@ -362,10 +362,17 @@ window.PapersGame = window.PapersGame || {};
     return { ok: true, mode: "single_purchase", translated: true, cost: SINGLE_COST };
   }
 
+  function getDailyLivingCost(day, state) {
+    var d = Number(day || 1);
+    var base = d <= 4 ? 26 : d <= 9 ? 31 : 36;
+    var disc = state && hasShopItem(state, "espresso_pro") ? 8 : 0;
+    return Math.max(12, base - disc);
+  }
+
   function getAiReviewCost(state) {
-    var base = hasShopItem(state, "ai_calibrator") ? 2 : 4;
+    var base = hasShopItem(state, "ai_calibrator") ? 3 : 6;
     if (state && state.mode === "endless" && state.endlessModifierId === "ai_slop_wave") {
-      return Math.max(1, Math.floor(base / 2));
+      return Math.max(2, Math.ceil(base / 2));
     }
     return base;
   }
@@ -1808,14 +1815,14 @@ window.PapersGame = window.PapersGame || {};
     var moraleDelta = 0;
 
     if (opt.correct) {
-      ifDelta = hasShopItem(state, "tenure_shield") ? 0.42 : 0.32;
-      moneyDelta = 16;
-      moraleDelta = 6;
+      ifDelta = hasShopItem(state, "tenure_shield") ? 0.28 : 0.22;
+      moneyDelta = 12;
+      moraleDelta = 5;
       state.rebuttalWins = (state.rebuttalWins || 0) + 1;
     } else {
-      ifDelta = -0.5;
-      moneyDelta = -8;
-      moraleDelta = -6;
+      ifDelta = -0.65;
+      moneyDelta = -14;
+      moraleDelta = -8;
     }
 
     state.impactFactor = Math.max(0, +(state.impactFactor + ifDelta).toFixed(2));
@@ -1923,9 +1930,9 @@ window.PapersGame = window.PapersGame || {};
       if (hitFlaw) {
         sharpBonus = true;
         state.flags.first_sharp_hit = true;
-        moneyDelta += hasStatBible ? 18 : 10;
+        moneyDelta += hasStatBible ? 13 : 7;
         if (hasEspresso) moraleDelta += 3;
-        if (hasCrossBoard) ifDelta = +(ifDelta + 0.15).toFixed(2);
+        if (hasCrossBoard) ifDelta = +(ifDelta + 0.1).toFixed(2);
       }
       if (p.isR1 && p.isValid && decision === "accept") {
         state.r1GoodPassed = (state.r1GoodPassed || 0) + 1;
@@ -1940,9 +1947,9 @@ window.PapersGame = window.PapersGame || {};
     } else {
       if (p.isValid && decision === "accept") {
         isCorrect = true;
-        ifDelta = p.isR1 ? 0.35 : 0.25;
-        moneyDelta = p.isR1 ? 18 : 14;
-        moraleDelta = p.isR1 ? 5 : 3;
+        ifDelta = p.isR1 ? 0.25 : 0.18;
+        moneyDelta = p.isR1 ? 16 : 13;
+        moraleDelta = p.isR1 ? 4 : 2;
         if (p.isR1) {
           state.r1GoodPassed = (state.r1GoodPassed || 0) + 1;
           if (modId === "r1_tsunami") moraleDelta += 6;
@@ -1957,24 +1964,24 @@ window.PapersGame = window.PapersGame || {};
         if (exactHit) {
           sharpBonus = true;
           state.flags.first_sharp_hit = true;
-          ifDelta = p.isCrossCheck ? 0.55 : 0.45;
-          moneyDelta = 22 + (hasStatBible ? 8 : 0);
-          moraleDelta = 5 + (hasEspresso ? 3 : 0);
-          if (hasCrossBoard) ifDelta = +(ifDelta + 0.15).toFixed(2);
+          ifDelta = p.isCrossCheck ? 0.36 : 0.28;
+          moneyDelta = 18 + (hasStatBible ? 6 : 0);
+          moraleDelta = 4 + (hasEspresso ? 3 : 0);
+          if (hasCrossBoard) ifDelta = +(ifDelta + 0.1).toFixed(2);
           if (modId === "grant_deadline") moneyDelta = Math.round(moneyDelta * 1.5);
           if (modId === "cross_check_storm") ifDelta = +(ifDelta * 1.35).toFixed(2);
           if (p.isCrossCheck) state.crossCaught = (state.crossCaught || 0) + 1;
           outcomeKind = "sharp_reject";
         } else {
-          ifDelta = 0.2;
-          moneyDelta = 12;
-          moraleDelta = 2;
+          ifDelta = 0.06;
+          moneyDelta = 8;
+          moraleDelta = 1;
           outcomeKind = "blind_reject";
         }
 
         if (p.isR1) {
           state.r1FakeCaught = (state.r1FakeCaught || 0) + 1;
-          if (hasR1Lens) moneyDelta += 6;
+          if (hasR1Lens) moneyDelta += 5;
         }
 
         if (state.rejectCountSinceRebuttal >= 3 || (p.rebuttalId && state.rejectCountSinceRebuttal >= 2)) {
@@ -1983,9 +1990,9 @@ window.PapersGame = window.PapersGame || {};
         }
       } else if (!p.isValid && decision === "accept") {
         isCorrect = false;
-        ifDelta = modId === "q1_audit" ? -1.1 : -0.75;
-        moneyDelta = -8;
-        moraleDelta = -8;
+        ifDelta = modId === "q1_audit" ? -1.6 : -1.15;
+        moneyDelta = -14;
+        moraleDelta = -10;
         outcomeKind = "bad_accept";
         if (p.memeId && !state.unlockedCodex[p.memeId]) {
           state.unlockedCodex[p.memeId] = true;
@@ -1993,15 +2000,15 @@ window.PapersGame = window.PapersGame || {};
         }
       } else {
         isCorrect = false;
-        ifDelta = -0.4;
-        moneyDelta = -10;
+        ifDelta = -0.75;
+        moneyDelta = -12;
         moraleDelta = -10;
         outcomeKind = "bad_reject";
       }
     }
 
     if (hasTenure && ifDelta > 0) {
-      ifDelta = +(ifDelta * 1.3).toFixed(2);
+      ifDelta = +(ifDelta * 1.25).toFixed(2);
     }
 
     if (isCorrect) {
@@ -2094,17 +2101,17 @@ window.PapersGame = window.PapersGame || {};
       }
 
       var iss = state.endlessIssue || 1;
-      var escal = Math.min(18, Math.floor((iss - 1) / 3) * 3);
-      var baseRent = (DATA.ISSUE_BASE_RENT || 22) - (hasShopItem(state, "espresso_pro") ? 8 : 0);
-      var issueRent = Math.max(10, baseRent + escal);
+      var escal = Math.min(72, Math.floor((iss - 1) / 2) * 8);
+      var baseRent = (DATA.ISSUE_BASE_RENT || 56) - (hasShopItem(state, "espresso_pro") ? 10 : 0);
+      var issueRent = Math.max(20, baseRent + escal);
       state.money -= issueRent;
 
       var perfect = (state.issueErrors || 0) === 0;
       var perfIf = 0;
       var perfCash = 0;
       if (perfect) {
-        perfIf = state.endlessModifierId === "q1_audit" ? 1.2 : 0.6;
-        perfCash = state.endlessModifierId === "q1_audit" ? 35 : 30;
+        perfIf = state.endlessModifierId === "q1_audit" ? 0.9 : 0.45;
+        perfCash = state.endlessModifierId === "q1_audit" ? 28 : 20;
         state.impactFactor = +(state.impactFactor + perfIf).toFixed(2);
         state.money += perfCash;
       }
@@ -2154,7 +2161,7 @@ window.PapersGame = window.PapersGame || {};
 
     var butterflyKeys = [];
     var dayNewAchIds = [];
-    var rent = DATA.DAILY_LIVING_COST - (hasShopItem(state, "espresso_pro") ? 8 : 0);
+    var rent = getDailyLivingCost(state.day, state);
     state.money -= rent;
 
     if (state.day === 5 && state.flags.saved_phd404) {
@@ -2219,6 +2226,7 @@ window.PapersGame = window.PapersGame || {};
     state.daySummary = {
       finishedDay: state.day,
       rentPaid: rent,
+      nextDayRent: getDailyLivingCost(state.day + 1, state),
       butterflyKeys: butterflyKeys,
       newAchievementIds: dayNewAchIds
     };
@@ -2370,6 +2378,7 @@ window.PapersGame = window.PapersGame || {};
     getJournalTier: getJournalTier,
     getLocalizedModifier: getLocalizedModifier,
     getLocalizedPolicy: getLocalizedPolicy,
+    getDailyLivingCost: getDailyLivingCost,
     getAiReviewCost: getAiReviewCost,
     getSupplyCost: getSupplyCost,
     buyEndlessSupply: buyEndlessSupply,

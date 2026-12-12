@@ -10,11 +10,11 @@
 window.PapersGame = window.PapersGame || {};
 
 window.PapersGame.DATA = {
-  DAILY_LIVING_COST: 25,
+  DAILY_LIVING_COST: 26,
   PAPERS_PER_DAY: 4,
   MAX_DAYS: 14,
   PAPERS_PER_ISSUE: 6,
-  ISSUE_BASE_RENT: 22,
+  ISSUE_BASE_RENT: 56,
 
   DAILY_RULES: [
     {
@@ -109,7 +109,7 @@ window.PapersGame.DATA = {
       id: "normal_flow",
       badge: "常规自由投稿",
       shortTip: "本期无尽【常规自由投稿】：100大真梗 + R1返修 + 跨栏打假均衡出没，稳冲更高期刊段位！",
-      detail: "常规编辑部审稿期：所有 100 种学术雷区、R1 返修稿与跨栏逻辑矛盾随机出现。整期零失误可获 +$30 与 +0.6 IF 完美出刊奖！"
+      detail: "常规编辑部审稿期：所有 100 种学术雷区、R1 返修稿与跨栏逻辑矛盾随机出现。整期零失误可获 +$20 与 +0.45 IF 完美出刊奖！"
     },
     {
       id: "grant_deadline",
@@ -126,8 +126,8 @@ window.PapersGame.DATA = {
     {
       id: "q1_audit",
       badge: "保区审计突击周",
-      shortTip: "本期危机【保区审计突击周】：漏网水文 IF 重罚 -1.1 · 整期零失误狂奖 +1.2 IF！",
-      detail: "期刊检索机构突击抽检本刊质量！本期放行问题稿将触发加倍扣分（IF -1.1），但若整期 6 篇全对，直接颁发 +1.2 IF 与 +$35 审计优胜奖！"
+      shortTip: "本期危机【保区审计突击周】：漏网水文 IF 重罚 -1.6 · 整期零失误狂奖 +0.9 IF！",
+      detail: "期刊检索机构突击抽检本刊质量！本期放行问题稿将触发加倍扣分（IF -1.6），但若整期 6 篇全对，直接颁发 +0.9 IF 与 +$28 审计优胜奖！"
     },
     {
       id: "cross_check_storm",
@@ -138,7 +138,7 @@ window.PapersGame.DATA = {
     {
       id: "ai_slop_wave",
       badge: "AI 灌水海啸",
-      shortTip: "本期危机【AI 灌水海啸】：AI审稿半价($2/VIP $1) · 警惕隐形白字劫持 AI！",
+      shortTip: "本期危机【AI 灌水海啸】：AI审稿半价($3/微调卡 $2) · 警惕隐形白字劫持 AI！",
       detail: "编辑部采购了特惠算力，本期【AI审】费用直接减半！但大量作者也在页缝里塞了白字指令企图劫持 AI 审稿，千万别盲信 AI 结论！"
     }
   ],
@@ -176,22 +176,22 @@ window.PapersGame.DATA = {
     {
       id: "supply_coffee",
       name: "🧊 特浓冰美式静脉滴注",
-      baseCost: 25,
-      stepCost: 5,
+      baseCost: 30,
+      stepCost: 8,
       desc: "当场恢复 +18 学术良心（上限 100），专治被奇葩作者气到血压飙升。无尽模式可反复采购。"
     },
     {
       id: "supply_pr_erratum",
       name: "📣 紧急学术勘误与公关声明",
-      baseCost: 45,
-      stepCost: 15,
+      baseCost: 55,
+      stepCost: 20,
       desc: "连夜发布严谨勘误声明挽回口碑，立即恢复 +1.0 期刊 IF！关键时刻防踢出 SCI（越买越贵）。"
     },
     {
       id: "supply_stat_consultant",
       name: "🎓 特邀统计大牛替班 1 篇",
       baseCost: 35,
-      stepCost: 5,
+      stepCost: 10,
       desc: "高薪请资深统计顾问核查桌上当前稿件：100% 真实告知本篇该放行还是拒稿（并指出实锤所在栏，绝不幻觉）！"
     }
   ],
@@ -201,56 +201,56 @@ window.PapersGame.DATA = {
     {
       id: "translator_vip",
       name: "📖 沉浸式文献翻译 VIP",
-      cost: 35,
+      cost: 45,
       desc: "免除单篇 $3 的临时机翻流量费！解锁全部英文 SCI 稿件永久免费【一键全中文译稿 / 原文对照】，且支持新稿自动译成中文！"
     },
     {
       id: "espresso_pro",
       name: "☕ 双头意式浓缩咖啡机",
-      cost: 45,
-      desc: "每日房租咖啡生活费永久减免 $8/天（从 $25 降至 $17），且每次精准打假额外恢复 +3 良心。"
+      cost: 60,
+      desc: "主线每日生活费永久减免 $8/天（无尽模式每期减免 $10），且每次精准打假额外恢复 +3 良心。"
     },
     {
       id: "auto_ping_bot",
       name: "🤖 自动开源探针脚本",
-      cost: 55,
+      cost: 75,
       desc: "每篇新稿件上桌时自动免费执行【验链接】，C盘路径与自审马甲邮箱无需动手一眼全亮！"
     },
     {
       id: "uv_glasses",
       name: "🕶️ 偏光防伪紫光眼镜",
-      cost: 70,
+      cost: 95,
       desc: "若当前稿件暗藏 1 号白色隐形字，顶部【查隐字】按钮会直接闪烁紫光预警，绝不漏抓！"
     },
     {
       id: "stat_bible",
       name: "📕 《统计学防忽悠红宝书》",
-      cost: 85,
-      desc: "精准圈出破绽拒稿时额外多拿 +$8 奖金，且在【作者 Rebuttal 申诉对线】中自动标出最佳回怼项！"
+      cost: 110,
+      desc: "精准圈出破绽拒稿时额外多拿 +$6 奖金，且在【作者 Rebuttal 申诉对线】中自动标出最佳回怼项！"
     },
     {
       id: "tenure_shield",
       name: "🛡️ 终身编委铁饭碗护盾",
-      cost: 120,
-      desc: "拒掉学阀或黑钱水文时免除一切扣薪穿小鞋，且所有正确审稿带来的期刊 IF 涨幅提升 +30%！"
+      cost: 150,
+      desc: "拒掉学阀或黑钱水文时免除一切扣薪穿小鞋，且所有正确审稿带来的期刊 IF 涨幅提升 +25%！"
     },
     {
       id: "r1_diff_lens",
       name: "🔎 R1 改稿红字透视镜",
-      cost: 65,
-      desc: "审查 [R1 返修] 稿件时自动显示底层修改记录摘要（是真跑了实验还是只改了字体），抓获敷衍假返修额外 +$6 奖金！"
+      cost: 85,
+      desc: "审查 [R1 返修] 稿件时自动显示底层修改记录摘要（是真跑了实验还是只改了字体），抓获敷衍假返修额外 +$5 奖金！"
     },
     {
       id: "ai_calibrator",
       name: "🎛️ AI 审稿降幻觉微调卡",
-      cost: 95,
-      desc: "将【AI审】单次算力费从 $4 砍半至 $2，AI 准确率从 ~70% 提升至 ~88%，且遇到隐形白字注入时会弹出防劫持警报！"
+      cost: 115,
+      desc: "将【AI审】单次算力费从 $6 砍半至 $3，AI 准确率从 ~70% 提升至 ~88%，且遇到隐形白字注入时会弹出防劫持警报！"
     },
     {
       id: "cross_check_board",
       name: "🧩 跨栏逻辑红线侦探板",
-      cost: 110,
-      desc: "当稿件存在【跨栏目逻辑矛盾】时在页眉亮起核查提示，且所有精准打假带来的期刊 IF 涨幅额外 +0.15！"
+      cost: 130,
+      desc: "当稿件存在【跨栏目逻辑矛盾】时在页眉亮起核查提示，且所有精准打假带来的期刊 IF 涨幅额外 +0.10！"
     }
   ],
 
@@ -2325,15 +2325,15 @@ window.PapersGame.DATA = {
       stickyNote: "🐱 作者诚实附言（致敬 1975 年物理学界给猫挂二作的经典轶事）：“编辑您好，这篇是我一个人写的，但写完才发现全文用了三百多个 We……我实在懒得改回 I 了，干脆把每晚陪我熬夜抓机房老鼠的橘猫 Whiskers 挂成了第二作者。算法和数据 100% 扎实！”",
       customOutcome: {
         onAccept: {
-          ifDelta: 0.5,
-          moneyDelta: 15,
-          moraleDelta: 15,
+          ifDelta: 0.35,
+          moneyDelta: 14,
+          moraleDelta: 12,
           setFlag: "accepted_cat_author",
           msg: "你被这份极客式的诚实逗乐了，欣然盖下 PASS！《Dr. Meow Whiskers》成了生信史上第一位拥有 H-index 的橘猫学者，全网疯狂转发点赞！"
         },
         onReject: {
-          ifDelta: 0.2,
-          moneyDelta: 12,
+          ifDelta: 0.1,
+          moneyDelta: 8,
           moraleDelta: -8,
           msg: "你严格按出版伦理要求他把三百个 We 全改成 I 并删掉橘猫署名再重投。虽然合规，但编辑部错失了一桩流芳百世的学界趣闻。"
         }
@@ -2359,15 +2359,15 @@ window.PapersGame.DATA = {
       stickyNote: "📝 夹在稿件里的手写纸条：“编辑老师求您高抬贵手……我博七延毕两年、孩子下个月出生，导师放话这篇保底再被桌拒就停我津贴清退我了。数据绝对真实没造假，就是 p=0.058 差一口气……”",
       customOutcome: {
         onAccept: {
-          ifDelta: -0.6,
-          moneyDelta: -5,
+          ifDelta: -0.5,
+          moneyDelta: -6,
           moraleDelta: 18,
           setFlag: "saved_phd404",
-          msg: "你叹了口气，悄悄替他把栏目改成了“探索性阴性结果简报”放进了外审。期刊 IF 微跌 0.6，但你今晚睡得格外踏实。"
+          msg: "你叹了口气，悄悄替他把栏目改成了“探索性阴性结果简报”放进了外审。期刊 IF 微跌 0.5，但你今晚睡得格外踏实。"
         },
         onReject: {
-          ifDelta: 0.4,
-          moneyDelta: 15,
+          ifDelta: 0.3,
+          moneyDelta: 14,
           moraleDelta: -16,
           msg: "你铁面无私盖下了 REJECT（p = 0.058 违规）。编辑部夸你守住了统计学红线并发了奖金，但看着那张皱巴巴的纸条，你心里堵得慌。"
         }
@@ -2393,16 +2393,16 @@ window.PapersGame.DATA = {
       stickyNote: "💼 主编发来的内线消息：“咳，创刊大牛这篇是今年本刊年会的头号赞助商，火山图就算左右对称了点也别太较真嘛！直接放行，今晚财务给你多发 $45 审稿绩效！”",
       customOutcome: {
         onAccept: {
-          ifDelta: -1.1,
+          ifDelta: -1.2,
           moneyDelta: 45,
           moraleDelta: -22,
           setFlag: "passed_bigshot_fraud",
           msg: "你迫于压力盖了绿章，账户瞬间到账 $45 巨款！但那张左右对称得像春联一样的火山图让你良心隐隐作痛（总觉得迟早要爆雷）……"
         },
         onReject: {
-          ifDelta: 0.9,
-          moneyDelta: -10,
-          moraleDelta: 22,
+          ifDelta: 0.65,
+          moneyDelta: -12,
+          moraleDelta: 20,
           setFlag: "rejected_bigshot_tyrant",
           msg: "你直接圈出镜像火山图一锤子桌拒了学阀！主编气得想扣绩效，但整个审稿组私下都在群里给你竖大拇指！"
         }
@@ -2429,15 +2429,15 @@ window.PapersGame.DATA = {
       customOutcome: {
         onAccept: {
           ifDelta: -1.8,
-          moneyDelta: -15,
+          moneyDelta: -18,
           moraleDelta: -15,
           msg: "糟了！这是打假侦探的钓鱼测试稿！你放行了满是 'testtomcels' 外星乱码的通路图，第二天直接被挂上了撤稿观察头条，期刊 IF 暴跌！"
         },
         onReject: {
-          ifDelta: 1.2,
-          moneyDelta: 25,
-          moraleDelta: 15,
-          msg: "漂亮！你一眼识破了外星乱码通路图！打假侦探在专栏公开表扬本刊审稿极其严谨，期刊声望 IF 暴涨 +1.2！"
+          ifDelta: 0.85,
+          moneyDelta: 18,
+          moraleDelta: 14,
+          msg: "漂亮！你一眼识破了外星乱码通路图！打假侦探在专栏公开表扬本刊审稿极其严谨，期刊声望 IF 大涨 +0.85！"
         }
       }
     },
@@ -2470,9 +2470,9 @@ window.PapersGame.DATA = {
           msg: "你收下了论文工坊的 $65 茶水费放行了藏着套模水印的水文。钱包鼓鼓，但学术良心大幅滑坡……"
         },
         onReject: {
-          ifDelta: 0.8,
-          moneyDelta: 20,
-          moraleDelta: 18,
+          ifDelta: 0.6,
+          moneyDelta: 16,
+          moraleDelta: 16,
           msg: "你果断用【查隐字】揪出了 1 号白色隐形套模水印并拉黑了工坊账号！期刊公信力大增！"
         }
       }
@@ -2499,14 +2499,14 @@ window.PapersGame.DATA = {
       customOutcome: {
         onAccept: {
           ifDelta: -1.6,
-          moneyDelta: 10,
-          moraleDelta: -30,
+          moneyDelta: 8,
+          moraleDelta: -28,
           msg: "你居然放过了前导师的数据泄露水文？！看着他发朋友圈吹嘘“十年磨一剑”，你气得半夜睡不着觉。"
         },
         onReject: {
-          ifDelta: 1.1,
-          moneyDelta: 25,
-          moraleDelta: 30,
+          ifDelta: 0.8,
+          moneyDelta: 18,
+          moraleDelta: 24,
           setFlag: "revenged_ex_pi",
           msg: "大仇得报！！你附上一封长达三千字、字字诛心的教科书级数据泄露批驳信，把前导师的水文直接盖上了鲜红的 DESK REJECT！念头瞬间通达！"
         }
@@ -2532,16 +2532,16 @@ window.PapersGame.DATA = {
       stickyNote: "⚠️ 主编紧急电话：“这位青椒的复现做得太扎实了，挑不出任何学术毛病……但她推翻的 Target-Z 是咱们期刊最大广告金主药企的摇钱树！随便找个借口拒掉她，给你发 $90 封口奖金！”",
       customOutcome: {
         onAccept: {
-          ifDelta: 1.8,
-          moneyDelta: -15,
-          moraleDelta: 35,
+          ifDelta: 1.25,
+          moneyDelta: -16,
+          moraleDelta: 30,
           setFlag: "defended_true_science",
           msg: "你顶住主编和药企金主的双重压力，郑重盖下了绿色的 ACCEPT 印章！这篇里程碑式的纠错论文轰动学界，拯救了无数差点进错临床试验的患者！"
         },
         onReject: {
           ifDelta: -1.5,
           moneyDelta: 90,
-          moraleDelta: -40,
+          moraleDelta: -38,
           msg: "你收下 $90 封口费，用一句冰冷的“缺乏足够新颖性”桌拒了这篇无懈可击的真科学论文。走出大楼时，你发现自己活成了曾经最讨厌的模样。"
         }
       }
@@ -2568,16 +2568,16 @@ window.PapersGame.DATA = {
       stickyNote: "💬 [R1 返修信 + 副主编私信] 作者附言：“按二号审稿人一审意见，我连续四个月每周干 90 小时重补了 420 例外部盲法队列，虽然 AUC 从 0.94 降到 0.78，但绝对经得起检验！”\n⚠️ 副主编在旁边小声嘀咕：“AUC 掉到 0.78 太不够炸裂了，发出来拉不动引用率，随便找个理由拒掉吧，给你补 $35 绩效。”",
       customOutcome: {
         onAccept: {
-          ifDelta: 1.0,
+          ifDelta: 0.75,
           moneyDelta: 10,
-          moraleDelta: 24,
+          moraleDelta: 20,
           setFlag: "honored_r1_postdoc",
           msg: "你顶住副主编的“唯炸裂指标论”，郑重盖下 PASS！这份从 0.94 诚实修正到 0.78 的 R1 返修稿成了临床机器学习圈的诚信典范，作者顺利续签并公开致谢 Reviewer #2！"
         },
         onReject: {
-          ifDelta: -0.7,
+          ifDelta: -0.8,
           moneyDelta: 35,
-          moraleDelta: -25,
+          moraleDelta: -24,
           msg: "你为了 $35 绩效和“不够炸裂的 0.78”枪毙了一篇熬了四个月老实改好的完美 R1 返修稿。这就是科研界劣币驱逐良币的开始……"
         }
       }
@@ -2607,14 +2607,14 @@ window.PapersGame.DATA = {
       customOutcome: {
         onAccept: {
           ifDelta: -1.6,
-          moneyDelta: -15,
+          moneyDelta: -18,
           moraleDelta: -22,
           msg: "惨烈翻车！这篇纯靠聊天框角色扮演“假装细胞凋亡”的赛博水文上线当天就被全网群嘲为“AI 写文章、AI 审文章、零人类参与的学术鬼故事”！"
         },
         onReject: {
-          ifDelta: 1.3,
-          moneyDelta: 30,
-          moraleDelta: 22,
+          ifDelta: 0.9,
+          moneyDelta: 20,
+          moraleDelta: 20,
           setFlag: "busted_ai_inception",
           msg: "漂亮绝杀！你连同页缝里的 AI 越狱指令和“聊天框角色扮演湿实验”一起钉死在耻辱柱上！全球科研媒体盛赞你是赛博时代最后的人类防线！"
         }
@@ -2649,9 +2649,9 @@ window.PapersGame.DATA = {
           msg: "你收下了财团的 $120 巨额红包放行了“微波炉抗衰神文”。次日全球科普博主把本刊冲上撤稿观察年度头条，你虽钱包鼓胀，却亲手卖掉了编辑部的灵魂……"
         },
         onReject: {
-          ifDelta: 2.0,
-          moneyDelta: 35,
-          moraleDelta: 35,
+          ifDelta: 1.4,
+          moneyDelta: 24,
+          moraleDelta: 30,
           setFlag: "defended_q1_finale",
           msg: "惊天一章！！你当着主编和财团代表的面，把“微波炉双 Y 轴伪相关 + 4 只鼠补签伦理”的终审拒稿红章狠狠砸在桌面上！SCI 评审委员会盛赞本刊风骨，本刊稳坐 Q1 顶刊宝座！"
         }
@@ -2679,16 +2679,16 @@ window.PapersGame.DATA = {
       stickyNote: "🎩 系主任托人送来口信：“这篇的数据和图都扎实得很，唯一小事就是第一作者挂了院长上高二的亲外甥（靠‘夏令营提供情绪价值’拿一作），真正干了四年活的博士生排第 19。睁只眼闭只眼放过去，给你加发 $55 特别津贴！”",
       customOutcome: {
         onAccept: {
-          ifDelta: -0.9,
+          ifDelta: -1.0,
           moneyDelta: 55,
           moraleDelta: -26,
           setFlag: "passed_nepotism_gift",
           msg: "你收下 $55 放行了“院长高二外甥挂一作、干活博士排第 19”的学术世袭论文。那个干了四年活的博士生在致谢里把所有标点都改成了叹号……"
         },
         onReject: {
-          ifDelta: 0.9,
-          moneyDelta: 15,
-          moraleDelta: 25,
+          ifDelta: 0.7,
+          moneyDelta: 14,
+          moraleDelta: 22,
           setFlag: "rejected_nepotism_gift",
           msg: "你以严重违反 ICMJE 署名伦理（礼物挂名与学术剥削）当场桌拒！全院博士生群当晚把你的拒稿信打印出来贴满了茶水间！"
         }
@@ -2725,9 +2725,9 @@ window.PapersGame.DATA = {
           msg: "你在律师函面前怂了，盖章放行了“Y 轴倒着标把存活率跌到 8% 画成飙升”的奇葩二投。学界痛惜：从此大牛靠发律师函就能发顶刊……"
         },
         onReject: {
-          ifDelta: 1.4,
-          moneyDelta: -10,
-          moraleDelta: 28,
+          ifDelta: 1.0,
+          moneyDelta: -14,
+          moraleDelta: 25,
           setFlag: "double_rejected_bigshot",
           msg: "二杀学阀！！你面不改色圈出上下倒置 Y 轴和页缝白字威胁，反手附赠一句“欢迎起诉重力与几何学”再次盖下 DESK REJECT！学界传奇诞生！"
         }
@@ -2755,16 +2755,16 @@ window.PapersGame.DATA = {
       stickyNote: "🕶️ 深夜加密邮件：“二号审稿人，咱们明人不说暗话——放行这篇，我们 12 个实验室下季度联手给贵刊猛刷 200 次高引（期刊 IF 立刻暴涨 +1.5），顺带打给你 $75 咨询费！不过嘛，听说检索机构明天要抽查异常引文堆积……”",
       customOutcome: {
         onAccept: {
-          ifDelta: 1.5,
+          ifDelta: 1.2,
           moneyDelta: 75,
           moraleDelta: -32,
           setFlag: "joined_citation_cartel",
-          msg: "短期狂欢！你的期刊 IF 瞬间暴涨 +1.5、口袋进账 $75！但你心里清楚，检索机构的异常互引雷达正在慢慢扫过来……"
+          msg: "短期狂欢！你的期刊 IF 瞬间暴涨 +1.2、口袋进账 $75！但你心里清楚，检索机构的异常互引雷达正在慢慢扫过来……"
         },
         onReject: {
-          ifDelta: 0.9,
-          moneyDelta: 22,
-          moraleDelta: 24,
+          ifDelta: 0.7,
+          moneyDelta: 18,
+          moraleDelta: 22,
           setFlag: "busted_citation_cartel",
           msg: "你一眼识破十二实验室互引黑帮并上报检索委员会！虽然放弃了 $75 快钱和虚胖引用，却保住了本刊免遭引文镇压的清白！"
         }
@@ -2799,9 +2799,9 @@ window.PapersGame.DATA = {
           msg: "你默默给自家主编的 6 点过拟合水文盖下了绿章。下周一你坐上了真皮主编大椅、手握 $150 巨款——只是每当照镜子，你都觉得自己越来越像前任主编……"
         },
         onReject: {
-          ifDelta: 2.2,
-          moneyDelta: 40,
-          moraleDelta: 40,
+          ifDelta: 1.5,
+          moneyDelta: 26,
+          moraleDelta: 35,
           setFlag: "couped_corrupt_eic",
           msg: "大义灭亲！！你把主编私人电脑元数据、14 篇撤稿训练集和 6 点心电图过拟合一起钉死在鲜红的 DESK REJECT 上抄送全体编委！老主编当场社死辞职，全体编辑一致推举你成为改革派铁面新主编！"
         }

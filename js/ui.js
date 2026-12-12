@@ -127,7 +127,7 @@ window.PapersGame = window.PapersGame || {};
       $("btn-trans-ms").title = "使用文献翻译器将英文 SCI 稿件译为中文（商店买 VIP 后永久免费自动译）";
       $("btn-ctrl-a").title = "查隐形字：全选高亮文本，揪出页缝里的 1 号白色隐形字";
       $("btn-ping-link").title = "核验链接：检测开源代码仓库与推荐审稿人邮箱是否真实";
-      $("btn-ai-review").title = "花 $4 请 AI 审稿助手帮审一遍（但 AI 可能会产生幻觉或被隐形字忽悠）";
+      $("btn-ai-review").title = "花 $6 请 AI 审稿助手帮审一遍（但 AI 可能会产生幻觉或被隐形字忽悠）";
       $("rule-ticker").title = "点击展开完整红线手册";
     }
 
@@ -531,14 +531,14 @@ window.PapersGame = window.PapersGame || {};
             pView.roast +
             " (Journal IF " +
             r.ifDelta +
-            ", penalty -$8!)"
+            ", penalty -$14!)"
           : "PubPeer 网友连夜挂出了这篇的【" +
             fld +
             "】：" +
             pView.roast +
             "（期刊 IF " +
             r.ifDelta +
-            "，倒扣失职罚金 $8！）"
+            "，倒扣失职罚金 $14！）"
       };
     }
     if (rawP && rawP.isR1 && pView.roast) {
@@ -547,15 +547,15 @@ window.PapersGame = window.PapersGame || {};
         detail:
           pView.roast +
           (en
-            ? " (The authors actually fixed every Round-1 issue—Chief fined you -$10!)"
-            : "（作者这次是真老实按你意见改好了，结果你闭着眼拒了！主编扣了你 $10 绩效！）")
+            ? " (The authors actually fixed every Round-1 issue—Chief fined you -$12!)"
+            : "（作者这次是真老实按你意见改好了，结果你闭着眼拒了！主编扣了你 $12 绩效！）")
       };
     }
     return {
       headline: en ? U.badRejectHeadline : "冤案！你把一篇严谨的好文章误拒了！",
       detail: en
         ? U.badRejectDetail
-        : "作者转头投去隔壁竞争期刊并拿下了高引封面，主编痛心疾首扣了你 $10 绩效！"
+        : "作者转头投去隔壁竞争期刊并拿下了高引封面，主编痛心疾首扣了你 $12 绩效！"
     };
   }
 
@@ -927,9 +927,9 @@ window.PapersGame = window.PapersGame || {};
         "</span></div>" +
         '<div class="guide-tool-row"><span class="guide-tool-pill" style="border-color:#6366f1;color:#c7d2fe">' +
         icoAi +
-        escapeHtml(G ? G.tAiPill : "AI审$4") +
+        escapeHtml(G ? G.tAiPill : "AI审$6") +
         "</span><span>" +
-        escapeHtml(G ? G.tAiDesc : "花 $4 请 AI 帮你预审（注意：AI 也会产生幻觉或被隐形字忽悠）。") +
+        escapeHtml(G ? G.tAiDesc : "花 $6 请 AI 帮你预审（注意：AI 也会产生幻觉或被隐形字忽悠）。") +
         "</span></div>" +
         "</div></div></div></div>" +
         '<div class="guide-stats-row">' +
@@ -943,7 +943,7 @@ window.PapersGame = window.PapersGame || {};
         icoMoney +
         escapeHtml(G ? G.statCashTitle : "存款 $") +
         "</div><div>" +
-        escapeHtml(G ? G.statCashDesc : "每日 -$25 房租咖啡") +
+        escapeHtml(G ? G.statCashDesc : "每日 -$26~36 房租通胀") +
         "</div></div>" +
         '<div class="guide-stat-chip"><div class="guide-stat-head">' +
         icoMorale +
@@ -1209,6 +1209,26 @@ window.PapersGame = window.PapersGame || {};
         }
       }
 
+      var rentHikeHtml = "";
+      if (ds.nextDayRent && ds.nextDayRent > ds.rentPaid) {
+        rentHikeHtml =
+          '<div class="rule-list-item" style="border-left-color:#f59e0b;margin-top:6px;margin-bottom:4px">' +
+          escapeHtml(
+            en
+              ? "⚠️ Cost-of-Living Hike: Starting tomorrow (Day " +
+                  (ds.finishedDay + 1) +
+                  "), daily rent & coffee rises to -$" +
+                  ds.nextDayRent +
+                  "/day!"
+              : "⚠️ 房东与咖啡涨价通知：明日（Day " +
+                  (ds.finishedDay + 1) +
+                  "）起，每日房租与冰美式生活费将上涨至 -$" +
+                  ds.nextDayRent +
+                  "/天！"
+          ) +
+          "</div>";
+      }
+
       bodyEl.innerHTML =
         '<div style="font-size:13px;color:#cbd5e1;line-height:1.6">' +
         (en
@@ -1219,6 +1239,7 @@ window.PapersGame = window.PapersGame || {};
             cashStr +
             "</strong>，可点下方【🛒 前往装备店】添置文献翻译器等审稿黑科技！）") +
         "</div>" +
+        rentHikeHtml +
         bfHtml +
         renderAchievementBanners(ds.newAchievementIds) +
         '<div class="rule-list-item">' +
@@ -1483,7 +1504,7 @@ window.PapersGame = window.PapersGame || {};
           window.alert(
             isEn()
               ? "Not enough cash ($3 needed for single-paper translation API fee)!"
-              : "存款不足 $3，付不起单篇机翻流量费啦！（审对两篇后去【装备】买 $35 沉浸式文献翻译 VIP 即可永久免费自动翻译！）"
+              : "存款不足 $3，付不起单篇机翻流量费啦！（审对几篇后去【装备】买 $45 沉浸式文献翻译 VIP 即可永久免费自动翻译！）"
           );
         }
         return;

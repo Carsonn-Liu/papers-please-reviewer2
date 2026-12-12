@@ -10,7 +10,7 @@
   <meta property="og:description" content="Spot 100 real academic & bioinformatics bloopers (01-Mar spreadsheet genes, typed 'T' error bars, Human=Banana phylogenies, 214 sneaked XML references) and slam DESK REJECT!" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🟥</text></svg>" />
   <title>Papers, Please! (Reviewer #2 Edition) — 请出示论文</title>
-  <link rel="stylesheet" href="css/desk.css?v=7.9" />
+  <link rel="stylesheet" href="css/desk.css?v=8.0" />
 </head>
 <body>
   <div id="app-shell" class="app-shell">
@@ -21,9 +21,9 @@
         <div id="day-badge" class="day-badge">Day 1/14 · 稿 1/4</div>
       </div>
       <div class="stats-pills">
-        <span id="hud-if" class="stat-item" title="期刊影响因子 (IF)"><svg class="ui-ico ico-if" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg><span id="hud-if-val">4.5</span></span>
-        <span id="hud-money" class="stat-item" title="编辑部存款 / 审稿津贴"><svg class="ui-ico ico-money" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M15 9.5a2.5 2.5 0 0 0-2.5-2h-1a2.2 2.2 0 0 0 0 4.4h1a2.2 2.2 0 0 1 0 4.4h-1A2.5 2.5 0 0 1 9 14.5"/><path d="M12 5.5v13"/></svg><span id="hud-money-val">$55</span></span>
-        <span id="hud-morale" class="stat-item" title="学术良心"><svg class="ui-ico ico-morale" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span id="hud-morale-val">75</span></span>
+        <span id="hud-if" class="stat-item" title="期刊影响因子 (IF)"><svg class="ui-ico ico-if" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg><span id="hud-if-val">4.0</span></span>
+        <span id="hud-money" class="stat-item" title="编辑部存款 / 审稿津贴"><svg class="ui-ico ico-money" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M15 9.5a2.5 2.5 0 0 0-2.5-2h-1a2.2 2.2 0 0 0 0 4.4h1a2.2 2.2 0 0 1 0 4.4h-1A2.5 2.5 0 0 1 9 14.5"/><path d="M12 5.5v13"/></svg><span id="hud-money-val">$40</span></span>
+        <span id="hud-morale" class="stat-item" title="学术良心"><svg class="ui-ico ico-morale" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span id="hud-morale-val">70</span></span>
       </div>
       <div class="hud-btns">
         <button id="btn-lang" class="btn-hud btn-lang" title="仅切换操作界面语言 (UI Language)"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5a14 14 0 0 1 0 19 14 14 0 0 1 0-19"/></svg><span id="btn-lang-label">UI:中</span></button>
@@ -46,7 +46,7 @@
         <button id="btn-trans-ms" class="btn-tool" title="使用文献翻译器将英文 SCI 稿件译为中文（商店买 VIP 后永久免费自动译）"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span id="btn-trans-label">翻译$3</span></button>
         <button id="btn-ctrl-a" class="btn-tool" title="查隐形字：全选高亮文本，揪出页缝里的 1 号白色隐形字"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M6.5 12s2.2-3.5 5.5-3.5S17.5 12 17.5 12s-2.2 3.5-5.5 3.5S6.5 12 6.5 12z"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg><span id="btn-ctrl-a-label">查隐字</span></button>
         <button id="btn-ping-link" class="btn-tool" title="核验链接：检测开源代码仓库与推荐审稿人邮箱是否真实"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span id="btn-ping-label">验链接</span></button>
-        <button id="btn-ai-review" class="btn-tool btn-tool-ai" title="花 $4 请 AI 审稿助手帮审一遍（但 AI 可能会产生幻觉或被隐形字忽悠）"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg><span id="btn-ai-label">AI审$4</span></button>
+        <button id="btn-ai-review" class="btn-tool btn-tool-ai" title="花 $6 请 AI 审稿助手帮审一遍（但 AI 可能会产生幻觉或被隐形字忽悠）"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg><span id="btn-ai-label">AI审$6</span></button>
       </div>
     </div>
 
@@ -108,12 +108,12 @@
     </div>
   </div>
 
-  <script defer src="js/memes_data.js?v=7.9"></script>
-  <script defer src="js/ms_zh.js?v=7.9"></script>
-  <script defer src="js/i18n_en.js?v=7.9"></script>
-  <script defer src="js/svg_plots.js?v=7.9"></script>
-  <script defer src="js/poster.js?v=7.9"></script>
-  <script defer src="js/engine.js?v=7.9"></script>
-  <script defer src="js/ui.js?v=7.9"></script>
+  <script defer src="js/memes_data.js?v=8.0"></script>
+  <script defer src="js/ms_zh.js?v=8.0"></script>
+  <script defer src="js/i18n_en.js?v=8.0"></script>
+  <script defer src="js/svg_plots.js?v=8.0"></script>
+  <script defer src="js/poster.js?v=8.0"></script>
+  <script defer src="js/engine.js?v=8.0"></script>
+  <script defer src="js/ui.js?v=8.0"></script>
 </body>
 </html>

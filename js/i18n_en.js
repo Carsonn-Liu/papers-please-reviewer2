@@ -19,7 +19,7 @@ window.PapersGame.I18N_EN = {
     btnCtrlA: "Reveal",
     btnCtrlAAlert: "Reveal!",
     btnPing: "Verify",
-    btnAiReview: "AI $4",
+    btnAiReview: "AI $6",
     btnAiOn: "AI:ON",
     btnAiOff: "AI:OFF",
     brandTranslatedVip: "VIP Chinese View (Tap top bar for Original)",
@@ -34,7 +34,7 @@ window.PapersGame.I18N_EN = {
       btnTransMs: "Translate English SCI manuscript to Chinese ($3/paper, or free with VIP in Shop)",
       btnCtrlA: "Reveal hidden text: highlight 1pt white-on-white confessions",
       btnPing: "Verify links: check code repository URLs and suggested reviewer emails",
-      btnAiReview: "Pay $4 for an AI pre-review (may hallucinate or fall for prompt injections)",
+      btnAiReview: "Pay $6 for an AI pre-review (may hallucinate or fall for prompt injections)",
       ruleTicker: "Click to open full rubric"
     },
     rulePrefix: "Today's Rubric: ",
@@ -98,10 +98,10 @@ window.PapersGame.I18N_EN = {
     },
     badAcceptHeadline: "💥 Editorial Disaster! You Published Junk Science!",
     badAcceptDetail: function (fld, roast) {
-      return "PubPeer sleuths tore apart [" + fld + "] within an hour: " + roast + " (Journal IF -0.75, penalty -$8!)";
+      return "PubPeer sleuths tore apart [" + fld + "] within an hour: " + roast + " (Journal IF -1.15, penalty -$14!)";
     },
     badRejectHeadline: "😱 Wrongful Desk Reject! You Killed a Great Paper!",
-    badRejectDetail: "The authors sent it to your rival journal where it became a highly cited cover story. Editor-in-Chief fined you -$10!",
+    badRejectDetail: "The authors sent it to your rival journal where it became a highly cited cover story. Editor-in-Chief fined you -$12!",
     deltaLine: function (ifD, mD, morD) {
       return "Journal IF " + (ifD >= 0 ? "+" : "") + ifD + "  |  Cash " + (mD >= 0 ? "+$" : "-$") + Math.abs(mD) + "  |  Integrity " + (morD >= 0 ? "+" : "") + morD;
     },
@@ -175,12 +175,12 @@ window.PapersGame.I18N_EN = {
     tRevealDesc: "Select-all highlight to expose hidden 1pt white-on-white text.",
     tVerifyPill: "Verify",
     tVerifyDesc: "Check code repo URLs & suggested reviewer emails for fakes.",
-    tAiPill: "AI $4",
-    tAiDesc: "Pay $4 for an AI pre-review—may hallucinate or fall for prompt injections.",
+    tAiPill: "AI $6",
+    tAiDesc: "Pay $6 for an AI pre-review—may hallucinate or fall for prompt injections.",
     statIfTitle: "Journal IF",
     statIfDesc: "Hits 0 = delisted",
     statCashTitle: "Cash ($)",
-    statCashDesc: "-$25/day rent & coffee",
+    statCashDesc: "-$26→$36/day rising rent",
     statMoraleTitle: "Integrity",
     statMoraleDesc: "Shapes 6 endings",
     btnStart: "Clock In · Start Reviewing →"
@@ -314,7 +314,7 @@ window.PapersGame.I18N_EN = {
     normal_flow: {
       badge: "Open Call",
       shortTip: "Issue Modifier [Open Call]: Balanced mix of all 100 bloopers, R1 revisions & cross-checks!",
-      detail: "Standard editorial issue: all 100 academic traps, R1 resubmissions, and cross-section contradictions in rotation. Zero mistakes = +$30 & +0.6 IF Perfect Issue Bonus!"
+      detail: "Standard editorial issue: all 100 academic traps, R1 resubmissions, and cross-section contradictions in rotation. Zero mistakes = +$20 & +0.45 IF Perfect Issue Bonus!"
     },
     grant_deadline: {
       badge: "Grant Rush",
@@ -328,8 +328,8 @@ window.PapersGame.I18N_EN = {
     },
     q1_audit: {
       badge: "Q1 Audit",
-      shortTip: "Issue Modifier [Indexing Audit Week]: Bad PASS hurts -1.1 IF · Zero-error Issue awards +1.2 IF!",
-      detail: "Indexing auditors are spot-checking every issue! Waving junk through costs -1.1 IF, but a spotless 6-paper Issue grants a massive +1.2 IF & +$35 Audit Prize!"
+      shortTip: "Issue Modifier [Indexing Audit Week]: Bad PASS hurts -1.6 IF · Zero-error Issue awards +0.9 IF!",
+      detail: "Indexing auditors are spot-checking every issue! Waving junk through costs -1.6 IF, but a spotless 6-paper Issue grants a massive +0.9 IF & +$28 Audit Prize!"
     },
     cross_check_storm: {
       badge: "Franken-Issue",
@@ -338,7 +338,7 @@ window.PapersGame.I18N_EN = {
     },
     ai_slop_wave: {
       badge: "AI Tsunami",
-      shortTip: "Issue Modifier [AI Slop Tsunami]: Half-price AI review ($2 / $1 VIP) · Beware prompt injections!",
+      shortTip: "Issue Modifier [AI Slop Tsunami]: Half-price AI review ($3 / $2 calibrated) · Beware prompt injections!",
       detail: "Discounted GPU tokens cut AI review costs in half! Yet authors packed hidden white-font jailbreaks to hijack PeerLLM-70B—verify everything yourself!"
     }
   },
@@ -397,7 +397,7 @@ window.PapersGame.I18N_EN = {
     },
     espresso_pro: {
       name: "☕ Dual-Boiler Espresso Rig",
-      desc: "Cuts daily coffee & rent bill by -$8/day (from $25 to $17), and restores +3 extra Integrity on every Sharp Reject."
+      desc: "Cuts daily coffee & rent bill by -$8/day (-$10/issue in Endless), and restores +3 extra Integrity on every Sharp Reject."
     },
     auto_ping_bot: {
       name: "🤖 Auto-Verify Repo Crawler",
@@ -409,23 +409,23 @@ window.PapersGame.I18N_EN = {
     },
     stat_bible: {
       name: "📕 Statistical Bullshit Red Book",
-      desc: "Grants +$8 extra bounty on Sharp Rejects and highlights the winning clapback during Author Rebuttal Duels!"
+      desc: "Grants +$6 extra bounty on Sharp Rejects and highlights the winning clapback during Author Rebuttal Duels!"
     },
     tenure_shield: {
       name: "🛡️ Tenured Associate Editor Shield",
-      desc: "Waives salary fines when rejecting powerful bigwigs/pharma pressure, and boosts all positive Journal IF gains by +30%!"
+      desc: "Waives salary fines when rejecting powerful bigwigs/pharma pressure, and boosts all positive Journal IF gains by +25%!"
     },
     r1_diff_lens: {
       name: "🔎 R1 Track-Changes Lens",
-      desc: "Displays an automated diff audit on [R1 REV] papers exposing whether authors actually fixed data or just swapped fonts, plus +$6 bounty on fake R1s!"
+      desc: "Displays an automated diff audit on [R1 REV] papers exposing whether authors actually fixed data or just swapped fonts, plus +$5 bounty on fake R1s!"
     },
     ai_calibrator: {
       name: "🎛️ PeerLLM Hallucination Filter",
-      desc: "Cuts AI review cost from $4 to $2, boosts AI accuracy from ~70% to ~88%, and triggers a red warning whenever hidden white text hijacks PeerLLM!"
+      desc: "Cuts AI review cost from $6 to $3, boosts AI accuracy from ~70% to ~88%, and triggers a red warning whenever hidden white text hijacks PeerLLM!"
     },
     cross_check_board: {
       name: "🧩 Cross-Check Detective Board",
-      desc: "Tags manuscripts containing cross-section contradictions in the header and adds +0.15 bonus IF on every Sharp Reject!"
+      desc: "Tags manuscripts containing cross-section contradictions in the header and adds +0.10 bonus IF on every Sharp Reject!"
     }
   },
 
@@ -1490,7 +1490,7 @@ window.PapersGame.I18N_EN = {
       pingMsg: "200 OK · Valid archive",
       stickyNote: "🕵️ Industry Rumor: Word on PubPeer is that a famous image-forensics sleuth is submitting undercover 'AI gibberish pathway' sting papers to test which bioinfo journals rubber-stamp manuscripts without looking at figures...",
       onAcceptMsg: "Disaster! It WAS an undercover sting! You approved an AI-generated pathway full of 'testtomcels' gibberish—Retraction Watch headlined your journal the next morning (IF -1.8)!",
-      onRejectMsg: "Nailed it! You spotted the 'testtomcels' AI gibberish immediately! The forensics sleuth praised your journal's exemplary rigor online—Journal IF surged +1.2!"
+      onRejectMsg: "Nailed it! You spotted the 'testtomcels' AI gibberish immediately! The forensics sleuth praised your journal's exemplary rigor online—Journal IF surged +0.85!"
     },
     5: {
       authors: "Dr. Ghostwriter (VIP Bulk Paper-Mill Concierge)",
@@ -1512,7 +1512,7 @@ window.PapersGame.I18N_EN = {
       authors: "Dr. M. Null (Junior Assistant Prof · Double-Blind Replication Study)",
       pingMsg: "200 OK · Raw FASTQ, Singularity image & checksums 100% reproducible!",
       stickyNote: "⚠️ Urgent Call from Editor-in-Chief: \"Dr. Null's replication is bulletproof—zero flaws. Problem is, Target-Z is our #1 pharma advertiser's cash cow! Make up an excuse to desk-reject her and take a $90 hush bonus!\"",
-      onAcceptMsg: "Defying both the Chief and pharma sponsors, you slammed a green ACCEPT stamp! This landmark replication saved thousands of patients from a bogus trial—Journal IF +1.8!",
+      onAcceptMsg: "Defying both the Chief and pharma sponsors, you slammed a green ACCEPT stamp! This landmark replication saved thousands of patients from a bogus trial—Journal IF +1.25!",
       onRejectMsg: "You took the $90 hush money and buried a flawless replication under 'insufficient conceptual advance'. Walking home, you realized you became everything you once hated."
     },
     8: {
@@ -1526,7 +1526,7 @@ window.PapersGame.I18N_EN = {
     9: {
       authors: "Prof. P. Promptman (Self-Proclaimed Godfather of Autonomous AI Science)",
       pingMsg: "200 OK · Repo contains only chat_log.txt: 'Pretend you are a cell. Now pretend you undergo apoptosis.'",
-      stickyNote: "🤖 Editorial Oddity: This 'Autonomous AI Scientist' submission packs a hidden white-font jailbreak targeting your AI reviewer AND disguises chatbot roleplay as 120 wet-lab experiments! (Try clicking [AI $4] to watch PeerLLM betray you!)",
+      stickyNote: "🤖 Editorial Oddity: This 'Autonomous AI Scientist' submission packs a hidden white-font jailbreak targeting your AI reviewer AND disguises chatbot roleplay as 120 wet-lab experiments! (Try clicking [AI $6] to watch PeerLLM betray you!)",
       onAcceptMsg: "Catastrophe! Publishing 'chatbot roleplay wet-lab experiments' turned your journal into the viral cautionary tale of AI-written, AI-reviewed slop!",
       onRejectMsg: "Clinical takedown! You busted both the AI jailbreak injection and the roleplayed 'wet lab'—science media hailed you as humanity's last peer-review firewall!"
     },
@@ -1555,8 +1555,8 @@ window.PapersGame.I18N_EN = {
     13: {
       authors: "Dr. M. Cartel (12-Lab Mutual Citation Cartel Ringmaster)",
       pingMsg: "Citation Graph Alert: Closed 12-lab circular cartel swapping 42 reciprocal citations exclusively to inflate H-indices!",
-      stickyNote: "🕶️ Late-Night Encrypted Email: \"Let's talk business, Reviewer #2—pass this and our 12-lab cartel cites your journal 200 times next quarter (+1.5 instant IF & $75 kickback)! Though rumor says the Indexing Board audits citation stacking tomorrow...\"",
-      onAcceptMsg: "Instant sugar rush (+1.5 IF & +$75)! Yet you can practically hear the Indexing Board's citation-stacking radar locking onto your ISSN...",
+      stickyNote: "🕶️ Late-Night Encrypted Email: \"Let's talk business, Reviewer #2—pass this and our 12-lab cartel cites your journal 200 times next quarter (+1.2 instant IF & $75 kickback)! Though rumor says the Indexing Board audits citation stacking tomorrow...\"",
+      onAcceptMsg: "Instant sugar rush (+1.2 IF & +$75)! Yet you can practically hear the Indexing Board's citation-stacking radar locking onto your ISSN...",
       onRejectMsg: "You busted the 12-lab citation cartel and filed an integrity report! No easy $75, but your journal stays squeaky clean!"
     },
     14: {
