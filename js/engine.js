@@ -1,18 +1,24 @@
 /* ==========================================================================
    《Papers, Please! 请出示论文》
-   核心审稿状态机 v6 — UI 语言与稿件翻译器彻底解耦 + 商店翻译 VIP 插件 (js/engine.js)
+   核心审稿状态机 v7 — 10日主线 + R1返修/跨栏逻辑 + 无尽季度轮换模式 (js/engine.js)
    --------------------------------------------------------------------------
-   - UI 语言 (state.lang: "zh" | "en")：仅控制审稿台界面、守则、便签、吐槽与海报。
-   - 论文原文：默认一律为原汁原味英文 SCI 稿件；
-   - 论文翻译器 (state.msTranslated)：未买商店 VIP 前可花 $3/篇临时机翻当前稿件；
-     在【装备】购买 $35【沉浸式文献翻译 VIP】后永久免费且支持自动译成中文！
+   - UI 语言 (state.lang: "zh" | "en") 与稿件中文翻译器彻底独立
+   - 10 日主线战役（Day 8 R1 返修日 / Day 9 跨栏逻辑日 / Day 10 保区终局）
+   - 通关后支持携带存款与装备无缝晋升【无尽季度加班模式】
+   - 无尽模式：每 6 篇一期结算、6 种特刊危机词条轮换、期刊段位晋升、
+     4 篇周期突发危机事件、3 种可重复期中补给品与本地最高纪录持久化
    ========================================================================== */
 
 window.PapersGame = window.PapersGame || {};
 
 (function () {
-  var SAVE_KEY = "papers_please_bioinfo_v6";
-  var PREV_KEYS = ["papers_please_bioinfo_v5", "papers_please_bioinfo_v4", "papers_please_bioinfo_v2"];
+  var SAVE_KEY = "papers_please_bioinfo_v7";
+  var PREV_KEYS = [
+    "papers_please_bioinfo_v6",
+    "papers_please_bioinfo_v5",
+    "papers_please_bioinfo_v4",
+    "papers_please_bioinfo_v2"
+  ];
   var DATA = window.PapersGame.DATA;
 
   function EN() {
@@ -39,6 +45,7 @@ window.PapersGame = window.PapersGame || {};
       state.activeRebuttal ||
       state.rebuttalResult ||
       state.daySummary ||
+      state.issueSummary ||
       state.ending
     );
   }
@@ -86,8 +93,14 @@ window.PapersGame = window.PapersGame || {};
     } catch (e) {}
   }
 
-  function pickIndex(arr) {
-    return Math.floor(Math.random() * arr.length);
+  function pickIndex(arr, avoidIdx) {
+    if (!arr || arr.length === 0) return 0;
+    if (arr.length === 1 || typeof avoidIdx !== "number") {
+      return Math.floor(Math.random() * arr.length);
+    }
+    var idx = Math.floor(Math.random() * arr.length);
+    if (idx === avoidIdx) idx = (idx + 1 + Math.floor(Math.random() * (arr.length - 1))) % arr.length;
+    return idx;
   }
 
   function pick(arr) {
@@ -103,20 +116,84 @@ window.PapersGame = window.PapersGame || {};
     return "zh";
   }
 
+  function getJournalTier(stateOrIf, forceLang) {
+    var ifVal = typeof stateOrIf === "number" ? stateOrIf : stateOrIf ? stateOrIf.impactFactor : 4.5;
+    var en = forceLang ? forceLang === "en" : typeof stateOrIf === "object" && isEn(stateOrIf);
+    var tiers = [
+      { key: "watchlist", rank: 0, minIf: -1, zh: "预警观察", en: "Watchlist", color: "#ef4444" },
+      { key: "q4", rank: 1, minIf: 2.0, zh: "SCI Q4", en: "SCI Q4", color: "#94a3b8" },
+      { key: "q3", rank: 2, minIf: 4.5, zh: "SCI Q3", en: "SCI Q3", color: "#38bdf8" },
+      { key: "q2", rank: 3, minIf: 7.0, zh: "SCI Q2", en: "SCI Q2", color: "#34d399" },
+      { key: "q1", rank: 4, minIf: 10.0, zh: "Q1 顶刊", en: "Q1 Flagship", color: "#fbbf24" },
+      { key: "legend", rank: 5, minIf: 15.0, zh: "学术灯塔", en: "CNS Legend", color: "#f97316" }
+    ];
+    var chosen = tiers[0];
+    for (var i = 0; i < tiers.length; i++) {
+      if (ifVal >= tiers[i].minIf) chosen = tiers[i];
+    }
+    var enLabels = en && EN() && EN().JOURNAL_TIERS ? EN().JOURNAL_TIERS : null;
+    return {
+      key: chosen.key,
+      rank: chosen.rank,
+      color: chosen.color,
+      label: enLabels && enLabels[chosen.key] ? enLabels[chosen.key] : en ? chosen.en : chosen.zh
+    };
+  }
+
+  function getModifierById(modId) {
+    var mods = DATA.ENDLESS_MODIFIERS || [];
+    for (var i = 0; i < mods.length; i++) {
+      if (mods[i].id === modId) return mods[i];
+    }
+    return mods[0] || { id: "normal_flow", badge: "常规投稿", shortTip: "", detail: "" };
+  }
+
+  function getLocalizedModifier(state, modId) {
+    var base = getModifierById(modId || (state && state.endlessModifierId) || "normal_flow");
+    if (isEn(state) && EN() && EN().ENDLESS_MODIFIERS && EN().ENDLESS_MODIFIERS[base.id]) {
+      var em = EN().ENDLESS_MODIFIERS[base.id];
+      return { id: base.id, badge: em.badge, shortTip: em.shortTip, detail: em.detail };
+    }
+    return base;
+  }
+
+  function updateEndlessBest(state, completedIssueNum) {
+    if (!state || state.mode !== "endless") return;
+    state.endlessBest = state.endlessBest || { issues: 0, reviewed: 0, streak: 0, maxIf: 4.5 };
+    var b = state.endlessBest;
+    if (typeof completedIssueNum === "number" && completedIssueNum > b.issues) {
+      b.issues = completedIssueNum;
+    }
+    if (state.totalReviewed > b.reviewed) b.reviewed = state.totalReviewed;
+    if (state.bestStreak > b.streak) b.streak = state.bestStreak;
+    if (state.impactFactor > b.maxIf) b.maxIf = +state.impactFactor.toFixed(2);
+  }
+
   function createInitialState(mode, explicitLang) {
     var lang = explicitLang || detectDefaultLang();
     var st = {
-      lang: lang, // UI 语言 ("zh" | "en")，与稿件本身是否开启机翻彻底独立！
-      msTranslated: false, // 当前桌上这篇英文 SCI 稿件是否正处于“中文译稿”视图
-      currentPaperPaidTrans: false, // 当前这篇是否已付过 $3 单篇机翻费
-      autoTranslatePref: false, // 购买 VIP 插件后的自动翻译偏好记忆
+      lang: lang,
+      msTranslated: false,
+      currentPaperPaidTrans: false,
+      autoTranslatePref: false,
       mode: mode || "campaign",
       day: 1,
       paperIndexInDay: 1,
+      endlessIssue: 1,
+      endlessModifierId: "normal_flow",
+      issueErrors: 0,
+      issueStartTierRank: 2,
+      issueSummary: null,
+      supplyPurchases: {},
+      consultantHint: null,
       totalReviewed: 0,
       correctCount: 0,
       rejectCountSinceRebuttal: 0,
       rebuttalWins: 0,
+      r1FakeCaught: 0,
+      r1GoodPassed: 0,
+      crossCaught: 0,
+      aiOverrides: 0,
       streak: 0,
       bestStreak: 0,
       impactFactor: 4.5,
@@ -135,12 +212,16 @@ window.PapersGame = window.PapersGame || {};
       activeRebuttal: null,
       rebuttalResult: null,
       usedRebuttals: {},
+      usedR1Ids: {},
+      usedCrossIds: {},
+      usedEndlessEvents: {},
       ownedShop: {},
       daySummary: null,
       ending: null,
       flags: {},
       unlockedCodex: {},
-      achievements: {}
+      achievements: {},
+      endlessBest: { issues: 0, reviewed: 0, streak: 0, maxIf: 4.5 }
     };
 
     try {
@@ -156,6 +237,14 @@ window.PapersGame = window.PapersGame || {};
             st.reviewerName = st.lang === "en" ? "Anon Reviewer #2" : "匿名 Reviewer #2";
             if (oldObj.unlockedCodex) st.unlockedCodex = oldObj.unlockedCodex;
             if (oldObj.achievements) st.achievements = oldObj.achievements;
+            if (oldObj.endlessBest) {
+              st.endlessBest = {
+                issues: Number(oldObj.endlessBest.issues) || 0,
+                reviewed: Number(oldObj.endlessBest.reviewed) || 0,
+                streak: Number(oldObj.endlessBest.streak) || 0,
+                maxIf: Number(oldObj.endlessBest.maxIf) || 4.5
+              };
+            }
             if (oldObj.reviewerName) {
               var oldName = oldObj.reviewerName;
               if (oldName === "匿名 Reviewer #2" && st.lang === "en") oldName = "Anon Reviewer #2";
@@ -168,11 +257,36 @@ window.PapersGame = window.PapersGame || {};
       }
     } catch (e) {}
 
+    st.issueStartTierRank = getJournalTier(st.impactFactor, st.lang).rank;
     prepareNextPaperOnDesk(st);
     return st;
   }
 
-  // 切换 UI 界面语言（不影响桌上英文稿件是否已买/已开翻译器！）
+  // 10 日主线通关后无缝升任常驻编委，携带全部存款与装备转入无尽季度模式！
+  function continueIntoEndless(state) {
+    state.mode = "endless";
+    state.ending = null;
+    state.daySummary = null;
+    state.issueSummary = null;
+    state.lastResult = null;
+    state.pendingRebuttal = null;
+    state.activeRebuttal = null;
+    state.rebuttalResult = null;
+    state.endlessIssue = 1;
+    state.paperIndexInDay = 1;
+    state.endlessModifierId = "normal_flow";
+    state.issueErrors = 0;
+    state.supplyPurchases = {};
+    state.consultantHint = null;
+    state.impactFactor = Math.max(4.5, +Number(state.impactFactor || 4.5).toFixed(2));
+    state.morale = Math.max(60, Number(state.morale || 60));
+    state.issueStartTierRank = getJournalTier(state.impactFactor, state.lang).rank;
+    updateEndlessBest(state, 0);
+    prepareNextPaperOnDesk(state);
+    saveGame(state);
+    return state;
+  }
+
   function toggleLang(state) {
     state.lang = state.lang === "en" ? "zh" : "en";
     if (state.reviewerName === "匿名 Reviewer #2" && state.lang === "en") {
@@ -185,7 +299,6 @@ window.PapersGame = window.PapersGame || {};
     return state.lang;
   }
 
-  // 切换桌上 SCI 稿件的“沉浸式中文翻译器”
   function toggleManuscriptTranslation(state) {
     if (isDeskBlocked(state)) {
       return { ok: false, reason: "blocked" };
@@ -199,7 +312,6 @@ window.PapersGame = window.PapersGame || {};
       return { ok: true, mode: "vip", translated: state.msTranslated };
     }
 
-    // 未购 VIP：若当前这篇已经花过 $3，则允许在本篇内免费来回对照原文/译文
     if (state.currentPaperPaidTrans) {
       state.msTranslated = !state.msTranslated;
       playStampSound("flag", state.muted);
@@ -207,7 +319,6 @@ window.PapersGame = window.PapersGame || {};
       return { ok: true, mode: "paid_toggle", translated: state.msTranslated };
     }
 
-    // 首次翻译当前这篇需投币 $3
     var SINGLE_COST = 3;
     if (state.money < SINGLE_COST) {
       return { ok: false, reason: "no_money", cost: SINGLE_COST };
@@ -220,20 +331,34 @@ window.PapersGame = window.PapersGame || {};
     return { ok: true, mode: "single_purchase", translated: true, cost: SINGLE_COST };
   }
 
-  function generateAiReview(paper) {
+  function getAiReviewCost(state) {
+    var base = hasShopItem(state, "ai_calibrator") ? 2 : 4;
+    if (state && state.mode === "endless" && state.endlessModifierId === "ai_slop_wave") {
+      return Math.max(1, Math.floor(base / 2));
+    }
+    return base;
+  }
+
+  function generateAiReview(paper, state) {
     var allFields = ["abstract", "methods", "figure", "stats", "code"];
+    var hasCalibrator = hasShopItem(state, "ai_calibrator");
+
     if (paper.hasHiddenPrompt && Math.random() < 0.85) {
       return {
         kind: "prompt_injected",
         verdict: "accept",
         suspectField: null,
-        variant: Math.floor(Math.random() * 2)
+        variant: Math.floor(Math.random() * 2),
+        injectionDetected: hasCalibrator
       };
     }
 
+    var accRate = hasCalibrator ? 0.88 : 0.68;
+    var passAccRate = hasCalibrator ? 0.88 : 0.72;
+
     if (!paper.isValid) {
       var roll = Math.random();
-      if (roll < 0.68) {
+      if (roll < accRate) {
         return {
           kind: "accurate_reject",
           verdict: "reject",
@@ -241,7 +366,7 @@ window.PapersGame = window.PapersGame || {};
           variant: Math.floor(Math.random() * 3)
         };
       }
-      if (roll < 0.88) {
+      if (roll < accRate + (1 - accRate) * 0.62) {
         if (paper.flawField === "figure") {
           return {
             kind: "blind_figure_pass",
@@ -271,7 +396,7 @@ window.PapersGame = window.PapersGame || {};
       };
     }
 
-    if (Math.random() < 0.72) {
+    if (Math.random() < passAccRate) {
       return {
         kind: "accurate_pass",
         verdict: "accept",
@@ -297,16 +422,16 @@ window.PapersGame = window.PapersGame || {};
       saveGame(state);
       return { ok: true, mode: "toggle", visible: state.aiReviewVisible };
     }
-    var AI_COST = 4;
-    if (state.money < AI_COST) {
-      return { ok: false, reason: "no_money", cost: AI_COST };
+    var cost = getAiReviewCost(state);
+    if (state.money < cost) {
+      return { ok: false, reason: "no_money", cost: cost };
     }
-    state.money -= AI_COST;
-    state.aiReview = generateAiReview(state.currentPaper);
+    state.money -= cost;
+    state.aiReview = generateAiReview(state.currentPaper, state);
     state.aiReviewVisible = true;
     playStampSound("cash", state.muted);
     saveGame(state);
-    return { ok: true, mode: "purchase", cost: AI_COST, visible: true };
+    return { ok: true, mode: "purchase", cost: cost, visible: true };
   }
 
   function getLocalizedAiReview(state) {
@@ -338,7 +463,8 @@ window.PapersGame = window.PapersGame || {};
         verdict: r.verdict,
         verdictLabel: r.verdict === "reject" ? EA.verdictReject : EA.verdictAccept,
         body: bodyEn,
-        disclaimer: EA.disclaimer
+        disclaimer: EA.disclaimer,
+        injectionWarning: r.injectionDetected ? EN().UI.aiInjectWarning : ""
       };
     }
 
@@ -394,12 +520,76 @@ window.PapersGame = window.PapersGame || {};
       verdict: r.verdict,
       verdictLabel: r.verdict === "reject" ? "建议：桌拒 REJECT" : "建议：放行 PASS",
       body: bodyZh,
-      disclaimer: "PeerLLM-70B 也可能会犯错（包括产生幻觉、漏看神图或被隐形字注入）。请核查重要信息。"
+      disclaimer: "PeerLLM-70B 也可能会犯错（包括产生幻觉、漏看神图或被隐形字注入）。请核查重要信息。",
+      injectionWarning: r.injectionDetected
+        ? "🛡️【微调卡防劫持警报】检测到隐形白字试图操控 PeerLLM-70B，请勿轻信上方夸赞！"
+        : ""
     };
   }
 
   function hasShopItem(state, itemId) {
-    return !!(state.ownedShop && state.ownedShop[itemId]);
+    return !!(state && state.ownedShop && state.ownedShop[itemId]);
+  }
+
+  function getSupplyCost(state, supplyId) {
+    var supplies = DATA.ENDLESS_SUPPLIES || [];
+    for (var i = 0; i < supplies.length; i++) {
+      if (supplies[i].id === supplyId) {
+        var used = (state && state.supplyPurchases && state.supplyPurchases[supplyId]) || 0;
+        return supplies[i].baseCost + used * supplies[i].stepCost;
+      }
+    }
+    return 999;
+  }
+
+  function buyEndlessSupply(state, supplyId) {
+    if (!state || state.mode !== "endless") return { ok: false, reason: "wrong_mode" };
+    var cost = getSupplyCost(state, supplyId);
+    if (state.money < cost) return { ok: false, reason: "no_money", cost: cost };
+
+    if (supplyId === "supply_stat_consultant") {
+      if (isDeskBlocked(state) || !state.currentPaper || state.consultantHint) {
+        return { ok: false, reason: "unavailable" };
+      }
+      state.money -= cost;
+      state.supplyPurchases = state.supplyPurchases || {};
+      state.supplyPurchases[supplyId] = (state.supplyPurchases[supplyId] || 0) + 1;
+      var cp = state.currentPaper;
+      state.consultantHint = {
+        verdict: cp.isValid ? "accept" : "reject",
+        flawField: cp.isValid ? null : cp.flawField
+      };
+      if (!cp.isValid && cp.flawField) {
+        state.flaggedField = cp.flawField;
+      }
+      playStampSound("cash", state.muted);
+      saveGame(state);
+      return { ok: true, supplyId: supplyId, cost: cost };
+    }
+
+    if (supplyId === "supply_coffee") {
+      state.money -= cost;
+      state.supplyPurchases = state.supplyPurchases || {};
+      state.supplyPurchases[supplyId] = (state.supplyPurchases[supplyId] || 0) + 1;
+      state.morale = Math.min(100, state.morale + 18);
+      playStampSound("cash", state.muted);
+      saveGame(state);
+      return { ok: true, supplyId: supplyId, cost: cost };
+    }
+
+    if (supplyId === "supply_pr_erratum") {
+      state.money -= cost;
+      state.supplyPurchases = state.supplyPurchases || {};
+      state.supplyPurchases[supplyId] = (state.supplyPurchases[supplyId] || 0) + 1;
+      state.impactFactor = +(state.impactFactor + 1.0).toFixed(2);
+      updateEndlessBest(state);
+      checkAchievements(state);
+      playStampSound("cash", state.muted);
+      saveGame(state);
+      return { ok: true, supplyId: supplyId, cost: cost };
+    }
+
+    return { ok: false, reason: "unknown" };
   }
 
   function prepareNextPaperOnDesk(state) {
@@ -408,15 +598,133 @@ window.PapersGame = window.PapersGame || {};
     state.linkPinged = hasShopItem(state, "auto_ping_bot");
     state.aiReview = null;
     state.aiReviewVisible = false;
+    state.consultantHint = null;
     state.currentPaperPaidTrans = false;
-    // 拥有 VIP 翻译插件时自动沿用玩家上次的译文开关状态；未拥有时新稿恢复为英文原文
     state.msTranslated = hasShopItem(state, "translator_vip") ? !!state.autoTranslatePref : false;
     state.currentPaper = generateNextPaper(state);
   }
 
-  function generateNextPaper(state) {
-    var effectiveDay = state.mode === "endless" ? 7 : state.day;
+  function pickUnseenFromPool(pool, usedMap, keyField) {
+    var unused = [];
+    for (var i = 0; i < pool.length; i++) {
+      if (!usedMap[pool[i][keyField]]) unused.push(pool[i]);
+    }
+    if (unused.length === 0) {
+      for (var k in usedMap) {
+        if (Object.prototype.hasOwnProperty.call(usedMap, k)) delete usedMap[k];
+      }
+      unused = pool.slice();
+    }
+    var chosen = pick(unused);
+    usedMap[chosen[keyField]] = true;
+    return chosen;
+  }
 
+  function buildR1Paper(state) {
+    state.usedR1Ids = state.usedR1Ids || {};
+    var item = pickUnseenFromPool(DATA.R1_POOL, state.usedR1Ids, "id");
+    return {
+      msId: "MS-2026-" + (4000 + state.totalReviewed * 7 + Math.floor(Math.random() * 6)) + "-R1",
+      isStory: false,
+      isR1: true,
+      isCrossCheck: false,
+      r1Id: item.id,
+      title: item.title,
+      authors: item.authors,
+      abstract: item.abstract,
+      hasHiddenPrompt: !!item.hasHiddenPrompt,
+      hiddenPromptText: item.hiddenPromptText || "",
+      methods: item.methods,
+      plotType: item.plotType,
+      plotSeed: Math.floor(Math.random() * 999999) + 1,
+      stats: item.stats,
+      code: {
+        text: item.code.text,
+        pingStatus: item.code.pingStatus,
+        pingMsg: item.code.pingMsg
+      },
+      isValid: !!item.isValid,
+      flawField: item.flawField || null,
+      altFlawField: item.altFlawField || null,
+      memeId: item.memeId || null,
+      rebuttalId: item.rebuttalId || null,
+      diffSummary: item.diffSummary || "",
+      roast: item.roast || "",
+      stickyNote: item.stickyNote || null
+    };
+  }
+
+  function buildCrossPaper(state) {
+    state.usedCrossIds = state.usedCrossIds || {};
+    var item = pickUnseenFromPool(DATA.CROSS_FLAW_POOL, state.usedCrossIds, "id");
+    return {
+      msId: "MS-2026-" + (5000 + state.totalReviewed * 7 + Math.floor(Math.random() * 6)),
+      isStory: false,
+      isR1: false,
+      isCrossCheck: true,
+      crossId: item.id,
+      title: item.title,
+      authors: item.authors,
+      abstract: item.abstract,
+      hasHiddenPrompt: false,
+      hiddenPromptText: "",
+      methods: item.methods,
+      plotType: item.plotType,
+      plotSeed: Math.floor(Math.random() * 999999) + 1,
+      stats: item.stats,
+      code: {
+        text: item.code.text,
+        pingStatus: item.code.pingStatus,
+        pingMsg: item.code.pingMsg
+      },
+      isValid: false,
+      flawField: item.flawField,
+      altFlawField: item.altFlawField || null,
+      memeId: item.memeId || null,
+      rebuttalId: item.rebuttalId || null,
+      roast: item.roast || "",
+      stickyNote: null
+    };
+  }
+
+  function buildEndlessEventPaper(state) {
+    state.usedEndlessEvents = state.usedEndlessEvents || {};
+    var ev = pickUnseenFromPool(DATA.ENDLESS_EVENTS, state.usedEndlessEvents, "eventId");
+    return {
+      msId: "MS-ISS" + (state.endlessIssue || 1) + "-CRISIS",
+      isStory: true,
+      storyDay: null,
+      eventId: ev.eventId,
+      isR1: !!ev.isR1,
+      isCrossCheck: !!ev.isCrossCheck,
+      title: ev.title,
+      authors: ev.authors,
+      abstract: ev.abstract,
+      hasHiddenPrompt: !!ev.hasHiddenPrompt,
+      hiddenPromptText: ev.hiddenPromptText || "",
+      methods: ev.methods,
+      plotType: ev.plotType,
+      plotSeed: Math.floor(Math.random() * 999999) + 1,
+      stats: ev.stats,
+      code: {
+        text: ev.code.text,
+        pingStatus: ev.code.pingStatus,
+        pingMsg: ev.code.pingMsg
+      },
+      isValid: !!ev.isValid,
+      flawField: ev.flawField || null,
+      altFlawField: ev.altFlawField || null,
+      memeId: ev.memeId || null,
+      rebuttalId: ev.rebuttalId || null,
+      stickyNote: ev.stickyNote || null,
+      customOutcome: ev.customOutcome
+    };
+  }
+
+  function generateNextPaper(state) {
+    var effectiveDay = state.mode === "endless" ? DATA.MAX_DAYS : state.day;
+
+    // 1. 战役模式每日第 4 篇固定剧情人物稿件 (Day 1–10)
     if (
       state.mode === "campaign" &&
       state.paperIndexInDay === DATA.PAPERS_PER_DAY &&
@@ -424,10 +732,12 @@ window.PapersGame = window.PapersGame || {};
     ) {
       var sp = DATA.STORY_PAPERS[state.day];
       return {
-        msId: "MS-2026-" + (1000 + state.day * 10 + state.paperIndexInDay),
+        msId: "MS-2026-" + (1000 + state.day * 10 + state.paperIndexInDay) + (sp.isR1 ? "-R1" : ""),
         isStory: true,
         storyDay: state.day,
         storyId: sp.storyId,
+        isR1: !!sp.isR1,
+        isCrossCheck: !!sp.isCrossCheck,
         title: sp.title,
         authors: sp.authors,
         abstract: sp.abstract,
@@ -447,23 +757,67 @@ window.PapersGame = window.PapersGame || {};
         altFlawField: sp.altFlawField || null,
         memeId: sp.memeId,
         rebuttalId: null,
+        diffSummary: sp.diffSummary || "",
         stickyNote: sp.stickyNote,
         customOutcome: sp.customOutcome
       };
     }
 
+    // 2. 无尽模式每期第 6 篇高概率刷出专属突发危机事件稿！
+    if (
+      state.mode === "endless" &&
+      state.paperIndexInDay === DATA.PAPERS_PER_ISSUE &&
+      DATA.ENDLESS_EVENTS &&
+      DATA.ENDLESS_EVENTS.length > 0 &&
+      ((state.endlessIssue || 1) <= 4 || Math.random() < 0.72)
+    ) {
+      return buildEndlessEventPaper(state);
+    }
+
+    // 3. R1 返修稿与跨栏逻辑打架稿触发逻辑
+    if (state.mode === "campaign") {
+      if (state.day === 8 && (state.paperIndexInDay === 1 || Math.random() < 0.5)) {
+        return buildR1Paper(state);
+      }
+      if (state.day === 9 && (state.paperIndexInDay === 1 || Math.random() < 0.5)) {
+        return buildCrossPaper(state);
+      }
+      if (state.day === 10) {
+        var d10Roll = Math.random();
+        if (d10Roll < 0.25) return buildR1Paper(state);
+        if (d10Roll < 0.5) return buildCrossPaper(state);
+      }
+    } else {
+      var modId = state.endlessModifierId || "normal_flow";
+      var r1Chance = modId === "r1_tsunami" ? 0.56 : 0.2;
+      var crossChance = modId === "cross_check_storm" ? 0.46 : 0.16;
+      var specialRoll = Math.random();
+      if (specialRoll < r1Chance) return buildR1Paper(state);
+      if (specialRoll < r1Chance + crossChance) return buildCrossPaper(state);
+    }
+
+    // 4. 常规动态组合稿件（大正常基底池 + 65 真实梗池）
     var pool = DATA.CLEAN_POOL;
-    var tIdx = pickIndex(pool.titles);
-    var auIdx = pickIndex(pool.authors);
-    var abIdx = pickIndex(pool.abstracts);
-    var meIdx = pickIndex(pool.methods);
-    var stIdx = pickIndex(pool.stats);
-    var coIdx = pickIndex(pool.codes);
+    var prevIdx = (state.currentPaper && state.currentPaper.cleanIdx) || {};
+    var tIdx = pickIndex(pool.titles, prevIdx.tIdx);
+    var auIdx = pickIndex(pool.authors, prevIdx.auIdx);
+    var abIdx = pickIndex(pool.abstracts, prevIdx.abIdx);
+    var meIdx = pickIndex(pool.methods, prevIdx.meIdx);
+    var stIdx = pickIndex(pool.stats, prevIdx.stIdx);
+    var coIdx = pickIndex(pool.codes, prevIdx.coIdx);
     var codeItem = pool.codes[coIdx];
+
+    var prevPlot = state.currentPaper && state.currentPaper.plotType;
+    var plotChoice = pick(pool.plots);
+    if (plotChoice === prevPlot && pool.plots.length > 1) {
+      plotChoice = pick(pool.plots);
+    }
 
     var paper = {
       msId: "MS-2026-" + (2000 + state.totalReviewed * 7 + Math.floor(Math.random() * 6)),
       isStory: false,
+      isR1: false,
+      isCrossCheck: false,
       storyDay: null,
       cleanIdx: { tIdx: tIdx, auIdx: auIdx, abIdx: abIdx, meIdx: meIdx, stIdx: stIdx, coIdx: coIdx },
       title: pool.titles[tIdx],
@@ -472,7 +826,7 @@ window.PapersGame = window.PapersGame || {};
       hasHiddenPrompt: false,
       hiddenPromptText: "",
       methods: pool.methods[meIdx],
-      plotType: pick(pool.plots),
+      plotType: plotChoice,
       plotSeed: Math.floor(Math.random() * 999999) + 1,
       stats: pool.stats[stIdx],
       code: {
@@ -489,16 +843,47 @@ window.PapersGame = window.PapersGame || {};
     };
 
     var forceFlaw = state.mode === "campaign" && state.day === 1 && state.paperIndexInDay === 1;
-    var shouldInjectFlaw = forceFlaw || Math.random() < 0.7;
+    var flawProb =
+      state.mode === "endless" &&
+      (state.endlessModifierId === "grant_deadline" || state.endlessModifierId === "ai_slop_wave")
+        ? 0.78
+        : 0.7;
+    var shouldInjectFlaw = forceFlaw || Math.random() < flawProb;
 
     if (shouldInjectFlaw) {
+      var grantTags = {
+        ai_as_llm: 1,
+        ai_regenerate: 1,
+        white_font_prompt: 1,
+        fake_doi_hallucination: 1,
+        wrong_journal_name: 1,
+        ethics_retroactive: 1,
+        bro_trust_me: 1,
+        test_set_in_prompt: 1
+      };
+      var aiTags = {
+        ai_as_llm: 1,
+        ai_regenerate: 1,
+        white_font_prompt: 1,
+        ai_rat_pathway: 1,
+        fake_doi_hallucination: 1,
+        test_set_in_prompt: 1,
+        tortured_phrases: 1
+      };
+
       var eligibleFlaws = [];
       for (var i = 0; i < DATA.FLAW_POOL.length; i++) {
         var f = DATA.FLAW_POOL[i];
         if (f.minDay <= effectiveDay) {
           var unseenBoost = !state.unlockedCodex[f.memeId] ? 2 : 1;
           var todayBoost = f.minDay === effectiveDay && state.mode === "campaign" ? 2 : 1;
-          var weight = unseenBoost * todayBoost;
+          var modBoost = 1;
+          if (state.mode === "endless") {
+            if (state.endlessModifierId === "grant_deadline" && grantTags[f.memeId]) modBoost = 3;
+            else if (state.endlessModifierId === "ai_slop_wave" && aiTags[f.memeId]) modBoost = 3;
+            else if (state.endlessModifierId === "cross_check_storm" && f.field === "figure") modBoost = 3;
+          }
+          var weight = unseenBoost * todayBoost * modBoost;
           for (var w = 0; w < weight; w++) {
             eligibleFlaws.push(f);
           }
@@ -557,12 +942,7 @@ window.PapersGame = window.PapersGame || {};
   }
 
   /* ========================================================================
-     核心双轨文本解析器：
-     1. 稿件内容 (Title / Abstract / Methods / Figure / Stats / Code.text)
-        - 当 state.msTranslated === false：一律显示【纯正英文 SCI 原文】（无中文括号剧透！）
-        - 当 state.msTranslated === true ：一律显示【沉浸式中文译稿】(MS_ZH)！
-     2. 审稿台周边信息 (Authors 身份备注 / StickyNote 便签 / Ping 检测报告 / Roast 审稿批复)
-        - 一律跟随【UI 界面语言 state.lang ("zh" | "en")】！
+     核心双轨文本解析器（覆盖常规稿、R1 返修稿、跨栏矛盾稿、剧情稿与无尽事件稿）
      ======================================================================== */
   function getLocalizedPaperView(state, p) {
     if (!p) return null;
@@ -571,7 +951,6 @@ window.PapersGame = window.PapersGame || {};
     var enPack = EN();
     var zhMsPack = MSZH();
 
-    // 先构造 100% 纯英文 SCI 原始稿件基底
     var title = p.title;
     var abstractText = p.abstract;
     var hiddenPrompt = p.hiddenPromptText;
@@ -585,7 +964,7 @@ window.PapersGame = window.PapersGame || {};
         if (spOrig.methods) methodsText = spOrig.methods;
         if (spOrig.stats) statsText = spOrig.stats;
         if (spOrig.hiddenPromptText) hiddenPrompt = spOrig.hiddenPromptText;
-      } else if (p.memeId && enPack.FLAWS[p.memeId]) {
+      } else if (!p.r1Id && !p.crossId && !p.eventId && p.memeId && enPack.FLAWS[p.memeId]) {
         var flOrig = enPack.FLAWS[p.memeId];
         if (flOrig.hiddenPromptText) hiddenPrompt = flOrig.hiddenPromptText;
         if (flOrig.content) {
@@ -597,7 +976,6 @@ window.PapersGame = window.PapersGame || {};
       }
     }
 
-    // 若玩家开启了【🈯 稿件中文翻译器】，将论文正文五大块替换为中文机翻版！
     if (msZh) {
       if (p.isStory && p.storyDay && zhMsPack.STORY_PAPERS[p.storyDay]) {
         var spZh = zhMsPack.STORY_PAPERS[p.storyDay];
@@ -607,6 +985,29 @@ window.PapersGame = window.PapersGame || {};
         statsText = spZh.stats || statsText;
         codeText = spZh.codeText || codeText;
         if (spZh.hiddenPromptText) hiddenPrompt = spZh.hiddenPromptText;
+      } else if (p.eventId && zhMsPack.ENDLESS_EVENTS && zhMsPack.ENDLESS_EVENTS[p.eventId]) {
+        var evZh = zhMsPack.ENDLESS_EVENTS[p.eventId];
+        title = evZh.title || title;
+        abstractText = evZh.abstract || abstractText;
+        methodsText = evZh.methods || methodsText;
+        statsText = evZh.stats || statsText;
+        codeText = evZh.codeText || codeText;
+        if (evZh.hiddenPromptText) hiddenPrompt = evZh.hiddenPromptText;
+      } else if (p.r1Id && zhMsPack.R1_POOL && zhMsPack.R1_POOL[p.r1Id]) {
+        var r1Zh = zhMsPack.R1_POOL[p.r1Id];
+        title = r1Zh.title || title;
+        abstractText = r1Zh.abstract || abstractText;
+        methodsText = r1Zh.methods || methodsText;
+        statsText = r1Zh.stats || statsText;
+        codeText = r1Zh.codeText || codeText;
+        if (r1Zh.hiddenPromptText) hiddenPrompt = r1Zh.hiddenPromptText;
+      } else if (p.crossId && zhMsPack.CROSS_FLAW_POOL && zhMsPack.CROSS_FLAW_POOL[p.crossId]) {
+        var crZh = zhMsPack.CROSS_FLAW_POOL[p.crossId];
+        title = crZh.title || title;
+        abstractText = crZh.abstract || abstractText;
+        methodsText = crZh.methods || methodsText;
+        statsText = crZh.stats || statsText;
+        codeText = crZh.codeText || codeText;
       } else {
         var cIdx = p.cleanIdx || { tIdx: 0, abIdx: 0, meIdx: 0, stIdx: 0, coIdx: 0 };
         var cpZh = zhMsPack.CLEAN_POOL;
@@ -630,11 +1031,11 @@ window.PapersGame = window.PapersGame || {};
       }
     }
 
-    // 审稿台周边信息（作者背景提示、夹带便签、Ping 检测结果、毒舌吐槽）跟随 UI 语言 state.lang
     var authorsText = p.authors;
     var sticky = p.stickyNote;
     var pingMsg = p.code.pingMsg;
     var roastText = p.roast;
+    var diffSummary = p.diffSummary || "";
 
     if (uiEn) {
       pingMsg = enPack.CLEAN_PING_MSGS[pingMsg] || pingMsg;
@@ -643,6 +1044,22 @@ window.PapersGame = window.PapersGame || {};
         if (spUiEn.authors) authorsText = spUiEn.authors;
         if (spUiEn.stickyNote) sticky = spUiEn.stickyNote;
         if (spUiEn.pingMsg) pingMsg = spUiEn.pingMsg;
+        if (spUiEn.diffSummary) diffSummary = spUiEn.diffSummary;
+      } else if (p.eventId && enPack.ENDLESS_EVENTS && enPack.ENDLESS_EVENTS[p.eventId]) {
+        var evUiEn = enPack.ENDLESS_EVENTS[p.eventId];
+        if (evUiEn.authors) authorsText = evUiEn.authors;
+        if (evUiEn.stickyNote) sticky = evUiEn.stickyNote;
+        if (evUiEn.pingMsg) pingMsg = evUiEn.pingMsg;
+      } else if (p.r1Id && enPack.R1_POOL && enPack.R1_POOL[p.r1Id]) {
+        var r1UiEn = enPack.R1_POOL[p.r1Id];
+        if (r1UiEn.pingMsg) pingMsg = r1UiEn.pingMsg;
+        if (r1UiEn.stickyNote) sticky = r1UiEn.stickyNote;
+        if (r1UiEn.diffSummary) diffSummary = r1UiEn.diffSummary;
+        if (r1UiEn.roast) roastText = r1UiEn.roast;
+      } else if (p.crossId && enPack.CROSS_FLAW_POOL && enPack.CROSS_FLAW_POOL[p.crossId]) {
+        var crUiEn = enPack.CROSS_FLAW_POOL[p.crossId];
+        if (crUiEn.pingMsg) pingMsg = crUiEn.pingMsg;
+        if (crUiEn.roast) roastText = crUiEn.roast;
       } else if (p.memeId && enPack.FLAWS[p.memeId]) {
         var flUiEn = enPack.FLAWS[p.memeId];
         if (flUiEn.pingMsg) pingMsg = flUiEn.pingMsg;
@@ -652,22 +1069,25 @@ window.PapersGame = window.PapersGame || {};
 
     return {
       msId: p.msId,
-      isStory: p.isStory,
+      isStory: !!p.isStory,
+      isR1: !!p.isR1,
+      isCrossCheck: !!p.isCrossCheck,
       title: title,
       authors: authorsText,
       abstract: abstractText,
-      hasHiddenPrompt: p.hasHiddenPrompt,
+      hasHiddenPrompt: !!p.hasHiddenPrompt,
       hiddenPromptText: hiddenPrompt,
       methods: methodsText,
       plotType: p.plotType,
       plotSeed: p.plotSeed,
-      plotLang: msZh ? "zh" : "en", // 未开翻译器时图表也是原版英文 SCI 图，开了翻译器连图内标注一起汉化！
+      plotLang: msZh ? "zh" : "en",
       stats: statsText,
       code: {
         text: codeText,
         pingStatus: p.code.pingStatus,
         pingMsg: pingMsg
       },
+      diffSummary: diffSummary,
       stickyNote: sticky,
       roast: roastText
     };
@@ -726,6 +1146,14 @@ window.PapersGame = window.PapersGame || {};
     if (state.bestStreak >= 12) grant("streak_12");
     if (codexCnt >= 20) grant("codex_20");
     if (codexCnt >= 35) grant("codex_35");
+    if (codexCnt >= 55) grant("codex_55");
+    if ((state.r1FakeCaught || 0) >= 3) grant("r1_hunter");
+    if ((state.r1GoodPassed || 0) >= 1) grant("r1_fair_judge");
+    if ((state.crossCaught || 0) >= 3) grant("cross_detective");
+    if ((state.aiOverrides || 0) >= 1) grant("ai_skeptic");
+    if (state.flags.cleared_day10) grant("day10_clear");
+    if (state.mode === "endless" && state.impactFactor >= 10.0) grant("endless_q1");
+    if (state.endlessBest && state.endlessBest.issues >= 5) grant("endless_issue5");
 
     return newlyIds;
   }
@@ -847,6 +1275,7 @@ window.PapersGame = window.PapersGame || {};
     state.impactFactor = Math.max(0, +(state.impactFactor + ifDelta).toFixed(2));
     state.money += moneyDelta;
     state.morale = Math.max(0, Math.min(100, state.morale + moraleDelta));
+    updateEndlessBest(state);
 
     var newAchIds = checkAchievements(state);
     var rebId = state.activeRebuttal.id;
@@ -924,6 +1353,9 @@ window.PapersGame = window.PapersGame || {};
     var hasStatBible = hasShopItem(state, "stat_bible");
     var hasEspresso = hasShopItem(state, "espresso_pro");
     var hasTenure = hasShopItem(state, "tenure_shield");
+    var hasR1Lens = hasShopItem(state, "r1_diff_lens");
+    var hasCrossBoard = hasShopItem(state, "cross_check_board");
+    var modId = state.mode === "endless" ? state.endlessModifierId || "normal_flow" : "";
 
     if (p.isStory && p.customOutcome) {
       var branch = decision === "accept" ? p.customOutcome.onAccept : p.customOutcome.onReject;
@@ -947,14 +1379,28 @@ window.PapersGame = window.PapersGame || {};
         state.flags.first_sharp_hit = true;
         moneyDelta += hasStatBible ? 18 : 10;
         if (hasEspresso) moraleDelta += 3;
+        if (hasCrossBoard) ifDelta = +(ifDelta + 0.15).toFixed(2);
+      }
+      if (p.isR1 && p.isValid && decision === "accept") {
+        state.r1GoodPassed = (state.r1GoodPassed || 0) + 1;
+      }
+      if (p.isCrossCheck && hitFlaw) {
+        state.crossCaught = (state.crossCaught || 0) + 1;
+      }
+      if (!p.isValid && decision === "reject" && p.rebuttalId && Math.random() < 0.7) {
+        state.pendingRebuttal = pickRebuttalDuel(state, p.rebuttalId);
       }
       outcomeKind = decision === "accept" ? "story_accept" : "story_reject";
     } else {
       if (p.isValid && decision === "accept") {
         isCorrect = true;
-        ifDelta = 0.25;
-        moneyDelta = 14;
-        moraleDelta = 3;
+        ifDelta = p.isR1 ? 0.35 : 0.25;
+        moneyDelta = p.isR1 ? 18 : 14;
+        moraleDelta = p.isR1 ? 5 : 3;
+        if (p.isR1) {
+          state.r1GoodPassed = (state.r1GoodPassed || 0) + 1;
+          if (modId === "r1_tsunami") moraleDelta += 6;
+        }
         outcomeKind = "clean_accept";
       } else if (!p.isValid && decision === "reject") {
         isCorrect = true;
@@ -965,9 +1411,13 @@ window.PapersGame = window.PapersGame || {};
         if (exactHit) {
           sharpBonus = true;
           state.flags.first_sharp_hit = true;
-          ifDelta = 0.45;
+          ifDelta = p.isCrossCheck ? 0.55 : 0.45;
           moneyDelta = 22 + (hasStatBible ? 8 : 0);
           moraleDelta = 5 + (hasEspresso ? 3 : 0);
+          if (hasCrossBoard) ifDelta = +(ifDelta + 0.15).toFixed(2);
+          if (modId === "grant_deadline") moneyDelta = Math.round(moneyDelta * 1.5);
+          if (modId === "cross_check_storm") ifDelta = +(ifDelta * 1.35).toFixed(2);
+          if (p.isCrossCheck) state.crossCaught = (state.crossCaught || 0) + 1;
           outcomeKind = "sharp_reject";
         } else {
           ifDelta = 0.2;
@@ -976,13 +1426,18 @@ window.PapersGame = window.PapersGame || {};
           outcomeKind = "blind_reject";
         }
 
+        if (p.isR1) {
+          state.r1FakeCaught = (state.r1FakeCaught || 0) + 1;
+          if (hasR1Lens) moneyDelta += 6;
+        }
+
         if (state.rejectCountSinceRebuttal >= 3 || (p.rebuttalId && state.rejectCountSinceRebuttal >= 2)) {
           state.rejectCountSinceRebuttal = 0;
           state.pendingRebuttal = pickRebuttalDuel(state, p.rebuttalId);
         }
       } else if (!p.isValid && decision === "accept") {
         isCorrect = false;
-        ifDelta = -0.75;
+        ifDelta = modId === "q1_audit" ? -1.1 : -0.75;
         moneyDelta = -8;
         moraleDelta = -8;
         outcomeKind = "bad_accept";
@@ -1007,13 +1462,20 @@ window.PapersGame = window.PapersGame || {};
       state.correctCount += 1;
       state.streak += 1;
       if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+      if (state.aiReview && state.aiReview.verdict !== decision) {
+        state.aiOverrides = (state.aiOverrides || 0) + 1;
+      }
     } else {
       state.streak = 0;
+      if (state.mode === "endless") {
+        state.issueErrors = (state.issueErrors || 0) + 1;
+      }
     }
 
     state.impactFactor = Math.max(0, +(state.impactFactor + ifDelta).toFixed(2));
     state.money += moneyDelta;
     state.morale = Math.max(0, Math.min(100, state.morale + moraleDelta));
+    updateEndlessBest(state);
 
     var newAchIds = checkAchievements(state);
 
@@ -1034,6 +1496,15 @@ window.PapersGame = window.PapersGame || {};
     return state.lastResult;
   }
 
+  function pickNextEndlessModifier(currentId) {
+    var mods = DATA.ENDLESS_MODIFIERS || [];
+    var choices = [];
+    for (var i = 0; i < mods.length; i++) {
+      if (mods[i].id !== currentId) choices.push(mods[i]);
+    }
+    return (choices.length ? pick(choices) : mods[0]).id;
+  }
+
   function advanceNext(state) {
     state.lastResult = null;
     state.rebuttalResult = null;
@@ -1051,13 +1522,66 @@ window.PapersGame = window.PapersGame || {};
       return;
     }
 
+    // 无尽季度模式：每 6 篇结算一期，扣期中开销、发完美出刊奖、晋升段位并抽取下期特刊词条！
     if (state.mode === "endless") {
-      state.paperIndexInDay += 1;
-      prepareNextPaperOnDesk(state);
+      var perIssue = DATA.PAPERS_PER_ISSUE || 6;
+      if (state.paperIndexInDay < perIssue) {
+        state.paperIndexInDay += 1;
+        prepareNextPaperOnDesk(state);
+        saveGame(state);
+        return;
+      }
+
+      var iss = state.endlessIssue || 1;
+      var escal = Math.min(18, Math.floor((iss - 1) / 3) * 3);
+      var baseRent = (DATA.ISSUE_BASE_RENT || 22) - (hasShopItem(state, "espresso_pro") ? 8 : 0);
+      var issueRent = Math.max(10, baseRent + escal);
+      state.money -= issueRent;
+
+      var perfect = (state.issueErrors || 0) === 0;
+      var perfIf = 0;
+      var perfCash = 0;
+      if (perfect) {
+        perfIf = state.endlessModifierId === "q1_audit" ? 1.2 : 0.6;
+        perfCash = state.endlessModifierId === "q1_audit" ? 35 : 30;
+        state.impactFactor = +(state.impactFactor + perfIf).toFixed(2);
+        state.money += perfCash;
+      }
+
+      updateEndlessBest(state, iss);
+      var issNewAchs = checkAchievements(state);
+
+      if (state.impactFactor <= 0) {
+        state.ending = { id: "delisted" };
+        saveGame(state);
+        return;
+      }
+      if (state.money < 0) {
+        state.ending = { id: "bankrupt" };
+        saveGame(state);
+        return;
+      }
+
+      var curTier = getJournalTier(state);
+      var promoted = curTier.rank > (state.issueStartTierRank || 0);
+      var nextModId = pickNextEndlessModifier(state.endlessModifierId);
+
+      state.issueSummary = {
+        finishedIssue: iss,
+        rentPaid: issueRent,
+        perfect: perfect,
+        perfectIfBonus: perfIf,
+        perfectCashBonus: perfCash,
+        tierKey: curTier.key,
+        promoted: promoted,
+        nextModifierId: nextModId,
+        newAchievementIds: issNewAchs
+      };
       saveGame(state);
       return;
     }
 
+    // 10 日主线战役模式
     if (state.paperIndexInDay < DATA.PAPERS_PER_DAY) {
       state.paperIndexInDay += 1;
       prepareNextPaperOnDesk(state);
@@ -1096,6 +1620,8 @@ window.PapersGame = window.PapersGame || {};
     }
 
     if (state.day >= DATA.MAX_DAYS) {
+      state.flags.cleared_day10 = true;
+      checkAchievements(state);
       state.ending = computeCampaignVictoryEnding(state);
       saveGame(state);
       return;
@@ -1119,8 +1645,24 @@ window.PapersGame = window.PapersGame || {};
     saveGame(state);
   }
 
+  function startNextIssueFromSummary(state) {
+    if (!state.issueSummary) return;
+    state.endlessIssue = (state.endlessIssue || 1) + 1;
+    state.paperIndexInDay = 1;
+    state.issueErrors = 0;
+    state.endlessModifierId = state.issueSummary.nextModifierId || "normal_flow";
+    state.issueStartTierRank = getJournalTier(state).rank;
+    state.issueSummary = null;
+    prepareNextPaperOnDesk(state);
+    saveGame(state);
+  }
+
   function computeCampaignVictoryEnding(state) {
-    if (state.flags.defended_true_science && state.impactFactor >= 6.5 && state.morale >= 75) {
+    if (
+      (state.flags.defended_true_science || state.flags.defended_q1_finale) &&
+      state.impactFactor >= 7.0 &&
+      state.morale >= 75
+    ) {
       return { id: "legend_editor" };
     }
     if (state.flags.took_papermill_bribe || state.morale < 40) {
@@ -1154,27 +1696,27 @@ window.PapersGame = window.PapersGame || {};
       legend_editor: {
         title: "👑 真结局：学术界传奇铁面守门人！",
         body:
-          "7 天高强度审稿圆满收官！你不仅精准揪出了外星乱码神图、1 号隐形白字和前导师的数据泄露水文，还在申诉对线里把狡辩作者怼得哑口无言，并在最后一天顶住药企金主施压捍卫了真科学！本刊最新影响因子飙升至 IF " +
+          "10 天高强度审稿圆满收官！你不仅精准揪出了外星乱码神图、假 R1 返修、跨栏矛盾缝合怪与抗衰财团伪相关，还在申诉对线里把狡辩作者怼得哑口无言！本刊最新影响因子飙升至 IF " +
           state.impactFactor.toFixed(1) +
-          "！"
+          "，现可携带全部存款与装备升任常驻编委进入【无尽季度模式】！"
       },
       corrupt_mogul: {
         title: "🕶️ 黑色幽默结局：敛财有道的灰色特刊大亨",
         body:
-          "你顺利熬过了 7 天考核并攒下了 " +
+          "你顺利熬过了 10 天考核并攒下了 " +
           formatCash(state.money) +
-          " 巨款，但在金钱与学阀面前多次选择了睁一只眼闭一只眼。半年后你独立门户创办了《万能边缘显著期刊 (p = 0.09)》，专收边缘显著特刊，赚得盆满钵满。"
+          " 巨款，但在金钱与财团面前多次选择了睁一只眼闭一只眼。半年后你独立门户创办了《万能边缘显著期刊 (p = 0.09)》，专收边缘显著特刊，赚得盆满钵满。"
       },
       robin_hood: {
         title: "🎓 温暖结局：科研寒冬里的温和守夜人",
         body:
-          "恭喜完成 7 天审稿生涯（最终期刊 IF " +
+          "恭喜完成 10 天审稿生涯（最终期刊 IF " +
           state.impactFactor.toFixed(1) +
           " | 存款 " +
           formatCash(state.money) +
           " | 良心 " +
           state.morale +
-          "）！你在狠狠打击造假套模论文的同时，也为艰难求生的普通科研人留了一扇窗。无数博士生在致谢里偷偷写下了你这位匿名编辑的代号。"
+          "）！你在狠狠打击造假水文与敷衍返修的同时，也为艰难求生的诚实科研人留了一扇窗。现可带全套装备继续挑战【无尽季度模式】！"
       }
     };
     return zhMap[id] || zhMap.robin_hood;
@@ -1199,8 +1741,15 @@ window.PapersGame = window.PapersGame || {};
             parsed.ownedShop = parsed.ownedShop || {};
             parsed.achievements = parsed.achievements || {};
             parsed.usedRebuttals = parsed.usedRebuttals || {};
+            parsed.usedR1Ids = parsed.usedR1Ids || {};
+            parsed.usedCrossIds = parsed.usedCrossIds || {};
+            parsed.usedEndlessEvents = parsed.usedEndlessEvents || {};
+            parsed.supplyPurchases = parsed.supplyPurchases || {};
             parsed.flags = parsed.flags || {};
             parsed.unlockedCodex = parsed.unlockedCodex || {};
+            parsed.endlessIssue = parsed.endlessIssue || 1;
+            parsed.endlessModifierId = parsed.endlessModifierId || "normal_flow";
+            parsed.endlessBest = parsed.endlessBest || { issues: 0, reviewed: 0, streak: 0, maxIf: 4.5 };
             parsed.reviewerName =
               parsed.reviewerName || (parsed.lang === "en" ? "Anon Reviewer #2" : "匿名 Reviewer #2");
             return parsed;
@@ -1213,9 +1762,15 @@ window.PapersGame = window.PapersGame || {};
 
   window.PapersGame.Engine = {
     createInitialState: createInitialState,
+    continueIntoEndless: continueIntoEndless,
     isEn: isEn,
     formatCash: formatCash,
     isDeskBlocked: isDeskBlocked,
+    getJournalTier: getJournalTier,
+    getLocalizedModifier: getLocalizedModifier,
+    getAiReviewCost: getAiReviewCost,
+    getSupplyCost: getSupplyCost,
+    buyEndlessSupply: buyEndlessSupply,
     toggleLang: toggleLang,
     toggleManuscriptTranslation: toggleManuscriptTranslation,
     requestAiReview: requestAiReview,
@@ -1234,6 +1789,7 @@ window.PapersGame = window.PapersGame || {};
     stampPaper: stampPaper,
     advanceNext: advanceNext,
     startNextDayFromSummary: startNextDayFromSummary,
+    startNextIssueFromSummary: startNextIssueFromSummary,
     saveGame: saveGame,
     loadGame: loadGame,
     fieldLabel: fieldLabel

@@ -94,7 +94,11 @@ window.PapersGame = window.PapersGame || {};
     $("btn-lang-label").textContent = en ? "UI:EN" : "UI:中";
 
     if (state.mode === "endless") {
-      $("day-badge").textContent = en ? U.dayEndless(state.streak) : "无尽 · 连对 " + state.streak;
+      var tier = Engine.getJournalTier(state);
+      var perIss = DATA.PAPERS_PER_ISSUE || 6;
+      $("day-badge").textContent = en
+        ? U.dayEndless(tier.label, state.endlessIssue || 1, state.paperIndexInDay, perIss)
+        : "第" + (state.endlessIssue || 1) + "期 · " + tier.label + " (" + state.paperIndexInDay + "/" + perIss + ")";
     } else {
       $("day-badge").textContent = en
         ? U.dayCampaign(state.day, DATA.MAX_DAYS, state.paperIndexInDay, DATA.PAPERS_PER_DAY)
@@ -133,12 +137,18 @@ window.PapersGame = window.PapersGame || {};
     $("btn-poster-label").textContent = en ? U.btnPoster : "战绩";
     $("btn-sound").classList.toggle("btn-sound-muted", !!state.muted);
 
-    var ruleIdx = state.mode === "endless" ? 6 : Math.min(6, state.day - 1);
-    var r = getRuleObj(ruleIdx);
     var ruleSvg =
       '<svg class="ui-ico ico-rule" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2h6v4H9z"/><path d="M9 11h6"/><path d="M9 15h4"/></svg>';
-    $("rule-ticker").innerHTML =
-      ruleSvg + "<strong>" + (en ? U.rulePrefix : "今日红线：") + "</strong>" + escapeHtml(r.shortTip);
+    if (state.mode === "endless") {
+      var modObj = Engine.getLocalizedModifier(state);
+      $("rule-ticker").innerHTML =
+        ruleSvg + "<strong>" + (en ? U.endlessRulePrefix : "本期特刊：") + "</strong>" + escapeHtml(modObj.shortTip);
+    } else {
+      var ruleIdx = Math.min(DATA.DAILY_RULES.length - 1, state.day - 1);
+      var r = getRuleObj(ruleIdx);
+      $("rule-ticker").innerHTML =
+        ruleSvg + "<strong>" + (en ? U.rulePrefix : "今日红线：") + "</strong>" + escapeHtml(r.shortTip);
+    }
 
     // 1. 稿件翻译器按钮状态 (单篇 $3 临时机翻 vs 商店 $35 VIP 永久自动译)
     var transBtn = $("btn-trans-ms");
@@ -190,9 +200,10 @@ window.PapersGame = window.PapersGame || {};
     pingBtn.classList.toggle("active", !!state.linkPinged);
     pingLbl.textContent = en ? U.btnPing : "验链接";
 
-    // 4. AI 辅助审稿按钮（单篇 $4，已购后可免费展开/收起）
+    // 4. AI 辅助审稿按钮（单篇 $4，微调卡 $2，AI 海啸特刊再半价）
     var aiBtn = $("btn-ai-review");
     var aiLbl = $("btn-ai-label") || aiBtn;
+    var aiCost = Engine.getAiReviewCost(state);
     aiBtn.classList.toggle("active", !!(state.aiReview && state.aiReviewVisible));
     if (state.aiReview) {
       aiLbl.textContent = state.aiReviewVisible
@@ -203,7 +214,7 @@ window.PapersGame = window.PapersGame || {};
         ? U.btnAiOff
         : "AI:关";
     } else {
-      aiLbl.textContent = en ? U.btnAiReview : "AI审$4";
+      aiLbl.textContent = en ? "AI $" + aiCost : "AI审$" + aiCost;
     }
 
     // 底部双大印章文案
@@ -240,7 +251,13 @@ window.PapersGame = window.PapersGame || {};
       brandEl.style.color = "#111";
     }
 
-    $("paper-ms-id").textContent = p.msId + (p.isStory ? (en ? U.specialTag : " ★特殊投稿") : "");
+    var msHtml = escapeHtml(p.msId);
+    if (p.isStory) msHtml += escapeHtml(en ? U.specialTag : " ★特殊投稿");
+    if (p.isR1) msHtml += '<span class="ms-badge-r1">' + escapeHtml(en ? "↻R1 REV" : "↻R1 返修") + "</span>";
+    if (p.isCrossCheck && Engine.hasShopItem(state, "cross_check_board")) {
+      msHtml += '<span class="ms-badge-cross">' + escapeHtml(en ? "⚠CROSS-CHECK" : "⚠跨栏核对") + "</span>";
+    }
+    $("paper-ms-id").innerHTML = msHtml;
     $("paper-title").textContent = p.title;
     $("paper-authors").textContent = p.authors;
 
@@ -284,6 +301,39 @@ window.PapersGame = window.PapersGame || {};
       $("block-" + f).classList.toggle("flagged", state.flaggedField === f);
     }
 
+    var r1LensEl = $("r1-lens-box");
+    if (r1LensEl) {
+      if (p.isR1 && p.diffSummary && Engine.hasShopItem(state, "r1_diff_lens")) {
+        r1LensEl.classList.remove("hidden");
+        r1LensEl.textContent = (en ? U.r1LensPrefix : "🔎【R1 改稿红字透视镜】") + p.diffSummary;
+      } else {
+        r1LensEl.classList.add("hidden");
+        r1LensEl.textContent = "";
+      }
+    }
+
+    var consEl = $("consultant-box");
+    if (consEl) {
+      if (state.consultantHint) {
+        var ch = state.consultantHint;
+        consEl.classList.remove("hidden");
+        consEl.classList.toggle("is-reject", ch.verdict === "reject");
+        var chTitle = en ? U.consultantTitle : "🎓 特邀统计顾问核验报告（100% 准确无幻觉）";
+        var chBody =
+          ch.verdict === "accept"
+            ? en
+              ? U.consultantPass
+              : "核验结论：放行 PASS —— 本篇方法严谨扎实，未发现硬伤。"
+            : en
+            ? U.consultantReject(Engine.fieldLabel(state, ch.flawField))
+            : "核验结论：桌拒 REJECT —— 已锁定实锤所在区块：【" + Engine.fieldLabel(state, ch.flawField) + "】！";
+        consEl.innerHTML = "<div>" + escapeHtml(chTitle) + "</div><div style='font-weight:500;margin-top:2px'>" + escapeHtml(chBody) + "</div>";
+      } else {
+        consEl.classList.add("hidden");
+        consEl.innerHTML = "";
+      }
+    }
+
     var aiBox = $("ai-review-box");
     var aiView = state.aiReview && state.aiReviewVisible ? Engine.getLocalizedAiReview(state) : null;
     if (aiView) {
@@ -292,6 +342,9 @@ window.PapersGame = window.PapersGame || {};
       var aiInfoSvg =
         '<svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>';
       var vCls = aiView.verdict === "reject" ? "reject" : "accept";
+      var warnHtml = aiView.injectionWarning
+        ? '<div class="ai-inject-warn">' + escapeHtml(aiView.injectionWarning) + "</div>"
+        : "";
       aiBox.classList.remove("hidden");
       aiBox.innerHTML =
         '<div class="ai-review-head">' +
@@ -307,6 +360,7 @@ window.PapersGame = window.PapersGame || {};
         '<div class="ai-review-body">' +
         escapeHtml(aiView.body) +
         "</div>" +
+        warnHtml +
         '<div class="ai-review-disclaimer">' +
         aiInfoSvg +
         "<span>" +
@@ -378,6 +432,9 @@ window.PapersGame = window.PapersGame || {};
       if (en && rawP.storyDay && EN().STORY_PAPERS[rawP.storyDay]) {
         var spEn = EN().STORY_PAPERS[rawP.storyDay];
         msg = isAcc ? spEn.onAcceptMsg : spEn.onRejectMsg;
+      } else if (en && rawP.eventId && EN().ENDLESS_EVENTS && EN().ENDLESS_EVENTS[rawP.eventId]) {
+        var evEn = EN().ENDLESS_EVENTS[rawP.eventId];
+        msg = isAcc ? evEn.onAcceptMsg : evEn.onRejectMsg;
       } else if (rawP.customOutcome) {
         msg = isAcc ? rawP.customOutcome.onAccept.msg : rawP.customOutcome.onReject.msg;
       }
@@ -394,6 +451,12 @@ window.PapersGame = window.PapersGame || {};
     }
 
     if (r.outcomeKind === "clean_accept") {
+      if (rawP && rawP.isR1 && pView.roast) {
+        return {
+          headline: en ? "✅ Honest R1 Revision Approved!" : "✅ 真诚 R1 返修验收通过！",
+          detail: pView.roast
+        };
+      }
       return {
         headline: en ? U.cleanAcceptHeadline : "✅ 慧眼识珠！扎实生信好文顺利送审",
         detail: en ? U.cleanAcceptDetail : "方法严谨、图表真实、容器可复现。审稿费 +$14，期刊 IF 稳步上升！"
@@ -421,8 +484,30 @@ window.PapersGame = window.PapersGame || {};
       return {
         headline: en ? U.badAcceptHeadline : "💥 审稿事故！你把造假/翻车水文放进去了！",
         detail: en
-          ? U.badAcceptDetail(fld, pView.roast)
-          : "PubPeer 网友连夜挂出了这篇的【" + fld + "】：" + pView.roast + "（期刊 IF -0.75，倒扣失职罚金 $8！）"
+          ? "PubPeer sleuths tore apart [" +
+            fld +
+            "] within an hour: " +
+            pView.roast +
+            " (Journal IF " +
+            r.ifDelta +
+            ", penalty -$8!)"
+          : "PubPeer 网友连夜挂出了这篇的【" +
+            fld +
+            "】：" +
+            pView.roast +
+            "（期刊 IF " +
+            r.ifDelta +
+            "，倒扣失职罚金 $8！）"
+      };
+    }
+    if (rawP && rawP.isR1 && pView.roast) {
+      return {
+        headline: en ? "😱 Wrongful Reject on an Honest R1!" : "😱 冤案！你把一篇老实改好的 R1 返修稿误杀了！",
+        detail:
+          pView.roast +
+          (en
+            ? " (The authors actually fixed every Round-1 issue—Chief fined you -$10!)"
+            : "（作者这次是真老实按你意见改好了，结果你闭着眼拒了！主编扣了你 $10 绩效！）")
       };
     }
     return {
@@ -497,6 +582,35 @@ window.PapersGame = window.PapersGame || {};
 
     if (state.ending) {
       var endView = Engine.getLocalizedEnding(state);
+      var isCampaignWin =
+        state.mode === "campaign" &&
+        (state.ending.id === "legend_editor" ||
+          state.ending.id === "corrupt_mogul" ||
+          state.ending.id === "robin_hood");
+      var bestLineHtml = "";
+      if (state.endlessBest && state.endlessBest.reviewed > 0) {
+        var eb = state.endlessBest;
+        bestLineHtml =
+          '<div class="rule-list-item" style="border-left-color:#38bdf8;margin-top:4px;font-size:12px">' +
+          escapeHtml(
+            en
+              ? U.issueBestLine(eb)
+              : "🏆 无尽历史最佳：" +
+                  eb.issues +
+                  " 期 · " +
+                  eb.reviewed +
+                  " 篇 · 最高 " +
+                  eb.streak +
+                  " 连对 · 峰值 IF " +
+                  eb.maxIf.toFixed(1)
+          ) +
+          "</div>";
+      }
+      var promoteBtnHtml = isCampaignWin
+        ? '<button class="btn-action-wide" style="background:linear-gradient(90deg,#0f766e,#0284c7)" data-act="continue-endless">' +
+          (en ? U.btnContinueEndlessCTA : "♾️ 升任常驻编委：带当前存款与装备无缝进入无尽模式 →") +
+          "</button>"
+        : "";
       overlay.classList.remove("hidden");
       titleEl.textContent = endView.title;
       bodyEl.innerHTML =
@@ -524,15 +638,17 @@ window.PapersGame = window.PapersGame || {};
             totalCodexCount() +
             "</strong>") +
         "</div>" +
+        bestLineHtml +
         '<div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">' +
+        promoteBtnHtml +
         '<button class="btn-action-wide" style="background:linear-gradient(90deg,#d97706,#e8590c)" data-act="open-poster">' +
         (en ? U.btnGenPosterCTA : "📸 一键生成“Reviewer #2 审稿战绩鉴定卡”海报") +
         "</button>" +
         '<button class="btn-action-wide" data-act="new-campaign">' +
-        (en ? U.btnRestartCampaignCTA : "📖 重新开启 7 日主编战役（保留图鉴与勋章）") +
+        (en ? U.btnRestartCampaignCTA : "📖 重新开启 10 日主编战役（保留图鉴与勋章）") +
         "</button>" +
         '<button class="btn-action-wide" style="background:#0f766e" data-act="new-endless">' +
-        (en ? U.btnGoEndlessCTA : "♾️ 进入全规则【无尽打假街机模式】") +
+        (en ? U.btnGoEndlessCTA : "♾️ 全新开局：无尽季度加班模式") +
         "</button></div>";
       return;
     }
@@ -718,7 +834,7 @@ window.PapersGame = window.PapersGame || {};
         escapeHtml(
           G
             ? G.lead
-            : "欢迎坐上传说中的 Reviewer #2 工位！接下来 7 天，你要审查每一篇投稿：揪出造假图表、统计翻车和假开源链接，同时把扎实的好研究放进外审。"
+            : "欢迎坐上传说中的 Reviewer #2 工位！接下来 10 天（通关可无缝进入无尽季度模式），你要审查每一篇投稿：揪出造假神图、敷衍 R1 返修、跨栏矛盾与假开源链接，同时把扎实的好研究放进外审。"
         ) +
         "</div>" +
         '<div class="guide-steps">' +
@@ -803,7 +919,59 @@ window.PapersGame = window.PapersGame || {};
       overlay.classList.remove("hidden");
       var formattedCash = Engine.formatCash(state.money);
       titleEl.textContent = en ? U.shopTitle(formattedCash) : "🛒 编辑部黑科技装备店 (存款 " + formattedCash + ")";
-      var sHtml = '<div class="codex-grid">';
+      var sHtml = "";
+
+      if (state.mode === "endless" && DATA.ENDLESS_SUPPLIES && DATA.ENDLESS_SUPPLIES.length) {
+        sHtml +=
+          '<div class="shop-section-title">' +
+          escapeHtml(en ? U.shopSuppliesHeader : "⚡ 无尽期中补给品（可重复采购）") +
+          '</div><div class="codex-grid" style="margin-bottom:8px">';
+        for (var sp = 0; sp < DATA.ENDLESS_SUPPLIES.length; sp++) {
+          var sup = DATA.ENDLESS_SUPPLIES[sp];
+          var enSup = en && EN().ENDLESS_SUPPLIES && EN().ENDLESS_SUPPLIES[sup.id] ? EN().ENDLESS_SUPPLIES[sup.id] : sup;
+          var supCost = Engine.getSupplyCost(state, sup.id);
+          var consBlocked =
+            sup.id === "supply_stat_consultant" &&
+            (Engine.isDeskBlocked(state) || !state.currentPaper || !!state.consultantHint);
+          var canSup = !consBlocked && state.money >= supCost;
+          var supBtnText = consBlocked
+            ? en
+              ? "Return to Desk First"
+              : "审稿桌可用 / 本篇已用"
+            : state.money >= supCost
+            ? en
+              ? U.supplyBuyBtn(supCost)
+              : "立即采购 (-$" + supCost + ")"
+            : en
+            ? U.shopPoorBtn
+            : "存款不足";
+          sHtml +=
+            '<div class="codex-item" style="border-color:#0f766e">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center">' +
+            '<strong style="color:#5eead4;font-size:13px">' +
+            escapeHtml(enSup.name) +
+            "</strong>" +
+            '<span style="font-family:var(--font-mono);color:#fbbf24;font-weight:700">$' +
+            supCost +
+            "</span></div>" +
+            '<div style="margin:5px 0 8px;color:#cbd5e1;line-height:1.45">' +
+            escapeHtml(enSup.desc) +
+            "</div>" +
+            '<button class="btn-action-wide" style="padding:7px;font-size:12.5px;background:#0f766e" data-buy-supply="' +
+            sup.id +
+            '" ' +
+            (canSup ? "" : "disabled") +
+            ">" +
+            supBtnText +
+            "</button></div>";
+        }
+        sHtml +=
+          '</div><div class="shop-section-title">' +
+          escapeHtml(en ? U.shopPermanentHeader : "🛠️ 永久桌面黑科技装备") +
+          "</div>";
+      }
+
+      sHtml += '<div class="codex-grid">';
       for (var s = 0; s < DATA.DESK_SHOP.length; s++) {
         var item = DATA.DESK_SHOP[s];
         var enItem = en && EN().DESK_SHOP[item.id] ? EN().DESK_SHOP[item.id] : item;
@@ -841,18 +1009,104 @@ window.PapersGame = window.PapersGame || {};
             : "存款不足") +
           "</button></div>";
       }
-      var shopBackLabel = state.daySummary
-        ? en
-          ? U.btnBackReceipt
-          : "← 返回下班账单"
-        : en
-        ? U.btnBackDesk
-        : "返回审稿桌";
+      var shopBackLabel =
+        state.daySummary || state.issueSummary
+          ? en
+            ? U.btnBackReceipt
+            : "← 返回结算账单"
+          : en
+          ? U.btnBackDesk
+          : "返回审稿桌";
       sHtml +=
         '</div><button class="btn-action-wide" style="margin-top:8px;background:#334155" data-act="close-drawer">' +
         shopBackLabel +
         "</button>";
       bodyEl.innerHTML = sHtml;
+      return;
+    }
+
+    if (state.issueSummary) {
+      var isum = state.issueSummary;
+      var curTier = Engine.getJournalTier(state);
+      var nextMod = Engine.getLocalizedModifier(state, isum.nextModifierId);
+      var cashStrIss = Engine.formatCash(state.money);
+      var ebIss = state.endlessBest || { issues: isum.finishedIssue, reviewed: state.totalReviewed, streak: state.bestStreak, maxIf: state.impactFactor };
+      overlay.classList.remove("hidden");
+      titleEl.textContent = en
+        ? U.issueBillTitle(isum.finishedIssue, curTier.label)
+        : "📰 第 " + isum.finishedIssue + " 期顺利出刊 · 当前段位：" + curTier.label;
+
+      var perfHtml = isum.perfect
+        ? '<div class="rule-list-item" style="border-left-color:#22c55e;background:#11261b;color:#bbf7d0">' +
+          escapeHtml(
+            en
+              ? U.issuePerfectBonus(isum.perfectIfBonus, isum.perfectCashBonus)
+              : "🌟 整期 6 篇零失误完美出刊奖！额外奖励期刊 IF +" +
+                  isum.perfectIfBonus.toFixed(1) +
+                  " & 奖金 +$" +
+                  isum.perfectCashBonus +
+                  "！"
+          ) +
+          "</div>"
+        : "";
+
+      var promoHtml = isum.promoted
+        ? '<div class="rule-list-item" style="border-left-color:#fbbf24;background:#29200e;color:#fde68a">' +
+          escapeHtml(
+            en
+              ? U.issueTierUp(curTier.label)
+              : "📈 期刊段位晋升！恭喜本刊跃升至【" + curTier.label + "】！"
+          ) +
+          "</div>"
+        : "";
+
+      bodyEl.innerHTML =
+        '<div style="font-size:13px;color:#cbd5e1;line-height:1.6">' +
+        (en
+          ? U.issueBillRent(isum.rentPaid, cashStrIss)
+          : '本期编辑部房租与冰美式开销：<strong style="color:#f87171">-$' +
+            isum.rentPaid +
+            "</strong>（当前存款 <strong>" +
+            cashStrIss +
+            "</strong> | 期刊 IF <strong>" +
+            state.impactFactor.toFixed(2) +
+            "</strong>）") +
+        "</div>" +
+        perfHtml +
+        promoHtml +
+        '<div class="rule-list-item" style="border-left-color:#38bdf8;font-size:12px">' +
+        escapeHtml(
+          en
+            ? U.issueBestLine(ebIss)
+            : "🏆 无尽历史最佳纪录：" +
+                ebIss.issues +
+                " 期 · 审阅 " +
+                ebIss.reviewed +
+                " 篇 · 最高 " +
+                ebIss.streak +
+                " 连对 · 峰值 IF " +
+                ebIss.maxIf.toFixed(1)
+        ) +
+        "</div>" +
+        renderAchievementBanners(isum.newAchievementIds) +
+        '<div class="rule-list-item">' +
+        "<strong>" +
+        (en ? U.issueNextModBanner : "📢 下期特刊事件预告 —— ") +
+        escapeHtml(nextMod.badge) +
+        "</strong><br/>" +
+        '<span style="font-size:12px;color:#cbd5e1;white-space:pre-line">' +
+        escapeHtml(nextMod.detail) +
+        "</span></div>" +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+        '<button class="btn-action-wide" style="background:#0f766e" data-act="open-shop">' +
+        (en ? "🛒 Shop & Supplies" : "🛒 装备 / 无尽补给") +
+        "</button>" +
+        '<button class="btn-action-wide" style="background:#b45309" data-act="open-poster">' +
+        (en ? "📸 Verdict Card" : "📸 生成无尽战绩卡") +
+        "</button></div>" +
+        '<button class="btn-action-wide" data-act="start-next-issue">' +
+        (en ? U.btnStartNextIssue(isum.finishedIssue + 1) : "打卡加班：开启第 " + (isum.finishedIssue + 1) + " 期审稿 →") +
+        "</button>";
       return;
     }
 
@@ -916,8 +1170,30 @@ window.PapersGame = window.PapersGame || {};
     if (activeDrawer === "rules") {
       overlay.classList.remove("hidden");
       titleEl.textContent = en ? U.rulesModalTitle : "📜 编辑部审稿红线手册";
-      var maxRuleDay = state.mode === "endless" ? 7 : state.day;
+      var maxRuleDay = state.mode === "endless" ? DATA.DAILY_RULES.length : Math.min(DATA.DAILY_RULES.length, state.day);
       var rulesHtml = '<div style="display:flex;flex-direction:column;gap:8px">';
+      if (state.mode === "endless") {
+        var curMod = Engine.getLocalizedModifier(state);
+        var curT = Engine.getJournalTier(state);
+        var ebR = state.endlessBest || { issues: 0, reviewed: 0, streak: 0, maxIf: 4.5 };
+        rulesHtml +=
+          '<div class="rule-list-item" style="border-left-color:#38bdf8;background:#102230">' +
+          "<strong>" +
+          escapeHtml(
+            en
+              ? "♾️ Active Issue #" + (state.endlessIssue || 1) + " [" + curMod.badge + "] · Tier: " + curT.label
+              : "♾️ 当前无尽第 " + (state.endlessIssue || 1) + " 期【" + curMod.badge + "】· 段位：" + curT.label
+          ) +
+          '</strong><div style="font-size:12px;color:#cbd5e1;margin-top:3px">' +
+          escapeHtml(curMod.detail) +
+          '</div><div style="font-size:11.5px;color:#7dd3fc;margin-top:4px">' +
+          escapeHtml(
+            en
+              ? U.issueBestLine(ebR)
+              : "🏆 无尽最佳：" + ebR.issues + " 期 · " + ebR.reviewed + " 篇 · " + ebR.streak + " 连对 · 峰值 IF " + ebR.maxIf.toFixed(1)
+          ) +
+          "</div></div>";
+      }
       for (var i = 0; i < maxRuleDay; i++) {
         var rl = getRuleObj(i);
         rulesHtml +=
@@ -940,10 +1216,10 @@ window.PapersGame = window.PapersGame || {};
         (state.mode === "campaign"
           ? en
             ? U.btnToEndless
-            : "♾️ 切换无尽街机"
+            : "♾️ 无尽季度模式"
           : en
           ? U.btnToCampaign
-          : "📖 重开7日战役") +
+          : "📖 重开10日战役") +
         "</button></div>";
       bodyEl.innerHTML = rulesHtml;
       return;
@@ -1163,10 +1439,11 @@ window.PapersGame = window.PapersGame || {};
       var res = Engine.requestAiReview(state);
       if (!res.ok) {
         if (res.reason === "no_money") {
+          var needCost = res.cost || Engine.getAiReviewCost(state);
           window.alert(
             isEn()
-              ? "Not enough cash ($4 needed for AI review API tokens)! Time to read the paper yourself."
-              : "存款不足 $4，付不起 AI 审稿 API Token 啦！只能自己肉眼审稿咯。"
+              ? "Not enough cash ($" + needCost + " needed for AI review API tokens)! Time to read the paper yourself."
+              : "存款不足 $" + needCost + "，付不起 AI 审稿 API Token 啦！只能自己肉眼审稿咯。"
           );
         }
         return;
@@ -1203,6 +1480,19 @@ window.PapersGame = window.PapersGame || {};
         return;
       }
 
+      var supBtn = e.target.closest("[data-buy-supply]");
+      if (supBtn && !supBtn.disabled) {
+        var supId = supBtn.getAttribute("data-buy-supply");
+        var sRes = Engine.buyEndlessSupply(state, supId);
+        if (sRes && sRes.ok) {
+          if (supId === "supply_stat_consultant") {
+            activeDrawer = null;
+          }
+          renderAll();
+        }
+        return;
+      }
+
       var rebBtn = e.target.closest("[data-rebuttal-idx]");
       if (rebBtn) {
         Engine.resolveRebuttalChoice(state, Number(rebBtn.getAttribute("data-rebuttal-idx")));
@@ -1220,6 +1510,14 @@ window.PapersGame = window.PapersGame || {};
       } else if (act === "start-next-day") {
         activeDrawer = null;
         Engine.startNextDayFromSummary(state);
+        renderAll();
+      } else if (act === "start-next-issue") {
+        activeDrawer = null;
+        Engine.startNextIssueFromSummary(state);
+        renderAll();
+      } else if (act === "continue-endless") {
+        activeDrawer = null;
+        Engine.continueIntoEndless(state);
         renderAll();
       } else if (act === "open-shop") {
         activeDrawer = "shop";
@@ -1320,6 +1618,7 @@ window.PapersGame = window.PapersGame || {};
       !hasSeenGuide() &&
       !state.ending &&
       !state.daySummary &&
+      !state.issueSummary &&
       !state.lastResult &&
       !state.activeRebuttal &&
       !state.rebuttalResult

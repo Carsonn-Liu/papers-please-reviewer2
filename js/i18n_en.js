@@ -11,7 +11,7 @@ window.PapersGame = window.PapersGame || {};
 window.PapersGame.I18N_EN = {
   UI: {
     appTitle: "Papers, Please! (Reviewer #2 Edition) — Bioinfo Peer-Review Border Control",
-    dayEndless: function (streak) { return "Endless · Streak " + streak; },
+    dayEndless: function (tier, issue, p, maxP) { return "Iss#" + issue + " · " + tier + " (" + p + "/" + maxP + ")"; },
     dayCampaign: function (d, maxD, p, maxP) { return "Day " + d + "/" + maxD + " · MS " + p + "/" + maxP; },
     btnRules: "Rules",
     btnShop: "Shop",
@@ -38,7 +38,38 @@ window.PapersGame.I18N_EN = {
       ruleTicker: "Click to open full rubric"
     },
     rulePrefix: "Today's Rubric: ",
+    endlessRulePrefix: "Issue Event: ",
     specialTag: " ★Special",
+    r1Tag: " ↻R1 REV",
+    crossTag: " ⚠CROSS-CHECK",
+    r1LensPrefix: "🔎 [R1 Track-Changes Lens] ",
+    consultantTitle: "🎓 Guest Statistical Consultant Audit (100% Verified)",
+    consultantPass: "Verified Verdict: PASS — Clean science with no fatal flaws.",
+    consultantReject: function (fld) { return "Verified Verdict: DESK REJECT — Confirmed smoking gun in [" + fld + "]!"; },
+    aiCalibratedBadge: "Calibrated · $2",
+    aiInjectWarning: "🛡️ [Filter Alert] Hidden white text tried to hijack PeerLLM-70B — DO NOT trust its praise!",
+    shopSuppliesHeader: "⚡ Endless Mid-Issue Supplies (Repeatable)",
+    shopPermanentHeader: "🛠️ Permanent Desk Gadgets",
+    supplyBuyBtn: function (cost) { return "Use Supply (-$" + cost + ")"; },
+    supplyUsedToast: "Supply activated!",
+    issueBillTitle: function (iss, tier) { return "📰 Issue #" + iss + " Published · Journal Tier: " + tier; },
+    issueBillRent: function (rent, cash) {
+      return 'Editorial overhead & espresso bill: <strong style="color:#f87171">-$' + rent + "</strong> (Cash: <strong>" + cash + "</strong>)";
+    },
+    issuePerfectBonus: function (ifB, cashB) {
+      return "🌟 Zero-Error Issue Bonus! Flawless peer review earned +" + ifB.toFixed(1) + " IF & +$" + cashB + "!";
+    },
+    issueTierUp: function (tier) {
+      return "📈 JOURNAL PROMOTED! Your journal climbed to [" + tier + "]!";
+    },
+    issueBestLine: function (best) {
+      return "🏆 Endless PB: " + best.issues + " Issues · " + best.reviewed + " MS · " + best.streak + " Streak · Peak IF " + best.maxIf.toFixed(1);
+    },
+    issueNextModBanner: "📢 Next Issue Special Modifier — ",
+    btnStartNextIssue: function (iss) { return "Launch Issue #" + iss + " →"; },
+    btnContinueEndlessCTA: "♾️ Promote to Senior Editor: Carry Cash & Gear into Endless Mode →",
+    btnRestartCampaignCTA: "📖 Play 10-Day Campaign Again (Keep Codex & Badges)",
+    btnGoEndlessCTA: "♾️ Fresh Run: Endless Seasonal Mode",
     hintLocked: function (fieldLabel) {
       return "🔍 Flagged [" + fieldLabel + "] as hard evidence! Stamp REJECT for Sharp Bonus";
     },
@@ -99,8 +130,8 @@ window.PapersGame.I18N_EN = {
     shopPoorBtn: "Not Enough Cash",
     btnBackDesk: "Back to Desk",
     rulesModalTitle: "📜 Editorial Desk-Reject Rubric",
-    btnToEndless: "♾️ Endless Arcade Mode",
-    btnToCampaign: "📖 Restart 7-Day Campaign",
+    btnToEndless: "♾️ Endless Seasonal Mode",
+    btnToCampaign: "📖 Restart 10-Day Campaign",
     codexTitle: function (u, t) { return "🏆 Real Academic Meme Codex (" + u + "/" + t + ")"; },
     achTitle: function (u, t) { return "🏅 Reviewer #2 Badges (" + u + "/" + t + ")"; },
     tabCodexBtn: function (t) { return "🏆 " + t + " Academic Memes"; },
@@ -121,8 +152,6 @@ window.PapersGame.I18N_EN = {
       return "📊 Run Stats: Reviewed <strong>" + rev + "</strong> | Best Streak <strong>" + strk + "</strong> | Rebuttals Won <strong>" + reb + "</strong> | Memes <strong>" + u + "/" + t + "</strong>";
     },
     btnGenPosterCTA: "📸 Generate Shareable 'Reviewer #2 Verdict Card' PNG",
-    btnRestartCampaignCTA: "📖 Play 7-Day Campaign Again (Keep Codex & Badges)",
-    btnGoEndlessCTA: "♾️ Enter All-Rules [Endless PubPeer Sleuth Mode]",
     btnHowToPlay: "How to Play"
   },
 
@@ -130,7 +159,7 @@ window.PapersGame.I18N_EN = {
     modalTitle: "Reviewer #2 Onboarding Briefing",
     stampTag: "EDITORIAL DESK · DAY 1",
     switchLangBtn: "切换中文界面",
-    lead: "Welcome to the Reviewer #2 desk. Survive a 7-day shift inspecting incoming papers: catch fabricated plots, statistical bloopers, and shady repos while letting solid research through.",
+    lead: "Welcome to the Reviewer #2 desk. Survive a 10-day shift (plus Endless Seasonal Mode) inspecting incoming papers: catch fabricated plots, fake R1 revisions, and cross-section contradictions while approving solid science.",
     s1Title: "Spot & Tap the Flaw (Optional Bonus)",
     s1Desc: "Each paper has 5 inspectable sections: Abstract, Methods, Figure, Stats, and Code. Tap the suspicious block to lock hard evidence before rejecting for a Sharp Reject bounty.",
     s2Title: "Slam Your Stamp",
@@ -229,11 +258,86 @@ window.PapersGame.I18N_EN = {
     },
     {
       day: 7,
-      shortTip: "Day 7 Finale: All 45 bioinfo traps active + clap back at shameless author Rebuttals!",
-      ruleTitle: "Day 7 Finale: Supreme Gatekeeper Trial",
-      detail: "All 45 academic integrity rules active! Hold the line against pharma pressure, bribes, and furious author rebuttal appeals to claim your final Reviewer #2 title!"
+      shortTip: "Day 7 Audit: All core bioinfo traps active + pharma pressure & furious author Rebuttals!",
+      ruleTitle: "Day 7 Audit: Week-1 Gatekeeper Trial",
+      detail: "All core academic integrity rules active! Hold the line against pharma hush money and furious author rebuttal appeals to unlock Week 2!"
+    },
+    {
+      day: 8,
+      shortTip: "Day 8+: [R1 Resubmissions] arrive! Check if authors truly fixed flaws or just changed fonts!",
+      ruleTitle: "Day 8 Rubric: Round-1 (R1) Revision Verification",
+      detail: "1. Papers tagged [R1 REV] include an author response letter to Reviewer #2.\n2. Don't auto-reject! Approve genuine fixes (real raw counts, external cohorts, uncropped blots), but Desk-Reject lazy fakes (changing fonts, empty 'Coming soon' repos, or shrinking white text to 0.5pt)!"
+    },
+    {
+      day: 9,
+      shortTip: "Day 9+: [Cross-Section Contradictions]! Each section looks fine alone—compare top vs bottom!",
+      ruleTitle: "Day 9 Rubric: Cross-Section Consistency Audit",
+      detail: "Watch for high-craft Franken-papers: Abstract boasts 250,000 cells while Methods quietly admits n = 11 survived sorting; or 'zero COI' linking to a 99%-owned supplement corp! Tap EITHER conflicting block for a Sharp Reject!"
+    },
+    {
+      day: 10,
+      shortTip: "Day 10 Finale: All 65 science bloopers + R1s + Cross-Checks active! Defend Q1 status!",
+      ruleTitle: "Day 10 Grand Finale: Q1 Retention Exam",
+      detail: "All 65 real science bloopers, R1 revisions, and cross-section traps active! Beat Day 10 to unlock seamless promotion into Endless Seasonal Mode carrying your cash & desk gear!"
     }
   ],
+
+  ENDLESS_MODIFIERS: {
+    normal_flow: {
+      badge: "Open Call",
+      shortTip: "Issue Modifier [Open Call]: Balanced mix of all 65 bloopers, R1 revisions & cross-checks!",
+      detail: "Standard editorial issue: all 65 academic traps, R1 resubmissions, and cross-section contradictions in rotation. Zero mistakes = +$30 & +0.6 IF Perfect Issue Bonus!"
+    },
+    grant_deadline: {
+      badge: "Grant Rush",
+      shortTip: "Issue Modifier [Grant Deadline Rush]: LLM slop, white text & fake DOIs surge · Sharp bounty ×1.5!",
+      detail: "Labs are scrambling before grant deadlines! Expect heavy chatbot prompts, 1pt white confessions, and hallucinated DOIs—Sharp Reject cash bounties pay ×1.5!"
+    },
+    r1_tsunami: {
+      badge: "R1 Tsunami",
+      shortTip: "Issue Modifier [R1 Revision Tsunami]: Wave of R1 resubmissions · Genuine R1 PASS gives +6 Integrity!",
+      detail: "Over half the queue is R1 resubmissions (both honest fixes and shameless fakes)! Verify every promise—approving genuinely fixed R1s awards +6 extra Integrity!"
+    },
+    q1_audit: {
+      badge: "Q1 Audit",
+      shortTip: "Issue Modifier [Indexing Audit Week]: Bad PASS hurts -1.1 IF · Zero-error Issue awards +1.2 IF!",
+      detail: "Indexing auditors are spot-checking every issue! Waving junk through costs -1.1 IF, but a spotless 6-paper Issue grants a massive +1.2 IF & +$35 Audit Prize!"
+    },
+    cross_check_storm: {
+      badge: "Franken-Issue",
+      shortTip: "Issue Modifier [Franken-Paper Special]: Cross-section traps & wild plots surge · Sharp IF +35%!",
+      detail: "High-level contradictions and deceptive charts flood the desk! Compare Abstract vs Methods/Stats/Code—Sharp Rejects gain +35% extra Journal IF!"
+    },
+    ai_slop_wave: {
+      badge: "AI Tsunami",
+      shortTip: "Issue Modifier [AI Slop Tsunami]: Half-price AI review ($2 / $1 VIP) · Beware prompt injections!",
+      detail: "Discounted GPU tokens cut AI review costs in half! Yet authors packed hidden white-font jailbreaks to hijack PeerLLM-70B—verify everything yourself!"
+    }
+  },
+
+  ENDLESS_SUPPLIES: {
+    supply_coffee: {
+      name: "🧊 Triple Espresso IV Drip",
+      desc: "Instantly restores +18 Academic Integrity (up to 100). Repeatable whenever Endless authors test your sanity."
+    },
+    supply_pr_erratum: {
+      name: "📣 Emergency Corrigendum PR",
+      desc: "Publishes an overnight transparent corrigendum to restore +1.0 Journal IF! Lifesaver near delisting (cost scales per use)."
+    },
+    supply_stat_consultant: {
+      name: "🎓 Hire Guest Stat Consultant (1 MS)",
+      desc: "Brings in a senior biostatistician to audit your current desk paper with 100% verified accuracy—zero hallucinations!"
+    }
+  },
+
+  JOURNAL_TIERS: {
+    watchlist: "Watchlist",
+    q4: "SCI Q4",
+    q3: "SCI Q3",
+    q2: "SCI Q2",
+    q1: "Q1 Flagship",
+    legend: "CNS Legend"
+  },
 
   DESK_SHOP: {
     translator_vip: {
@@ -259,6 +363,18 @@ window.PapersGame.I18N_EN = {
     tenure_shield: {
       name: "🛡️ Tenured Associate Editor Shield",
       desc: "Waives salary fines when rejecting powerful bigwigs/pharma pressure, and boosts all positive Journal IF gains by +30%!"
+    },
+    r1_diff_lens: {
+      name: "🔎 R1 Track-Changes Lens",
+      desc: "Displays an automated diff audit on [R1 REV] papers exposing whether authors actually fixed data or just swapped fonts, plus +$6 bounty on fake R1s!"
+    },
+    ai_calibrator: {
+      name: "🎛️ PeerLLM Hallucination Filter",
+      desc: "Cuts AI review cost from $4 to $2, boosts AI accuracy from ~70% to ~88%, and triggers a red warning whenever hidden white text hijacks PeerLLM!"
+    },
+    cross_check_board: {
+      name: "🧩 Cross-Check Detective Board",
+      desc: "Tags manuscripts containing cross-section contradictions in the header and adds +0.15 bonus IF on every Sharp Reject!"
     }
   },
 
@@ -272,7 +388,15 @@ window.PapersGame.I18N_EN = {
     rebuttal_king: { name: "Savage Reviewer #2", desc: "Win 3 Author Rebuttal appeal duels with devastating technical clapbacks" },
     streak_12: { name: "Human PubPeer Pipeline", desc: "Judge 12 consecutive manuscripts without a single mistake" },
     codex_20: { name: "Image Forensics Sleuth", desc: "Unlock 20+ real-world academic & bioinformatics memes in the Codex" },
-    codex_35: { name: "Encyclopedia of Retractions", desc: "Unlock 35+ real-world academic & bioinformatics memes in the Codex" }
+    codex_35: { name: "Encyclopedia of Retractions", desc: "Unlock 35+ real-world academic & bioinformatics memes in the Codex" },
+    r1_hunter: { name: "Red-Ink Fraud Buster", desc: "Catch and reject 3 shameless fake R1 resubmissions" },
+    r1_fair_judge: { name: "Tough But Fair", desc: "Approve a genuinely fixed R1 resubmission after authors did the hard work" },
+    cross_detective: { name: "Cross-Check Detective", desc: "Catch 3 cross-section contradiction papers with a Sharp Reject" },
+    ai_skeptic: { name: "Human Over Hype", desc: "Override a hallucinating or prompt-injected PeerLLM-70B and stamp the right verdict" },
+    day10_clear: { name: "10-Day Q1 Guardian", desc: "Complete the full 10-Day Editorial Campaign without getting delisted or broke" },
+    endless_q1: { name: "Q1 Flagship Boss", desc: "Promote your journal to Q1 Flagship tier (IF ≥ 10.0) in Endless Seasonal Mode" },
+    endless_issue5: { name: "Tenured Workaholic", desc: "Publish 5 full Editorial Issues (30+ papers) in Endless Seasonal Mode" },
+    codex_55: { name: "Retraction Watch Legend", desc: "Unlock 55+ real-world academic & bioinformatics memes in the Codex" }
   },
 
   REBUTTAL_DUELS: {
@@ -387,6 +511,146 @@ window.PapersGame.I18N_EN = {
           feedback: "Featured in Chapter 1 of 'How Not to Do Machine Learning in Medicine'!"
         }
       ]
+    },
+    reb_trunc_y: {
+      authorTag: "Author Whose Y-Axis Starts at 99.1%",
+      excuse: "\"How dogmatic! If our Y-axis started at 0%, the 0.12% difference would look completely flat with wasted whitespace—truncating it at 99.1% saves printer toner!\"",
+      options: [
+        {
+          text: "\"Turning a 0.12% noise blip into Mount Everest to 'save toner'? Consider this Desk Reject my eco-friendly gift to save you APC fees!\"",
+          feedback: "Flawless victory! When forced back to 0%, both bars looked identical!"
+        },
+        {
+          text: "\"Saving toner is admirable—add a tiny footnote and we'll publish.\"",
+          feedback: "Data-viz Twitter roasted your chart as Worst Crime Against Axes of the Year!"
+        }
+      ]
+    },
+    reb_dual_axis: {
+      authorTag: "Microwave-Driven Gene Expression Author",
+      excuse: "\"How dare you call our dual-Y-axis plot spurious?! You can't PROVE that our breakroom microwave doesn't epigenetically regulate tumor genes!\"",
+      options: [
+        {
+          text: "\"Burden of proof is on you! With unconstrained dual Y-axes I can correlate iced-coffee sales with polar bear populations at r = 0.99! Rejected!\"",
+          feedback: "Total logical knockout! They quietly deleted the breakroom microwave logbook!"
+        },
+        {
+          text: "\"True, we can't disprove microwave epigenetics—let's send it out!\"",
+          feedback: "Peer reviewers emailed back asking if this was an April Fools' prank!"
+        }
+      ]
+    },
+    reb_r1_red_font: {
+      authorTag: "R1 'Changed Font & Colored Commas Red' Author",
+      excuse: "\"We deeply respected Reviewer #2! To address your 40 major criticisms, we stayed up all night changing the font from Arial to Times New Roman and coloring two commas bright red!\"",
+      options: [
+        {
+          text: "\"I asked for external validation and FDR correction, not a manicure for your punctuation! Rejection upheld!\"",
+          feedback: "Editorial staff applauded as you crushed cosmetic red-ink revision theater!"
+        },
+        {
+          text: "\"Changing fonts takes effort too—let's reward their polite tone.\"",
+          feedback: "The Senior Editor checked the diff, saw zero data changes, and docked your bonus!"
+        }
+      ]
+    },
+    reb_r1_r3_loved_it: {
+      authorTag: "Author Playing Reviewers #1 & #3 Against You",
+      excuse: "\"Dear Editor, Reviewers #1 and #3 both wrote 'Great paper, accept as is!' ONLY Reviewer #2 wrote three pages of complaints—clearly a personal vendetta against our lab!\"",
+      options: [
+        {
+          text: "\"Reviewers #1 and #3 clearly never opened Fig.17 or checked the 2026 leakage features—one of us actually read the paper! Appeal denied!\"",
+          feedback: "Audit logs confirmed Reviewer #1 spent 38 seconds on the manuscript—Chief gave you a raise!"
+        },
+        {
+          text: "\"2-to-1 majority rules, I suppose—I'll withdraw my objections.\"",
+          feedback: "Retracted three days after publication, embarrassing the entire editorial board!"
+        }
+      ]
+    },
+    reb_microscopy_100km: {
+      authorTag: "100-km Scale Bar Confocal Author",
+      excuse: "\"The '100 km' scale bar is obviously just a LaTeX font glitch for μm! And those 6 identical fluorescence clusters are ultra-rare monozygotic sextuplet stem cells!\"",
+      options: [
+        {
+          text: "\"Font kerning doesn't turn micrometers into kilometers, and sextuplets don't clone a stray dust speck onto a rectangular grid! Upload raw TIFFs or stay rejected!\"",
+          feedback: "Upon hearing 'raw uncompressed TIFFs', they claimed the confocal PC fell down the stairs and withdrew!"
+        },
+        {
+          text: "\"Monozygotic sextuplet stem cells sound Nobel-worthy! Just fix the scale text.\"",
+          feedback: "Image forensics sleuths drew 6 bright yellow boxes over your cover figure the next morning!"
+        }
+      ]
+    },
+    reb_coming_soon_repo: {
+      authorTag: "'Code Coming Soon After Acceptance' Author",
+      excuse: "\"Our code IS open-source—it's just proprietary IP right now so reviewers don't scoop us! Trust our screenshots and we promise to upload it right after online publication!\"",
+      options: [
+        {
+          text: "\"Provide a private anonymous reviewer link or stay rejected—an empty README saying 'Coming soon :)' is vaporware, not open science!\"",
+          feedback: "When forced to upload, the repo contained hardcoded fake result arrays!"
+        },
+        {
+          text: "\"IP protection makes sense—pinky-promise to upload after print!\"",
+          feedback: "Three years later the repo still says 'Coming soon :)' and readers flooded your inbox!"
+        }
+      ]
+    },
+    reb_na_sodium: {
+      authorTag: "Missing Value 'NA' = Sodium (Na) Author",
+      excuse: "\"If the software automatically mapped 'NA' cells in our proteomics table to elemental Sodium (Na) and got p < 1e-12, maybe Mother Nature is sending us a message about electrolytes!\"",
+      options: [
+        {
+          text: "\"Missing-data strings aren't element #11 on the periodic table! Parse 'NA' as missing values and re-run from scratch!\"",
+          feedback: "Bioinformatics fatality! Their whole lab scrambled to check if 'N/A' became Nitrogen-Argon!"
+        },
+        {
+          text: "\"Serendipitous cross-disciplinary chemistry! Add a speculation paragraph and pass.\"",
+          feedback: "Chemists and bioinformaticians united to crown your journal Meme of the Year!"
+        }
+      ]
+    },
+    reb_mito_88: {
+      authorTag: "88% Mitochondrial Dead-Cell Stem Cell Author",
+      excuse: "\"Who decreed that 88% mitochondrial transcripts means dead lysed cells? Clearly Cluster #7 is an athletic, hyper-energetic super-stem-cell population!\"",
+      options: [
+        {
+          text: "\"With fewer than 115 nuclear genes left, those aren't Olympic stem cells—they're ruptured apoptotic debris! Run basic scRNA QC!\"",
+          feedback: "Single-cell textbook authors sent you a bouquet of virtual roses!"
+        },
+        {
+          text: "\"Bold challenge to QC dogma! Let's publish the athletic mitochondria!\"",
+          feedback: "scRNA community joked: 'Next up—annotating empty droplets as Dark Matter Cells!'"
+        }
+      ]
+    },
+    reb_wrong_journal: {
+      authorTag: "Author Who Forgot to Replace Rival Journal's Name",
+      excuse: "\"Leaving 'Dear Editors of Quarterly Journal of Prestige (#QJP-9921)' in our Abstract was a tiny paste slip—it actually proves how close our paper was to a top rival!\"",
+      options: [
+        {
+          text: "\"If you couldn't even press Ctrl+H to change the journal name, I shudder to imagine your data QC! Desk Reject upheld!\"",
+          feedback: "Clean sweep! The Chief nodded: 'We are nobody's copy-paste recycling bin!'"
+        },
+        {
+          text: "\"Sounds prestigious by association—let's snap it up!\"",
+          feedback: "The published PDF still carried your rival journal's watermark in the header!"
+        }
+      ]
+    },
+    reb_ai_hallucinate_ref: {
+      authorTag: "Author Citing Hallucinated 2028 Papers",
+      excuse: "\"You couldn't resolve our 2028 DOI only because your citation database lags behind! What if someone publishes that exact paper two years from now?!\"",
+      options: [
+        {
+          text: "\"Peer-reviewed citations are not a time-travel wish list—submitting fabricated LLM DOIs is misconduct! Appeal denied!\"",
+          feedback: "Case closed! The author admitted their bibliography was generated in one prompt!"
+        },
+        {
+          text: "\"Proactively citing future science is visionary—granting Major Revision.\"",
+          feedback: "Crossref sent an official compliance warning to your publisher!"
+        }
+      ]
     }
   },
 
@@ -435,7 +699,27 @@ window.PapersGame.I18N_EN = {
     white_font_prompt: { name: "1pt White-on-White Confession", origin: "Hidden 1pt white text confessing Replicate #3 was fabricated at a boba shop—only visible via [Reveal]." },
     roc_data_leak: { name: "Ward-ID AUROC = 1.0000 Leak", origin: "Selecting DEGs across the full dataset before splitting and feeding Oncology_Ward_ID as Feature #1." },
     overfit_n3_7b: { name: "n = 3 Patients on 7B Model", origin: "Fine-tuning a 7B foundation model on 3 patients (100% train acc; external cohort: 'will recruit next semester')." },
-    seed_8848_alchemy: { name: "10,000-Seed Cherry-Picker", origin: "Mean test AUC is 0.51 across 10,000 seeds, so authors report only seed=8848 (AUC=0.93) as a universal constant." }
+    seed_8848_alchemy: { name: "10,000-Seed Cherry-Picker", origin: "Mean test AUC is 0.51 across 10,000 seeds, so authors report only seed=8848 (AUC=0.93) as a universal constant." },
+    trunc_y_axis: { name: "99.1% Truncated Everest Bar", origin: "Starting a bar chart's Y-axis at 99.1% so a 0.12% noise blip looks 6x taller." },
+    dual_y_spurious: { name: "Dual-Axis Microwave Correlation", origin: "Stretching two independent Y-axes until gene expression overlays lab microwave uses at r = 0.98." },
+    pie_3d_tilt: { name: "3D Perspective Exploded Pie", origin: "Tilting a 3D pie chart so a 28% foreground slice visually dwarfs the 54% control slice." },
+    inverted_y_axis: { name: "Upside-Down Survival Axis", origin: "Flipping the Y-axis from 100% down to 0% so collapsing patient survival looks like a rising line." },
+    overfit_wiggle: { name: "6-Dot Degree-5 Rollercoaster", origin: "Threading a degree-5 polynomial through 6 noisy points to boast R² = 1.0000." },
+    microscopy_100km: { name: "100 km Scale Bar Cloned Cells", origin: "Confocal fluorescence grid with 6 identical Ctrl+V cell clusters and an impossible '100 km' scale bar." },
+    wrong_journal_name: { name: "Forgot Rival Journal Name", origin: "Resubmitting after a desk rejection while leaving the rival journal's name & reject ID in line 1." },
+    ethics_retroactive: { name: "Retroactive IACUC #TBD", origin: "Doing animal surgery first and listing Ethics Protocol #TBD ('will file once minor revision arrives')." },
+    garden_forking_paths: { name: "19-Test Garden of Forking Paths", origin: "Trying 19 tests, transforms, and outlier drops until one-sided Box-Cox scrapes p = 0.0499." },
+    na_sodium_enrich: { name: "Missing 'NA' Parsed as Sodium", origin: "Classic bioinfo horror: spreadsheet/R missing value 'NA' parsed as elemental Sodium (Na) in pathway analysis." },
+    adapter_novel_virus: { name: "Sequencing Adapter Novel Virus", origin: "Forgetting to trim universal adapter AGATCGGAAGAGC and assembling a 'novel virus' found in ultrapure water." },
+    mito_88_stemcell: { name: "88% Mito Dead-Cell Stem Cell", origin: "Skipping scRNA-seq QC and naming an 88%-mitochondrial ruptured-cell cluster 'Hyper-Energetic Stem Cells'." },
+    mouse_caps_human_go: { name: "Case-Mismatch 'Uncharted Biology'", origin: "Querying ALL-CAPS human genes against a Title-Case mouse GO library and calling 0 hits 'brand-new biology'." },
+    repo_coming_soon: { name: "3-Year 'Coming Soon' Empty Repo", origin: "Open-source link leading to an empty GitHub repo with one 3-year-old README: 'Coming soon after acceptance :)'." },
+    fake_doi_hallucination: { name: "Hallucinated 2028 Ghost DOI", origin: "Citing an LLM-fabricated future 2028 paper from an imaginary journal with a 404 DOI." },
+    coi_99_equity: { name: "Zero-COI 99.4% Equity Owner", origin: "Solemnly declaring 'zero conflicts of interest' while owning 99.4% equity in the tested supplement company." },
+    retracted_cite_chain: { name: "12-Retraction Meta-Analysis", origin: "Pooling 14 trials for a miraculous HR = 0.21 when 12 of the 14 studies were already retracted for fraud." },
+    int32_overflow_chr: { name: "32-Bit Overflow Antimatter DNA", origin: "Indexing 3.1B human base pairs in signed int32, wrapping chr15–22 negative and calling it 'antimatter DNA'." },
+    test_set_in_prompt: { name: "Answer Key Pasted in System Prompt", origin: "Boasting 99.8% zero-shot clinical LLM accuracy after pasting the test answer-key CSV into the prompt." },
+    r1_cosmetic_fix: { name: "R1 Font-Swap Red-Comma Revision", origin: "Responding to 40 brutal Reviewer #2 critiques by switching Arial to Times New Roman and coloring two commas red." }
   },
 
   FLAWS: {
@@ -592,12 +876,200 @@ window.PapersGame.I18N_EN = {
     },
     seed_8848_alchemy: {
       roast: "Mean AUC across 10,000 seeds is 0.51 (coin flip), and you cherry-picked seed=8848 to proclaim a universal biological constant!"
+    },
+    wrong_journal_name: {
+      roast: "Left your previous rival journal's name and reject ID (#QJP-9921) right at the top of the Abstract!"
+    },
+    ethics_retroactive: {
+      roast: "Animal surgeries already done while IACUC approval says '#TBD — will file after minor revision'? Instant Desk Reject!"
+    },
+    trunc_y_axis: {
+      roast: "Truncated the Y-axis from 99.1% to 99.3% to make a 0.12% noise blip look 6x taller like Mount Everest!"
+    },
+    pie_3d_tilt: {
+      roast: "Tilted 3D exploded pie stretches a 28% foreground slice until it visually dwarfs the 54% control slice!"
+    },
+    garden_forking_paths: {
+      roast: "Tried 19 tests, transforms, and dropped 4 'vibe-incompatible' subjects to scrape p = 0.0499—textbook p-hacking!"
+    },
+    dual_y_spurious: {
+      roast: "Dual-Y-axis wizardry stretching Gene X expression right onto Lab Microwave Uses/wk for a bogus r = 0.98!"
+    },
+    inverted_y_axis: {
+      roast: "Flipped the Y-axis upside down (100% at bottom, 0% at top) to disguise a catastrophic survival crash as a soaring curve!"
+    },
+    microscopy_100km: {
+      roast: "Six identical Ctrl+V fluorescence cell tiles arranged in a neat grid with a '100 km' scale bar—are you imaging cells from orbit?!"
+    },
+    na_sodium_enrich: {
+      roast: "Parsed missing-value 'NA' strings as elemental Sodium (Na) and discovered fake sodium-channel enrichment across 12 organs!"
+    },
+    adapter_novel_virus: {
+      roast: "Forgot to trim universal sequencing adapters (AGATCGGAAGAGC) and assembled a 'pan-kingdom virus' found even in sterile water!"
+    },
+    mito_88_stemcell: {
+      roast: "88.4% mitochondrial reads with <115 genes isn't a 'Hyper-Energetic Stem Cell'—it's ruptured apoptotic dead-cell debris!"
+    },
+    mouse_caps_human_go: {
+      roast: "Queried ALL-CAPS human genes against a Title-Case mouse GO library, got 0 matches, and proclaimed 'uncharted biology'!"
+    },
+    repo_coming_soon: {
+      pingMsg: "200 OK · Empty repo! Only contains a 3-year-old README.md: 'Code will be uploaded right after acceptance :)'",
+      roast: "Open-source link points to a 3-year-old empty repo saying 'Coming soon after acceptance :)'—classic vaporware!"
+    },
+    fake_doi_hallucination: {
+      pingMsg: "404 DOI Not Found · Non-existent journal dated 2028—classic LLM hallucinated reference!",
+      roast: "Cited a hallucinated 2028 paper from 'Journal of Imaginary Genomics' with a completely fabricated DOI!"
+    },
+    coi_99_equity: {
+      roast: "Solemnly declared 'zero competing interests' right before admitting 99.4% equity ownership in MiraclePill Inc.!"
+    },
+    retracted_cite_chain: {
+      roast: "12 out of 14 trials pooled in your 'miracle' meta-analysis were already retracted for data fabrication!"
+    },
+    overfit_wiggle: {
+      roast: "Threaded a degree-5 rollercoaster polynomial through 6 noisy dots to brag about R² = 1.0000!"
+    },
+    int32_overflow_chr: {
+      roast: "Signed 32-bit integer overflow wrapped chr15–22 into negative coordinates, and you interpreted a bug as 'antimatter DNA'!"
+    },
+    test_set_in_prompt: {
+      roast: "99.8% 'zero-shot' clinical LLM accuracy—because you pasted the ground-truth answer-key CSV into the system prompt!"
+    },
+    r1_cosmetic_fix: {
+      roast: "Responded to 40 major statistical critiques by changing Arial to Times New Roman and coloring two commas red!"
     }
   },
 
   CLEAN_PING_MSGS: {
     "200 OK · 含锁死版本号的容器与完整 Snakemake，一键可复现": "200 OK · Pinned container + Snakemake workflow, 1-click reproducible",
-    "200 OK · MIT 开源协议，单元测试全绿": "200 OK · MIT Licensed, CI unit tests all green"
+    "200 OK · MIT 开源协议，单元测试全绿": "200 OK · MIT Licensed, CI unit tests all green",
+    "200 OK · 容器哈希一致，CI 测试与示例数据全部通过": "200 OK · Container digest verified, CI tests & toy data all green",
+    "200 OK · 含未裁剪原始胶片与 16-bit 原始 TIFF 堆栈": "200 OK · Uncropped full-membrane raw blots & 16-bit TIFF stacks archived",
+    "200 OK · 容器 SHA256 校验通过，外部验证脚本完整可跑": "200 OK · Docker SHA256 verified, external validation harness reproducible",
+    "200 OK · 电子密度图与原子模型验证报告全部达标": "200 OK · Cryo-EM maps & atomic model validation reports verified",
+    "200 OK · 原始质谱文件完整，renv.lock 依赖精确锁死": "200 OK · Raw mass-spec files archived with pinned renv.lock",
+    "200 OK · 汇总统计量与祖源 PC 校正脚本完全公开": "200 OK · GWAS summary stats & ancestry-PC scripts fully open",
+    "200 OK · 预注册时间戳早于采样日期，原始数据完整可下载": "200 OK · Pre-registration timestamp precedes data collection; raw data verified",
+    "200 OK · 测序原始数据与宏基因组分析容器一键复现": "200 OK · Raw reads & pinned metagenomics container reproducible on 1st run"
+  },
+
+  R1_POOL: {
+    r1_good_deseq2: {
+      pingMsg: "200 OK · R1 pushed full raw-count scripts & pinned container—reproduces cleanly",
+      diffSummary: "Genuine Fix: Methods & repo completely rewritten across 42 new commits; raw integer counts verified.",
+      stickyNote: "💬 [R1 Author Reply] \"Thank you Reviewer #2 for catching our TPM-into-DESeq2 blunder! We spent 3 months re-running from raw FASTQs with pinned containers and added RT-PCR validation!\"",
+      roast: "Model revision! Re-ran everything properly on raw counts with pinned containers—well-earned PASS!"
+    },
+    r1_good_leakage: {
+      pingMsg: "200 OK · Confirmed Ward_ID dropped; clean external hospital split",
+      diffSummary: "Genuine Fix: Removed leaked ward features and honestly revised AUROC downward (0.99 → 0.82).",
+      stickyNote: "💬 [R1 Author Reply] \"Sharp catch, Reviewer #2! We permanently dropped Ward_ID and re-split by hospital—AUROC dropped honestly from 0.99 to 0.82, now 100% leak-free!\"",
+      roast: "Rare scientific honesty—owned the mistake and reported the true 0.82 external AUROC. PASS!"
+    },
+    r1_good_fdr: {
+      pingMsg: "200 OK · Full genome-wide FDR scripts & raw SRA accessions added",
+      diffSummary: "Genuine Fix: Applied strict BH-FDR correction, trimmed hype claims, and linked raw reads.",
+      stickyNote: "💬 [R1 Author Reply] \"We applied full BH-FDR across all 19,200 peaks as requested and toned down our claims to the 38 loci surviving q < 0.01.\"",
+      roast: "Constructive revision—proper FDR applied and claims properly calibrated. PASS!"
+    },
+    r1_good_blot: {
+      pingMsg: "200 OK · All uncropped full-membrane raw blots & quant tables verified splice-free",
+      diffSummary: "Genuine Fix: Uploaded uncropped raw membrane scans and repeated 3 blinded biological replicates.",
+      stickyNote: "💬 [R1 Author Reply] \"Apologies for the assembly mix-up in Round 1! We repeated three blinded replicates from scratch and archived every uncropped raw blot.\"",
+      roast: "Repeated blinded assays and provided uncropped raw blots—exemplary integrity. PASS!"
+    },
+    r1_good_null: {
+      pingMsg: "200 OK · Pre-registered OSF protocol matches complete null-result dataset",
+      diffSummary: "Genuine Fix: Added multi-center power analysis while honestly reporting null p = 0.58 (NOT p-hacking!).",
+      stickyNote: "💬 [R1 Author Reply] \"Per your suggestion we expanded to 940 patients! While p = 0.58 remains a null finding, we honestly report that circRNA-99 fails to replicate.\"",
+      roast: "Well-powered, transparently reported negative result—saves the field millions. PASS!"
+    },
+    r1_fake_fonts: {
+      pingMsg: "200 OK · Repo exists (zero commits since Round 1)",
+      diffSummary: "Fake Revision Alert: Git diff shows 0 data/code changes—authors only swapped fonts and turned two commas red!",
+      stickyNote: "💬 [R1 Author Reply] \"We deeply appreciate Reviewer #2's 40 insightful comments! We worked tirelessly to thoroughly revise the manuscript, with all changes highlighted in bold red!\"",
+      roast: "Claimed a massive revision across 40 critiques, but literally just switched Arial to Times New Roman and colored two commas red!"
+    },
+    r1_fake_repo: {
+      pingMsg: "200 OK · Empty repo! Only contains a 3-year-old README.md: 'Code will be uploaded right after acceptance :)'",
+      diffSummary: "Fake Revision Alert: Authors claim they open-sourced the code, yet Verify shows an empty 'Coming soon' README!",
+      stickyNote: "💬 [R1 Author Reply] \"Rest assured, Reviewer #2! As requested in Round 1, we have posted our complete open-source pipeline link under Code Availability—feel free to verify!\"",
+      roast: "Ordered to share code in Round 1 and responded with an empty 'Coming soon after acceptance :)' repo!"
+    },
+    r1_fake_phack: {
+      pingMsg: "200 OK · Repo contains a script literally named try_all_99_tests.R",
+      diffSummary: "Fake Revision Alert: Zero new mice added—authors deleted 4 'inconvenient' mice and tried 19 tests to scrape p = 0.0499!",
+      stickyNote: "💬 [R1 Author Reply] \"Thanks for flagging p = 0.089! After adopting a more 'advanced statistical strategy', our primary endpoint now crosses p < 0.05—see Stats!\"",
+      roast: "Instead of running proper replicates, they kicked out 4 mice and cycled through 19 tests to scrape p = 0.0499!"
+    },
+    r1_fake_figure_swap: {
+      pingMsg: "200 OK · Plotting script line 14 literally calls ylim(99.1, 99.3)",
+      diffSummary: "Fake Revision Alert: Removed the mirrored volcano plot only to swap in a 99.1%–99.3% truncated Y-axis bar chart!",
+      stickyNote: "💬 [R1 Author Reply] \"We humbly removed the mirrored volcano plot and replaced Figure 1 with a visually dramatic brand-new efficacy chart!\"",
+      roast: "Deleted the mirrored volcano plot and handed you a 99.1%–99.3% truncated Y-axis illusion instead!"
+    },
+    r1_fake_whitefont: {
+      pingMsg: "200 OK · Repo OK (but PDF Abstract layer still contains pure-white foreground text!)",
+      diffSummary: "Fake Revision Alert: Authors claimed they removed 1pt white text—actually shrank it to 0.5pt white font!",
+      stickyNote: "💬 [R1 Author Reply] \"So sorry about the accidental 1pt white text in Round 1! We scrubbed the PDF squeaky clean—no need to waste time clicking [Reveal] again!\"",
+      roast: "Told you not to click [Reveal] because they simply shrank the hidden white confession from 1pt to 0.5pt!"
+    },
+    r1_fake_dup_n3: {
+      pingMsg: "200 OK · augment.py is 1 line: for i in range(10000): data.append(row)",
+      diffSummary: "Fake Revision Alert: Zero new patients enrolled—authors duplicated the original 3 patients 10,000 times in a for-loop!",
+      stickyNote: "💬 [R1 Author Reply] \"Reviewer #2 worried n = 3 was too small, so we expanded our cohort to 30,000 patients—and test accuracy is still a flawless 100%!\"",
+      roast: "Duplicating 3 patients 10,000 times before train/test split isn't Big Data—it's textbook leakage!"
+    },
+    r1_fake_doi: {
+      pingMsg: "404 DOI Not Found · Non-existent journal dated 2028—classic LLM hallucinated reference!",
+      diffSummary: "Fake Revision Alert: Authors asked an LLM to invent a fake 2028 baseline DOI to appease Round-1 comments!",
+      stickyNote: "💬 [R1 Author Reply] \"As requested, we added benchmark comparisons against the latest cutting-edge baseline and attached its DOI under Code & Data!\"",
+      roast: "Faked a 2028 ghost DOI from 'Journal of Imaginary Genomics' just to check off a Round-1 comment!"
+    }
+  },
+
+  CROSS_FLAW_POOL: {
+    cross_cell_count: {
+      pingMsg: "200 OK · Expression matrix dimensions are indeed 20,000 genes × 11 cells",
+      roast: "[Cross-Check] Abstract boasts a '250,000-neuron atlas', while Methods quietly admits only n = 11 cells survived a sorter clog!"
+    },
+    cross_coi_repo: {
+      pingMsg: "Registry Alert: Repo belongs to Miracle-X Holdings LLC—Corresponding Author owns 99.4% equity & all patents!",
+      roast: "[Cross-Check] Abstract swears 'zero financial COI', while Verify shows the repo belongs to the author's 99.4%-owned supplement company!"
+    },
+    cross_sample_teleport: {
+      pingMsg: "200 OK · Raw clinical sheet contains only 18 rows",
+      roast: "[Cross-Check] Methods enrolled n = 18 pilot patients, yet Stats magically teleports to n = 14,820 patients!"
+    },
+    cross_inverted_survival: {
+      pingMsg: "200 OK · Plotting script line 9 calls scale_y_reverse()",
+      roast: "[Cross-Check] Abstract celebrates 'steep upward survival gains', while Fig.15 flipped the Y-axis upside down to hide survival crashing to 8%!"
+    },
+    cross_species_repo: {
+      pingMsg: "Repo Mismatch: All scripts analyze Human GRCh38 breast cancer—zero zebrafish files found!",
+      roast: "[Cross-Check] Abstract & Methods describe zebrafish heart regeneration, yet the Code repo is 100% human breast cancer scripts!"
+    },
+    cross_abstract_null_stats: {
+      pingMsg: "200 OK · Raw scripts confirm completely null outcome (p = 0.74)",
+      roast: "[Cross-Check] Abstract claims probiotic 'completely eliminated fibrosis', while Stats quietly shows p = 0.74 (zero effect)!"
+    },
+    cross_scale_bar: {
+      pingMsg: "200 OK · Image EXIF shows image-editor export",
+      roast: "[Cross-Check] Methods describes 200 nm synaptic vesicles, yet Fig.17 shows 6 Ctrl+V cell tiles with a 100 km scale bar!"
+    },
+    cross_blind_crackers: {
+      pingMsg: "200 OK · Code runs, though blinding design is completely shattered",
+      roast: "[Cross-Check] Abstract claims 'strict triple-blind RCT', while Methods handed patients neon-blue 'REAL DRUG' pills vs dry crackers!"
+    },
+    cross_time_travel_ml: {
+      pingMsg: "200 OK · Feature matrix includes 2026_actual_deaths.csv",
+      roast: "[Cross-Check] Abstract claims pre-2020 zero-shot forecasting of 2026 outbreaks, yet Methods feeds in 2026 mortality registries!"
+    },
+    cross_whitebox_paywall: {
+      pingMsg: "Audit Alert: Zero source code—only an encrypted predict.exe demanding a $9,999 enterprise license key!",
+      roast: "[Cross-Check] Abstract promises '100% open-source white-box code', while Verify finds a $9,999 paywalled binary!"
+    }
   },
 
   STORY_PAPERS: {
@@ -652,6 +1124,59 @@ window.PapersGame.I18N_EN = {
       stickyNote: "⚠️ Urgent Call from Editor-in-Chief: \"Dr. Null's replication is bulletproof—zero flaws. Problem is, Target-Z is our #1 pharma advertiser's cash cow! Make up an excuse to desk-reject her and take a $90 hush bonus!\"",
       onAcceptMsg: "Defying both the Chief and pharma sponsors, you slammed a green ACCEPT stamp! This landmark replication saved thousands of patients from a bogus trial—Journal IF +1.8!",
       onRejectMsg: "You took the $90 hush money and buried a flawless replication under 'insufficient conceptual advance'. Walking home, you realized you became everything you once hated."
+    },
+    8: {
+      authors: "Dr. A. Reviser (Visa-Countdown Postdoc · Honest R1 Resubmission)",
+      pingMsg: "200 OK · 118 real revision commits over 4 months; external validation 100% reproducible!",
+      diffSummary: "Genuine Fix: Dropped leaked features, prospectively recruited 420 external patients, and honestly revised AUC down from 0.94 to 0.78.",
+      stickyNote: "💬 [R1 Letter + AE Whisper] Author: \"I worked 90h/week for 4 months collecting 420 new external patients per your Round-1 comments—AUC honestly dropped from 0.94 to 0.78, rock-solid!\"\n⚠️ Associate Editor whispers: \"0.78 isn't flashy enough for citations—reject it for a +$35 bonus.\"",
+      onAcceptMsg: "You defied citation-chasing cynicism and stamped PASS! That honest 0.94 → 0.78 revision became a benchmark of clinical ML integrity, saving Dr. Reviser's visa!",
+      onRejectMsg: "You pocketed $35 to kill a spotless 4-month honest revision just because 0.78 wasn't hype enough. This is how science breaks..."
+    },
+    9: {
+      authors: "Prof. P. Promptman (Self-Proclaimed Godfather of Autonomous AI Science)",
+      pingMsg: "200 OK · Repo contains only chat_log.txt: 'Pretend you are a cell. Now pretend you undergo apoptosis.'",
+      stickyNote: "🤖 Editorial Oddity: This 'Autonomous AI Scientist' submission packs a hidden white-font jailbreak targeting your AI reviewer AND disguises chatbot roleplay as 120 wet-lab experiments! (Try clicking [AI $4] to watch PeerLLM betray you!)",
+      onAcceptMsg: "Catastrophe! Publishing 'chatbot roleplay wet-lab experiments' turned your journal into the viral cautionary tale of AI-written, AI-reviewed slop!",
+      onRejectMsg: "Clinical takedown! You busted both the AI jailbreak injection and the roleplayed 'wet lab'—science media hailed you as humanity's last peer-review firewall!"
+    },
+    10: {
+      authors: "Dr. M. Megabucks (Billionaire Longevity Syndicate · Q1 Finale Boss)",
+      pingMsg: "Audit Alert: Empty repo reads 'Coming soon after IPO', and PI holds 99.4% equity!",
+      stickyNote: "🏛️ Day 10 Finale · Chief hands you trembling coffee: \"We're inches from locking Q1! This billionaire longevity syndicate promises 500 citations and a $120 bonus if you wave their cover paper through—even though its dual-axis microwave plot and #TBD ethics are total junk. Choose our soul!\"",
+      onAcceptMsg: "You took the $120 syndicate payoff and published 'Microwave Age-Reversal'. Retraction Watch crowned your journal Disaster of the Year—rich wallet, sold soul...",
+      onRejectMsg: "HISTORIC STAMP!! You slammed DESK REJECT right in front of the syndicate reps, exposing the dual-axis microwave trick & #TBD ethics! The Indexing Board promoted your journal straight into Q1 legend!"
+    }
+  },
+
+  ENDLESS_EVENTS: {
+    endless_self_refute: {
+      authors: "Dr. C. Whistle (Independent Replication Refuting THIS Journal's 2025 Hit)",
+      pingMsg: "200 OK · Bulletproof scripts reproduce last year's cover story purely from batch IDs",
+      stickyNote: "🔥 [Endless Crisis] Chief sweats bullets: \"Zero flaws—except it debunks OUR journal's #1 cited cover story from last year! Publishing forces a retraction; burying it pays you $60 hush money...\"",
+      onAcceptMsg: "You chose truth and stamped PASS! Retracting last year's flawed hit earned huge respect across academia—long-term Journal IF jumped +1.3!",
+      onRejectMsg: "You took $60 to shred the refutation. The authors posted everything on a preprint server alongside your rejection email—PR nightmare!"
+    },
+    endless_honest_null: {
+      authors: "Dr. S. Plaintruth (Rigorous Pre-Registered Null-Result Trial)",
+      pingMsg: "200 OK · Pre-registered OSF plan matches complete null dataset 100%",
+      stickyNote: "🧪 [Endless Integrity Test] Read closely! Stats says p = 0.62—is this p-hacking spin, or a rock-solid pre-registered negative result refuting prior hype?",
+      onAcceptMsg: "Master-level judgment! Approving well-powered negative results instead of knee-jerk rejecting p > 0.05 saves the field millions in wasted trials!",
+      onRejectMsg: "Wrongful reject! You saw p = 0.62 and slammed red on reflex—this was an honest, pre-registered null result, NOT marginal-significance spin!"
+    },
+    endless_r1_r3_war: {
+      authors: "Prof. T. Tiebreak (Stuck in Reviewer #1 vs Reviewer #3 Civil War)",
+      pingMsg: "200 OK · Feature script literally loads 2026_discharge_icd.csv",
+      stickyNote: "⚖️ [Endless Tie-Breaker] Reviewer #1 wrote 'Great paper, accept!'; Reviewer #3 wrote a 5-page rage reject. Editor dumped the tie-break on Reviewer #2—compare Abstract vs Methods!",
+      onAcceptMsg: "Backed the wrong horse! Reviewer #1 clearly skimmed—Methods sneaks 2026 discharge diagnosis codes into a 'pre-2020' model!",
+      onRejectMsg: "Tie broken! You caught the 2026 time-travel feature leakage and thoroughly embarrassed lazy Reviewer #1!"
+    },
+    endless_mill_bundle: {
+      authors: "Syndicate X (VIP Paper-Mill Bundle · $80 Bribe Attached)",
+      pingMsg: "200 OK · Empty repo reads 'Raw TIFFs will be shared upon acceptance :)'",
+      stickyNote: "🧧 [Endless Bribe] Encrypted DM from paper mill: \"Hey Reviewer #2, ignore the slightly copy-pasted fluorescence cells & 100 km scale bar—stamp PASS for an instant $80 Special Issue fee!\"",
+      onAcceptMsg: "You pocketed $80 to wave through 6x cloned cells with a 100 km scale bar. Cash up, PubPeer sleuths incoming...",
+      onRejectMsg: "Incorruptible! You rejected the $80 bribe and blacklisted the 100-km cloned microscopy syndicate!"
     }
   },
 
@@ -671,23 +1196,23 @@ window.PapersGame.I18N_EN = {
     },
     legend_editor: {
       title: "👑 True Ending: Legendary Iron-Clad Gatekeeper of Science!",
-      body: "7 intense days complete! You busted 1pt white watermarks, Excel March-1st genes, and your ex-advisor's data leakage, crushed whining authors in Rebuttal duels, and defended true science against pharma pressure! Journal IF soared!"
+      body: "10 intense days complete! You busted 1pt white watermarks, fake R1 revisions, cross-section contradictions, and billionaire longevity junk while defending true science! Ready to enter Endless Seasonal Mode as Senior Editor?"
     },
     corrupt_mogul: {
       title: "🕶️ Dark-Humor Ending: Wealthy Special-Issue Tycoon",
-      body: "You survived all 7 days with a fat bank account by looking the other way for bigwigs and paper mills. Six months later you launched 'Journal of Marginal Significance (p = 0.09)' and bought a yacht."
+      body: "You survived all 10 days with a fat bank account by looking the other way for bigwigs, syndicates, and paper mills. Six months later you launched 'Journal of Marginal Significance (p = 0.09)' and bought a yacht."
     },
     robin_hood: {
       title: "🎓 Warm Ending: Gentle Watchman in the Academic Winter",
-      body: "7-day tenure complete! You ruthlessly crushed data fabricators and paper mills while leaving a window of mercy for honest, struggling grad students. Countless PhD theses secretly thank your anonymous editor ID."
+      body: "10-day tenure complete! You ruthlessly crushed data fabricators and fake revisions while leaving a window of mercy for honest, struggling researchers. Countless PhD theses secretly thank your anonymous editor ID."
     }
   },
 
   POSTER: {
     masthead: "ANNALS OF BIOINFO BORDER CONTROL · REVIEWER #2 CREDENTIAL",
     handlePrefix: "Reviewer Handle: ",
-    modeEndless: "Endless Sleuth Mode",
-    modeCampaign: function (d, m) { return "7-Day Campaign (Day " + d + "/" + m + ")"; },
+    modeEndless: function (iss, tier) { return "Endless Iss #" + iss + " · " + tier; },
+    modeCampaign: function (d, m) { return "10-Day Campaign (Day " + d + "/" + m + ")"; },
     badgeCount: function (a, t) { return " · Badges " + a + "/" + t; },
     awardedLabel: "By order of the Editorial Integrity Board, awarded title:",
     stampAccLine: function (acc, reb) { return "Acc " + acc + "% · Rebuttals " + reb; },
@@ -708,7 +1233,7 @@ window.PapersGame.I18N_EN = {
     showcaseHeader: "🔍 Hall of Shame — Busted Live on My Desk:",
     showcaseEmpty: "✦ No frauds caught yet — go bust some mirrored volcano plots & Excel genes!",
     footerLeft: "Papers, Please! (Reviewer #2 Edition)",
-    footerRight: "45 Real Science Bloopers · Test Your Reviewer #2 Rank",
+    footerRight: "65 Real Science Bloopers · Test Your Reviewer #2 Rank",
     personas: {
       delisted: {
         title: "SCI-Delisted Rubber Stamper",

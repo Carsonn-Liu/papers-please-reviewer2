@@ -67,6 +67,30 @@ window.PapersGame = window.PapersGame || {};
         return drawVenn(true, en);
       case "venn_ok":
         return drawVenn(false, en);
+      case "trunc_bar_bad":
+        return drawTruncatedBar(true, en);
+      case "trunc_bar_ok":
+        return drawTruncatedBar(false, en);
+      case "dual_axis_bad":
+        return drawDualAxis(true, en);
+      case "dual_axis_ok":
+        return drawDualAxis(false, en);
+      case "overfit_curve_bad":
+        return drawOverfitCurve(true, en);
+      case "overfit_curve_ok":
+        return drawOverfitCurve(false, en);
+      case "inverted_axis_bad":
+        return drawInvertedAxis(true, en);
+      case "inverted_axis_ok":
+        return drawInvertedAxis(false, en);
+      case "pie_3d_bad":
+        return drawPie3D(true, en);
+      case "pie_3d_ok":
+        return drawPie3D(false, en);
+      case "microscopy_clone_bad":
+        return drawMicroscopy(rng, true, en);
+      case "microscopy_ok":
+        return drawMicroscopy(rng, false, en);
       case "roc_ok":
       default:
         return drawRoc(false, en);
@@ -520,6 +544,271 @@ window.PapersGame = window.PapersGame || {};
               '<text x="174" y="66" font-size="8.4" fill="#475569">核心靶点</text>')) +
       '<text x="140" y="113" font-size="9.5" text-anchor="middle" fill="#333">Fig.11 Multi-Omics Overlap Venn Diagram</text>' +
       "</svg>"
+    );
+  }
+
+  function drawTruncatedBar(isTruncated, en) {
+    if (!isTruncated) {
+      return (
+        '<svg viewBox="0 0 280 120" width="100%" height="112" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="0" y="0" width="280" height="120" rx="4" fill="#fbfaf6" stroke="#d6d0c4"/>' +
+        '<line x1="42" y1="96" x2="250" y2="96" stroke="#333" stroke-width="1.2"/>' +
+        '<line x1="42" y1="16" x2="42" y2="96" stroke="#333" stroke-width="1.2"/>' +
+        '<text x="38" y="96" font-size="8" text-anchor="end" fill="#555">0%</text>' +
+        '<text x="38" y="58" font-size="8" text-anchor="end" fill="#555">50%</text>' +
+        '<text x="38" y="22" font-size="8" text-anchor="end" fill="#555">100%</text>' +
+        '<rect x="82" y="48" width="42" height="48" fill="#64748b" rx="2"/>' +
+        '<line x1="103" y1="41" x2="103" y2="55" stroke="#111" stroke-width="1.3"/>' +
+        '<line x1="97" y1="41" x2="109" y2="41" stroke="#111" stroke-width="1.3"/>' +
+        '<rect x="162" y="30" width="42" height="66" fill="#0d9488" rx="2"/>' +
+        '<line x1="183" y1="24" x2="183" y2="36" stroke="#111" stroke-width="1.3"/>' +
+        '<line x1="177" y1="24" x2="189" y2="24" stroke="#111" stroke-width="1.3"/>' +
+        '<text x="103" y="106" font-size="8.2" text-anchor="middle" fill="#444">Ctrl (60%)</text>' +
+        '<text x="183" y="106" font-size="8.2" text-anchor="middle" fill="#0f766e">Drug (82%)</text>' +
+        '<text x="145" y="15" font-size="8.2" text-anchor="middle" fill="#333">q = 0.003 (Zero-Based Y-Axis)</text>' +
+        '<text x="140" y="117" font-size="8.8" text-anchor="middle" fill="#333">Fig.12 Clinical Response Rate (%)</text>' +
+        "</svg>"
+      );
+    }
+    return (
+      '<svg viewBox="0 0 280 120" width="100%" height="112" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect x="0" y="0" width="280" height="120" rx="4" fill="#fbfaf6" stroke="#d6d0c4"/>' +
+      '<line x1="48" y1="96" x2="250" y2="96" stroke="#333" stroke-width="1.2"/>' +
+      '<line x1="48" y1="16" x2="48" y2="96" stroke="#b91c1c" stroke-width="1.4"/>' +
+      '<text x="44" y="96" font-size="8" font-weight="bold" text-anchor="end" fill="#b91c1c">99.1%</text>' +
+      '<text x="44" y="58" font-size="8" font-weight="bold" text-anchor="end" fill="#b91c1c">99.2%</text>' +
+      '<text x="44" y="22" font-size="8" font-weight="bold" text-anchor="end" fill="#b91c1c">99.3%</text>' +
+      '<rect x="82" y="84" width="44" height="12" fill="#94a3b8" rx="1"/>' +
+      '<rect x="164" y="24" width="44" height="72" fill="#dc2626" rx="1"/>' +
+      '<text x="104" y="80" font-size="8" text-anchor="middle" fill="#475569">99.13%</text>' +
+      '<text x="186" y="21" font-size="8.2" font-weight="bold" text-anchor="middle" fill="#b91c1c">99.25% ***</text>' +
+      '<text x="104" y="106" font-size="8.2" text-anchor="middle" fill="#444">Control</text>' +
+      '<text x="186" y="106" font-size="8.2" text-anchor="middle" fill="#991b1b">Our Drug</text>' +
+      '<text x="150" y="13" font-size="8" font-weight="bold" text-anchor="middle" fill="#991b1b">' +
+      (en ? "6x Taller Bar for +0.12% Diff! (Y starts at 99.1%)" : "差 0.12% 硬拉 6 倍高柱子!(Y轴从 99.1% 截断)") +
+      "</text>" +
+      '<text x="140" y="117" font-size="8.8" text-anchor="middle" fill="#333">Fig.12 Massive Efficacy Breakthrough</text>' +
+      "</svg>"
+    );
+  }
+
+  function drawDualAxis(isSpurious, en) {
+    if (!isSpurious) {
+      return (
+        '<svg viewBox="0 0 280 120" width="100%" height="112" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="0" y="0" width="280" height="120" rx="4" fill="#fbfaf6" stroke="#d6d0c4"/>' +
+        '<line x1="34" y1="94" x2="248" y2="94" stroke="#333" stroke-width="1.1"/>' +
+        '<line x1="34" y1="18" x2="34" y2="94" stroke="#333" stroke-width="1.1"/>' +
+        '<polyline points="42,76 84,68 126,56 168,42 210,30 242,26" fill="none" stroke="#0d9488" stroke-width="2.2"/>' +
+        '<polyline points="42,78 84,77 126,79 168,76 210,78 242,77" fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4 2"/>' +
+        '<text x="242" y="21" font-size="8" text-anchor="end" fill="#0f766e">Treated (n=16)</text>' +
+        '<text x="242" y="72" font-size="8" text-anchor="end" fill="#475569">Vehicle (n=16)</text>' +
+        '<text x="140" y="110" font-size="9" text-anchor="middle" fill="#333">Fig.13 Longitudinal Expression Time-Course (0–24h)</text>' +
+        "</svg>"
+      );
+    }
+    return (
+      '<svg viewBox="0 0 280 120" width="100%" height="112" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect x="0" y="0" width="280" height="120" rx="4" fill="#fbfaf6" stroke="#d6d0c4"/>' +
+      '<line x1="38" y1="92" x2="242" y2="92" stroke="#333" stroke-width="1.1"/>' +
+      '<line x1="38" y1="20" x2="38" y2="92" stroke="#2563eb" stroke-width="1.3"/>' +
+      '<line x1="242" y1="20" x2="242" y2="92" stroke="#dc2626" stroke-width="1.3"/>' +
+      '<polyline points="46,80 86,62 126,68 166,34 206,42 234,24" fill="none" stroke="#2563eb" stroke-width="2.1"/>' +
+      '<polyline points="46,82 86,60 126,70 166,36 206,40 234,26" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 2"/>' +
+      '<text x="36" y="28" font-size="7.2" text-anchor="end" fill="#1d4ed8">GeneX</text>' +
+      '<text x="36" y="38" font-size="7" text-anchor="end" fill="#1d4ed8">(TPM)</text>' +
+      '<text x="245" y="28" font-size="7.2" text-anchor="start" fill="#b91c1c">' +
+      (en ? "Micro-" : "微波炉") +
+      "</text>" +
+      '<text x="245" y="38" font-size="7.2" text-anchor="start" fill="#b91c1c">' +
+      (en ? "waves" : "次数") +
+      "</text>" +
+      '<text x="140" y="15" font-size="8.2" font-weight="bold" text-anchor="middle" fill="#991b1b">' +
+      (en ? "Dual-Axis Magic: Gene X vs Lab Microwave Uses (r=0.98!)" : "双Y轴硬凑: 基因表达 vs 实验室微波炉使用次数 (r=0.98!)") +
+      "</text>" +
+      '<text x="140" y="110" font-size="9" text-anchor="middle" fill="#333">Fig.13 Spurious Dual-Y Axis Correlation</text>' +
+      "</svg>"
+    );
+  }
+
+  function drawOverfitCurve(isOverfit, en) {
+    if (!isOverfit) {
+      return (
+        '<svg viewBox="0 0 280 120" width="100%" height="112" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="0" y="0" width="280" height="120" rx="4" fill="#fbfaf6" stroke="#d6d0c4"/>' +
+        '<line x1="34" y1="94" x2="250" y2="94" stroke="#333" stroke-width="1.1"/>' +
+        '<line x1="34" y1="18" x2="34" y2="94" stroke="#333" stroke-width="1.1"/>' +
+        '<polygon points="44,86 240,34 240,22 44,74" fill="#cbd5e1" fill-opacity="0.45"/>' +
+        '<line x1="44" y1="80" x2="240" y2="28" stroke="#2563eb" stroke-width="2"/>' +
+        '<circle cx="54" cy="79" r="2.6" fill="#1e3a8a"/><circle cx="72" cy="72" r="2.6" fill="#1e3a8a"/>' +
+        '<circle cx="92" cy="69" r="2.6" fill="#1e3a8a"/><circle cx="114" cy="58" r="2.6" fill="#1e3a8a"/>' +
+        '<circle cx="136" cy="57" r="2.6" fill="#1e3a8a"/><circle cx="158" cy="48" r="2.6" fill="#1e3a8a"/>' +
+        '<circle cx="182" cy="45" r="2.6" fill="#1e3a8a"/><circle cx="204" cy="36" r="2.6" fill="#1e3a8a"/>' +
+        '<circle cx="228" cy="31" r="2.6" fill="#1e3a8a"/>' +
+        '<text x="242" y="84" font-size="8.5" text-anchor="end" fill="#1e3a8a">Linear R² = 0.78 (CV)</text>' +
+        '<text x="140" y="111" font-size="9" text-anchor="middle" fill="#333">Fig.14 Cross-Validated Linear Regression (n=48)</text>' +
+        "</svg>"
+      );
+    }
+    return (
+      '<svg viewBox="0 0 280 120" width="100%" height="112" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect x="0" y="0" width="280" height="120" rx="4" fill="#fbfaf6" stroke="#d6d0c4"/>' +
+      '<line x1="34" y1="94" x2="250" y2="94" stroke="#333" stroke-width="1.1"/>' +
+      '<line x1="34" y1="18" x2="34" y2="94" stroke="#333" stroke-width="1.1"/>' +
+      '<path d="M 42 92 C 52 14, 72 18, 86 76 C 100 102, 118 20, 134 32 C 150 44, 162 96, 178 72 C 194 48, 208 16, 224 44 C 234 62, 240 12, 248 18" fill="none" stroke="#dc2626" stroke-width="2.1"/>' +
+      '<circle cx="58" cy="42" r="3.4" fill="#111"/><circle cx="86" cy="76" r="3.4" fill="#111"/>' +
+      '<circle cx="134" cy="32" r="3.4" fill="#111"/><circle cx="178" cy="72" r="3.4" fill="#111"/>' +
+      '<circle cx="208" cy="30" r="3.4" fill="#111"/><circle cx="232" cy="48" r="3.4" fill="#111"/>' +
+      '<text x="144" y="15" font-size="8.3" font-weight="bold" text-anchor="middle" fill="#991b1b">' +
+      (en ? "Degree-5 Poly Fit on n=6 Dots: R² = 1.0000!" : "6 个散点强拟合 5 次蛇形多项式: R² = 1.0000!") +
+      "</text>" +
+      '<text x="140" y="111" font-size="9" text-anchor="middle" fill="#333">Fig.14 Perfect Nonlinear Dose Prediction</text>' +
+      "</svg>"
+    );
+  }
+
+  function drawInvertedAxis(isInverted, en) {
+    if (!isInverted) {
+      return (
+        '<svg viewBox="0 0 280 120" width="100%" height="112" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="0" y="0" width="280" height="120" rx="4" fill="#fbfaf6" stroke="#d6d0c4"/>' +
+        '<line x1="40" y1="94" x2="248" y2="94" stroke="#333" stroke-width="1.1"/>' +
+        '<line x1="40" y1="18" x2="40" y2="94" stroke="#333" stroke-width="1.1"/>' +
+        '<text x="36" y="94" font-size="7.8" text-anchor="end" fill="#555">0%</text>' +
+        '<text x="36" y="58" font-size="7.8" text-anchor="end" fill="#555">50%</text>' +
+        '<text x="36" y="24" font-size="7.8" text-anchor="end" fill="#555">100%</text>' +
+        '<path d="M 48 88 C 96 86, 126 74, 152 54 C 178 34, 204 26, 240 24" fill="none" stroke="#16a34a" stroke-width="2.2"/>' +
+        '<text x="195" y="64" font-size="8.4" fill="#166534">IC50 = 1.4 μM</text>' +
+        '<text x="140" y="111" font-size="9" text-anchor="middle" fill="#333">Fig.15 Standard Dose-Response Curve (0→100%)</text>' +
+        "</svg>"
+      );
+    }
+    return (
+      '<svg viewBox="0 0 280 120" width="100%" height="112" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect x="0" y="0" width="280" height="120" rx="4" fill="#fbfaf6" stroke="#d6d0c4"/>' +
+      '<line x1="44" y1="94" x2="248" y2="94" stroke="#333" stroke-width="1.1"/>' +
+      '<line x1="44" y1="18" x2="44" y2="94" stroke="#b91c1c" stroke-width="1.5"/>' +
+      '<text x="40" y="24" font-size="8" font-weight="bold" text-anchor="end" fill="#b91c1c">0%</text>' +
+      '<text x="40" y="58" font-size="8" font-weight="bold" text-anchor="end" fill="#b91c1c">50%</text>' +
+      '<text x="40" y="94" font-size="8" font-weight="bold" text-anchor="end" fill="#b91c1c">100%</text>' +
+      '<polyline points="52,84 92,70 132,54 172,38 212,28 242,22" fill="none" stroke="#16a34a" stroke-width="2.4"/>' +
+      '<text x="150" y="15" font-size="8" font-weight="bold" text-anchor="middle" fill="#991b1b">' +
+      (en ? "Upside-Down Y-Axis (100%→0%) Hides Survival Crash!" : "Y轴上下倒标 (100%→0%) 把存活率崩盘画成飙升!") +
+      "</text>" +
+      '<text x="195" y="76" font-size="8.2" fill="#991b1b">' +
+      (en ? "Actual: 90% → 8% ↓" : "实际: 90% 跌到 8% ↓") +
+      "</text>" +
+      '<text x="140" y="111" font-size="9" text-anchor="middle" fill="#333">Fig.15 \"Soaring\" Patient Survival Rate</text>' +
+      "</svg>"
+    );
+  }
+
+  function drawPie3D(isDistorted, en) {
+    if (!isDistorted) {
+      return (
+        '<svg viewBox="0 0 280 120" width="100%" height="112" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="0" y="0" width="280" height="120" rx="4" fill="#fbfaf6" stroke="#d6d0c4"/>' +
+        '<rect x="36" y="32" width="112" height="18" fill="#2563eb" rx="2"/>' +
+        '<rect x="148" y="32" width="60" height="18" fill="#0d9488"/>' +
+        '<rect x="208" y="32" width="36" height="18" fill="#f59e0b" rx="2"/>' +
+        '<rect x="36" y="64" width="64" height="18" fill="#2563eb" rx="2"/>' +
+        '<rect x="100" y="64" width="98" height="18" fill="#0d9488"/>' +
+        '<rect x="198" y="64" width="46" height="18" fill="#f59e0b" rx="2"/>' +
+        '<text x="36" y="27" font-size="8.2" fill="#333">Cohort A (54% / 29% / 17% = 100%)</text>' +
+        '<text x="36" y="59" font-size="8.2" fill="#333">Cohort B (31% / 47% / 22% = 100%)</text>' +
+        '<text x="140" y="109" font-size="9" text-anchor="middle" fill="#333">Fig.16 Normalized Stacked Lineage Proportions</text>' +
+        "</svg>"
+      );
+    }
+    return (
+      '<svg viewBox="0 0 280 120" width="100%" height="112" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect x="0" y="0" width="280" height="120" rx="4" fill="#fbfaf6" stroke="#d6d0c4"/>' +
+      '<ellipse cx="104" cy="48" rx="64" ry="20" fill="#64748b"/>' +
+      '<path d="M 40 48 A 64 20 0 0 1 168 48 L 104 48 Z" fill="#94a3b8"/>' +
+      '<path d="M 44 58 L 44 82 A 66 24 0 0 0 164 82 L 164 58 Z" fill="#991b1b"/>' +
+      '<path d="M 104 54 L 44 58 A 66 24 0 0 0 164 58 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="1"/>' +
+      '<text x="104" y="38" font-size="8" text-anchor="middle" fill="#1e293b">Ctrl: 54%</text>' +
+      '<text x="104" y="75" font-size="9" font-weight="bold" text-anchor="middle" fill="#fff">Ours: 28%</text>' +
+      '<text x="178" y="42" font-size="8.2" font-weight="bold" fill="#991b1b">' +
+      (en ? "3D Perspective" : "3D 透视畸变:") +
+      "</text>" +
+      '<text x="178" y="55" font-size="8" fill="#991b1b">' +
+      (en ? "28% Looks Like" : "28% 挤到前景") +
+      "</text>" +
+      '<text x="178" y="68" font-size="8" fill="#991b1b">' +
+      (en ? "65% Majority!" : "视觉占 65%!") +
+      "</text>" +
+      '<text x="140" y="111" font-size="9" text-anchor="middle" fill="#333">Fig.16 \"Overwhelming\" 3D Exploded Pie</text>' +
+      "</svg>"
+    );
+  }
+
+  function drawMicroscopy(rng, isCloned, en) {
+    if (!isCloned) {
+      var cells = "";
+      for (var i = 0; i < 16; i++) {
+        var cx = 24 + rng() * 230;
+        var cy = 18 + rng() * 68;
+        var rx = 4 + rng() * 4.5;
+        var ry = 3 + rng() * 3.5;
+        cells +=
+          '<ellipse cx="' +
+          cx.toFixed(1) +
+          '" cy="' +
+          cy.toFixed(1) +
+          '" rx="' +
+          rx.toFixed(1) +
+          '" ry="' +
+          ry.toFixed(1) +
+          '" fill="#22c55e" fill-opacity="0.45" stroke="#4ade80" stroke-width="0.8"/>' +
+          '<circle cx="' +
+          (cx + (rng() - 0.5) * 3).toFixed(1) +
+          '" cy="' +
+          (cy + (rng() - 0.5) * 2).toFixed(1) +
+          '" r="1.7" fill="#38bdf8"/>';
+      }
+      return (
+        '<svg viewBox="0 0 280 120" width="100%" height="112" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="0" y="0" width="280" height="120" rx="4" fill="#fbfaf6" stroke="#d6d0c4"/>' +
+        '<rect x="12" y="8" width="256" height="86" rx="3" fill="#090d14"/>' +
+        cells +
+        '<line x1="216" y1="84" x2="256" y2="84" stroke="#fff" stroke-width="2"/>' +
+        '<text x="236" y="79" font-size="8" text-anchor="middle" fill="#fff">20 μm</text>' +
+        '<text x="140" y="110" font-size="9" text-anchor="middle" fill="#333">Fig.17 Confocal Immunofluorescence (DAPI / GFP)</text>' +
+        "</svg>"
+      );
+    }
+    var stamps = "";
+    var xs = [46, 118, 190];
+    var ys = [30, 64];
+    for (var r = 0; r < ys.length; r++) {
+      for (var c = 0; c < xs.length; c++) {
+        var sx = xs[c];
+        var sy = ys[r];
+        stamps +=
+          '<g transform="translate(' +
+          sx +
+          "," +
+          sy +
+          ')">' +
+          '<rect x="-24" y="-13" width="48" height="26" fill="none" stroke="#facc15" stroke-width="0.7" stroke-dasharray="2 2"/>' +
+          '<ellipse cx="-4" cy="0" rx="9" ry="6" fill="#22c55e" fill-opacity="0.75"/>' +
+          '<circle cx="-6" cy="-1" r="2.5" fill="#e879f9"/>' +
+          '<path d="M 7 -6 Q 15 0 8 6" fill="none" stroke="#4ade80" stroke-width="2"/>' +
+          '<circle cx="14" cy="-7" r="1.4" fill="#f87171"/>' +
+          "</g>";
+      }
+    }
+    return (
+      '<svg viewBox="0 0 280 120" width="100%" height="112" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect x="0" y="0" width="280" height="120" rx="4" fill="#fbfaf6" stroke="#d6d0c4"/>' +
+      '<rect x="12" y="8" width="256" height="86" rx="3" fill="#090d14"/>' +
+      stamps +
+      '<line x1="208" y1="84" x2="258" y2="84" stroke="#f87171" stroke-width="2.2"/>' +
+      '<text x="233" y="79" font-size="8.6" font-weight="bold" text-anchor="middle" fill="#fca5a5">100 km (!)</text>' +
+      '<text x="140" y="110" font-size="8.8" text-anchor="middle" fill="#991b1b">' +
+      (en ? "Fig.17 6x Ctrl+V Cloned Cells + 100 km Scale Bar" : "Fig.17 六胞胎 Ctrl+V 荧光细胞 + 100 公里比例尺") +
+      "</text></svg>"
     );
   }
 

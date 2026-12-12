@@ -234,10 +234,19 @@ window.PapersGame = window.PapersGame || {};
     ctx.textAlign = "left";
     ctx.fillText((en ? P.handlePrefix : "审稿官署名：") + nick, pad + 38, pad + 112, 336);
 
+    var tierInfo =
+      window.PapersGame.Engine && window.PapersGame.Engine.getJournalTier
+        ? window.PapersGame.Engine.getJournalTier(state)
+        : { label: state.impactFactor >= 10 ? "Q1" : "SCI" };
     var modeText = en
-      ? (state.mode === "endless" ? P.modeEndless : P.modeCampaign(state.day, DATA.MAX_DAYS)) +
-        P.badgeCount(achCnt, DATA.ACHIEVEMENTS.length)
-      : (state.mode === "endless" ? "无尽街机模式" : "7日主编战役 (Day " + state.day + "/" + DATA.MAX_DAYS + ")") +
+      ? (state.mode === "endless"
+          ? typeof P.modeEndless === "function"
+            ? P.modeEndless(state.endlessIssue || 1, tierInfo.label)
+            : P.modeEndless
+          : P.modeCampaign(state.day, DATA.MAX_DAYS)) + P.badgeCount(achCnt, DATA.ACHIEVEMENTS.length)
+      : (state.mode === "endless"
+          ? "无尽第 " + (state.endlessIssue || 1) + " 期 · " + tierInfo.label
+          : DATA.MAX_DAYS + "日战役 (Day " + state.day + "/" + DATA.MAX_DAYS + ")") +
         " · 勋章 " +
         achCnt +
         "/" +
@@ -456,7 +465,7 @@ window.PapersGame = window.PapersGame || {};
     ctx.textAlign = "right";
     ctx.fillStyle = "#5b636a";
     ctx.font = "600 15px -apple-system, 'PingFang SC', sans-serif";
-    ctx.fillText(en ? P.footerRight : "45大真梗 · 生信与科研人的学术打假模拟器", W - pad - 38, footY + 4);
+    ctx.fillText(en ? P.footerRight : totalMemes + "大真梗 · 生信与科研人的学术打假模拟器", W - pad - 38, footY + 4);
 
     return canvas.toDataURL("image/png");
   }
@@ -465,6 +474,10 @@ window.PapersGame = window.PapersGame || {};
     var unlockedNames = getUnlockedMemeList(state);
     var totalMemes = totalCodexCount();
     var persona = evaluatePersona(state, unlockedNames);
+    var endlessTagEn =
+      state.mode === "endless" ? " · Endless Issue #" + (state.endlessIssue || 1) : "";
+    var endlessTagZh =
+      state.mode === "endless" ? " | 无尽第 " + (state.endlessIssue || 1) + " 期" : "";
     if (state.lang === "en") {
       var top3En = unlockedNames.slice(-3).join(", ") || "01-Mar Excel genes & mirrored volcano plots";
       return (
@@ -474,7 +487,9 @@ window.PapersGame = window.PapersGame || {};
         persona.title +
         "] in 'Papers, Please! (Reviewer #2 Edition)' (" +
         state.bestStreak +
-        " streak, " +
+        " streak" +
+        endlessTagEn +
+        ", " +
         unlockedNames.length +
         "/" +
         totalMemes +
@@ -489,6 +504,7 @@ window.PapersGame = window.PapersGame || {};
       persona.title +
       "】称号（期刊 IF " +
       state.impactFactor.toFixed(1) +
+      endlessTagZh +
       " | 最高 " +
       state.bestStreak +
       " 连击 | 当场抓获 " +

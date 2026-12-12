@@ -40,11 +40,11 @@ Manuscripts arrive in authentic SCI English. The top-bar `UI: EN / 中` toggle o
 
 ## What's Inside the Pile
 
-- **45 real academic & bioinfo bloopers**: Excel turning `MARCH1` into `01-Mar`, feeding `log2(TPM)` into DESeq2, mixing `hg19` and `GRCh38` without liftOver, training a 7B model on `n = 3`, cherry-picking `seed = 8848` out of 10,000 runs, and prostate cancer cohorts missing a Y chromosome.
-- **24 procedural SVG figures**: 12 legitimate plots and 12 crimes against visualization, including pixel-mirrored volcano plots, Tuesday-vs-Friday blackout UMAPs, negative error bars (`n = 1.5` mice), upward-crossing Kaplan-Meier curves, 8-clone Western blots, and Ward-ID leakage `AUROC = 1.0000` ROC curves.
-- **7-day campaign & endless mode**: 10 badges, 6 desk upgrades (from an espresso machine to a Tenure Shield), and 8 furious author Rebuttal appeals where you get to deliver the final clapback.
-- **Moral dilemmas & 5 endings**: 7 recurring visitors across Days 1 to 7, including a tabby cat co-author, a desperate Year-7 PhD clinging to `p = 0.058`, a paper-mill bribe, and your former PI who stole your first authorship.
-- **Reviewer #2 Verdict Card**: Exports a shareable PNG summary card via Canvas so you can brag about your rejection rate.
+- **65 real academic & bioinfo bloopers**: Spreadsheet software turning `MARCH1` into `01-Mar`, parsing missing `NA` as elemental Sodium (`Na`), calling 88% mitochondrial dead cells "hyper-energetic stem cells", feeding `log2(TPM)` into DESeq2, mixing `hg19` and `GRCh38` without liftOver, forgetting to swap the rival journal's name, empty "Coming soon after acceptance" repos, and citing hallucinated 2028 DOIs.
+- **36 procedural SVG figures**: 18 legitimate plots and 18 visualization crimes—including pixel-mirrored volcano plots, 99.1%–99.3% truncated Y-axis Everest bars, dual-Y-axis gene-vs-microwave correlations, 6-dot degree-5 polynomial wiggle curves (`R² = 1.0000`), upside-down survival axes, 3D tilted pies, and Ctrl+V confocal cells with a `100 km` scale bar.
+- **R1 Resubmissions & Cross-Section Contradictions**: Starting in Week 2 (and Endless Mode), verify whether `[R1 REV]` authors actually fixed their flaws or just swapped fonts and shrank white text to `0.5pt`—and catch Franken-papers where Abstract boasts 250,000 cells while Methods quietly admits `n = 11` survived sorting.
+- **10-day campaign & Endless Seasonal Mode**: 10 recurring story visitors across Days 1–10, 18 badges, 9 permanent desk upgrades, and 18 furious author Rebuttal appeals. Beat Day 10 to carry your cash & gear straight into **Endless Seasonal Mode**—featuring 6-paper Editorial Issues, 6 rotating crisis modifiers (*Grant Deadline Rush*, *R1 Tsunami*, *Q1 Audit*, *AI Slop Tsunami*...), Journal Tier promotions (Watchlist → Q4 → Q1 → CNS Legend), repeatable mid-issue supplies, endless crisis encounters, and persistent personal bests.
+- **Reviewer #2 Verdict Card**: Exports a shareable HD PNG summary card via Canvas (with iOS Safari native Save Image support) so you can brag about your rejection rate.
 
 ## Run Locally
 

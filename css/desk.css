@@ -885,6 +885,94 @@ body {
   color: #7c3aed;
 }
 
+.ai-inject-warn {
+  margin-top: 6px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: #fee2e2;
+  border: 1px solid #f87171;
+  color: #991b1b;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* R1 返修透视镜 & 统计外援顾问提示盒 */
+.r1-lens-box {
+  margin-top: 5px;
+  padding: 6px 8px;
+  border-radius: 5px;
+  background: #ecfeff;
+  border: 1.5px solid #22d3ee;
+  color: #155e75;
+  font-size: 11.2px;
+  line-height: 1.38;
+  font-weight: 600;
+}
+
+.consultant-box {
+  margin-top: 5px;
+  padding: 7px 9px;
+  border-radius: 6px;
+  background: #f0fdf4;
+  border: 1.5px solid #22c55e;
+  color: #14532d;
+  font-size: 11.4px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.consultant-box.is-reject {
+  background: #fef2f2;
+  border-color: #ef4444;
+  color: #991b1b;
+}
+
+.ms-badge-r1 {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 0.5px 5px;
+  border-radius: 4px;
+  background: #fef3c7;
+  border: 1px solid #d97706;
+  color: #92400e;
+  font-size: 9.5px;
+  font-weight: 800;
+  vertical-align: middle;
+}
+
+.ms-badge-cross {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 0.5px 5px;
+  border-radius: 4px;
+  background: #fee2e2;
+  border: 1px solid #dc2626;
+  color: #991b1b;
+  font-size: 9.5px;
+  font-weight: 800;
+  vertical-align: middle;
+}
+
+.shop-section-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: #38bdf8;
+  margin: 4px 0 2px;
+  letter-spacing: 0.2px;
+}
+
+.tier-pill {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  background: #1f2937;
+  border: 1px solid currentColor;
+}
+
 /* 手机竖屏防溢出适配（<= 480px 时顶部状态栏紧缩，工具栏自动分成舒适双排） */
 @media (max-width: 480px) {
   .top-hud {
