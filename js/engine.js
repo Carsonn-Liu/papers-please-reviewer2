@@ -1670,6 +1670,16 @@ window.PapersGame = window.PapersGame || {};
     if (codexCnt >= 35) grant("codex_35");
     if (codexCnt >= 55) grant("codex_55");
     if (codexCnt >= 70) grant("codex_70");
+    if (codexCnt >= 85) grant("codex_85");
+    if (
+      state.unlockedCodex &&
+      (state.unlockedCodex.pixel_bat_sting ||
+        state.unlockedCodex.cited_fake_sting_ref9 ||
+        state.unlockedCodex.space_opera_organelle ||
+        state.unlockedCodex.canine_editorial_board)
+    ) {
+      grant("sting_buster");
+    }
     if ((state.r1FakeCaught || 0) >= 3) grant("r1_hunter");
     if ((state.r1GoodPassed || 0) >= 1) grant("r1_fair_judge");
     if ((state.crossCaught || 0) >= 3) grant("cross_detective");
@@ -2276,7 +2286,7 @@ window.PapersGame = window.PapersGame || {};
       legend_editor: {
         title: "👑 真结局：大义灭亲·改革派传奇铁面主编！",
         body:
-          "14 天两周高强度审稿圆满收官！你二杀学阀、识破引用黑帮与 80 种学术奇观，甚至在终局当场桌拒了自家主编的匿名水文，被全体编委推举为清流新主编！本刊影响因子飙升至 IF " +
+          "14 天两周高强度审稿圆满收官！你二杀学阀、识破引用黑帮与 90 种学术奇观，甚至在终局当场桌拒了自家主编的匿名水文，被全体编委推举为清流新主编！本刊影响因子飙升至 IF " +
           state.impactFactor.toFixed(1) +
           "，现可携带全部存款与装备无缝进入【真·程序化无尽模式】！"
       },

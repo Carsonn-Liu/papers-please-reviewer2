@@ -107,6 +107,14 @@ window.PapersGame = window.PapersGame || {};
         return drawScatter2Pts(true, en);
       case "scatter_ok":
         return drawScatter2Pts(false, en);
+      case "bar_capital_t_bad":
+        return drawCapitalTBar(true, en);
+      case "bar_capital_t_ok":
+        return drawCapitalTBar(false, en);
+      case "micro_watermark_bad":
+        return drawWatermarkMicroscopy(rng, true, en);
+      case "micro_watermark_ok":
+        return drawWatermarkMicroscopy(rng, false, en);
       case "roc_ok":
       default:
         return drawRoc(false, en);
@@ -1101,6 +1109,185 @@ window.PapersGame = window.PapersGame || {};
       "</text>" +
       '<text x="238" y="84" font-size="8.4" font-weight="bold" text-anchor="end" fill="#b91c1c">R² = 1.0000 (p = NaN)</text>' +
       '<text x="140" y="111" font-size="9" text-anchor="middle" fill="#333">Fig.20 Nobel-Tier Perfect Linear Law (n = 2)</text>' +
+      "</svg>"
+    );
+  }
+
+  /* 21. 柱状图手打大写字母 T 假装误差棒 vs 正常 ±SD 柱状图 */
+  function drawCapitalTBar(isBad, en) {
+    var bars = [
+      { label: "Ctrl", h: 24, col: "#64748b", sd: 6 },
+      { label: "Low", h: 36, col: "#3b82f6", sd: 7 },
+      { label: "Med", h: 48, col: "#f59e0b", sd: 8 },
+      { label: "High", h: 58, col: "#dc2626", sd: 9 }
+    ];
+    var parts = "";
+    for (var i = 0; i < bars.length; i++) {
+      var b = bars[i];
+      var bx = 54 + i * 50;
+      var by = 88 - b.h;
+      parts +=
+        '<rect x="' +
+        bx +
+        '" y="' +
+        by +
+        '" width="28" height="' +
+        b.h +
+        '" fill="' +
+        b.col +
+        '" opacity="0.86" rx="1"/>';
+      parts +=
+        '<text x="' +
+        (bx + 14) +
+        '" y="98" font-size="7.5" text-anchor="middle" fill="#444">' +
+        b.label +
+        "</text>";
+      if (isBad) {
+        var tilt = i === 1 ? -5 : i === 2 ? 4 : i === 3 ? -3 : 0;
+        var floatGap = i === 2 ? -3 : -1;
+        parts +=
+          '<text x="' +
+          (bx + 14) +
+          '" y="' +
+          (by + floatGap) +
+          '" font-size="18" font-weight="bold" font-family="Georgia, Times New Roman, serif" text-anchor="middle" fill="#111" transform="rotate(' +
+          tilt +
+          " " +
+          (bx + 14) +
+          " " +
+          (by + floatGap) +
+          ')">T</text>';
+      } else {
+        var cx = bx + 14;
+        parts +=
+          '<line x1="' +
+          cx +
+          '" y1="' +
+          (by - b.sd) +
+          '" x2="' +
+          cx +
+          '" y2="' +
+          (by + b.sd) +
+          '" stroke="#111" stroke-width="1.3"/>' +
+          '<line x1="' +
+          (cx - 5) +
+          '" y1="' +
+          (by - b.sd) +
+          '" x2="' +
+          (cx + 5) +
+          '" y2="' +
+          (by - b.sd) +
+          '" stroke="#111" stroke-width="1.3"/>' +
+          '<line x1="' +
+          (cx - 5) +
+          '" y1="' +
+          (by + b.sd) +
+          '" x2="' +
+          (cx + 5) +
+          '" y2="' +
+          (by + b.sd) +
+          '" stroke="#111" stroke-width="1.3"/>';
+        parts +=
+          '<circle cx="' + (cx - 4) + '" cy="' + (by - 2) + '" r="1.7" fill="#fff" stroke="#111" stroke-width="0.9"/>' +
+          '<circle cx="' + (cx + 4) + '" cy="' + (by + 3) + '" r="1.7" fill="#fff" stroke="#111" stroke-width="0.9"/>' +
+          '<circle cx="' + (cx + 1) + '" cy="' + (by - 4) + '" r="1.7" fill="#fff" stroke="#111" stroke-width="0.9"/>';
+      }
+    }
+    var banner = isBad
+      ? '<rect x="38" y="4" width="218" height="14" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="0.8"/>' +
+        '<text x="147" y="13.5" font-size="7.6" font-weight="bold" text-anchor="middle" fill="#b91c1c">' +
+        (en ? 'Typed serif capital letter "T" pasted as error bars!' : "直接手打加粗衬线大写字母 T 假装误差棒?!") +
+        "</text>"
+      : '<text x="254" y="14" font-size="7.5" text-anchor="end" fill="#15803d">Mean ± SD (n = 8 / arm)</text>';
+    var cap = isBad
+      ? en
+        ? 'Fig.21 Biomarker Expression (Typed "T" Error Bars)'
+        : 'Fig.21 标志物表达柱状图（手打字母 "T" 误差棒）'
+      : "Fig.21 Biomarker Expression (Mean ± SD, n = 8)";
+    return (
+      '<svg class="svg-plot" viewBox="0 0 280 118" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect width="280" height="118" fill="#fdfcf9"/>' +
+      '<line x1="36" y1="18" x2="36" y2="88" stroke="#333" stroke-width="1.3"/>' +
+      '<line x1="36" y1="88" x2="258" y2="88" stroke="#333" stroke-width="1.3"/>' +
+      '<text x="32" y="25" font-size="7" text-anchor="end" fill="#555">100</text>' +
+      '<text x="32" y="57" font-size="7" text-anchor="end" fill="#555">50</text>' +
+      '<text x="32" y="89" font-size="7" text-anchor="end" fill="#555">0</text>' +
+      parts +
+      banner +
+      '<text x="140" y="112" font-size="8.8" text-anchor="middle" fill="#333">' +
+      cap +
+      "</text>" +
+      "</svg>"
+    );
+  }
+
+  /* 22. 带付费图库半透明水印的病理切片 vs 正常标定 H&E 切片 */
+  function drawWatermarkMicroscopy(rng, isBad, en) {
+    var cells = "";
+    for (var i = 0; i < 34; i++) {
+      var cx = 34 + rng() * 212;
+      var cy = 18 + rng() * 68;
+      var rx = 5 + rng() * 6;
+      var ry = 4 + rng() * 4;
+      cells +=
+        '<ellipse cx="' +
+        cx.toFixed(1) +
+        '" cy="' +
+        cy.toFixed(1) +
+        '" rx="' +
+        rx.toFixed(1) +
+        '" ry="' +
+        ry.toFixed(1) +
+        '" fill="#f4b6c2" opacity="0.65" stroke="#d9899e" stroke-width="0.6"/>' +
+        '<circle cx="' +
+        (cx + (rng() - 0.5) * 2.5).toFixed(1) +
+        '" cy="' +
+        (cy + (rng() - 0.5) * 2).toFixed(1) +
+        '" r="' +
+        (1.6 + rng() * 1.4).toFixed(1) +
+        '" fill="#5b21b6" opacity="0.82"/>';
+    }
+    var overlay = "";
+    if (isBad) {
+      overlay =
+        '<g opacity="0.52">' +
+        '<line x1="26" y1="10" x2="254" y2="92" stroke="#111" stroke-width="0.9" stroke-dasharray="4,3"/>' +
+        '<line x1="254" y1="10" x2="26" y2="92" stroke="#111" stroke-width="0.9" stroke-dasharray="4,3"/>' +
+        '<line x1="140" y1="10" x2="254" y2="52" stroke="#111" stroke-width="0.7" stroke-dasharray="3,3"/>' +
+        '<line x1="26" y1="52" x2="140" y2="92" stroke="#111" stroke-width="0.7" stroke-dasharray="3,3"/>' +
+        "</g>" +
+        '<g transform="rotate(-16 140 52)" opacity="0.78">' +
+        '<text x="140" y="34" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1e293b" letter-spacing="1.2">STOCK PHOTO · PREVIEW</text>' +
+        '<text x="140" y="56" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#b91c1c" letter-spacing="1.4">© WATERMARK · PAY TO REMOVE</text>' +
+        '<text x="140" y="76" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1e293b" letter-spacing="1.2">SAMPLE IMAGE #88412</text>' +
+        "</g>" +
+        '<rect x="190" y="14" width="60" height="13" rx="2" fill="#fef08a" stroke="#b45309" stroke-width="0.8"/>' +
+        '<text x="220" y="23" font-size="7.3" font-weight="bold" text-anchor="middle" fill="#92400e">$29 LICENSE</text>';
+    } else {
+      overlay =
+        '<rect x="184" y="76" width="64" height="12" rx="1.5" fill="rgba(255,255,255,0.88)" stroke="#475569" stroke-width="0.6"/>' +
+        '<line x1="190" y1="83.5" x2="214" y2="83.5" stroke="#111" stroke-width="1.8"/>' +
+        '<text x="218" y="85" font-size="7.2" font-weight="bold" fill="#111">50 μm</text>' +
+        '<rect x="30" y="14" width="68" height="12" rx="1.5" fill="rgba(255,255,255,0.86)"/>' +
+        '<text x="34" y="22.5" font-size="7" fill="#334155">H&amp;E · 40× Raw TIFF</text>';
+    }
+    var cap = isBad
+      ? en
+        ? "Fig.22 Patient Tumor H&E Biopsy (Stock Watermark!)"
+        : "Fig.22 患者肿瘤 H&E 病理切片（付费图库水印未去？！）"
+      : "Fig.22 Patient Tumor H&E Biopsy (40×, Scale = 50 μm)";
+    return (
+      '<svg class="svg-plot" viewBox="0 0 280 118" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect width="280" height="118" fill="#fdfcf9"/>' +
+      '<defs><clipPath id="heSlideClip"><rect x="26" y="10" width="228" height="82" rx="3"/></clipPath></defs>' +
+      '<rect x="26" y="10" width="228" height="82" rx="3" fill="#fce7f3" stroke="#64748b" stroke-width="1.2"/>' +
+      '<g clip-path="url(#heSlideClip)">' +
+      cells +
+      overlay +
+      "</g>" +
+      '<text x="140" y="110" font-size="8.8" text-anchor="middle" fill="#333">' +
+      cap +
+      "</text>" +
       "</svg>"
     );
   }
