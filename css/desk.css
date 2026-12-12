@@ -34,7 +34,21 @@ body {
   overflow: hidden;
 }
 
+.hud-left-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.desk-brand-title,
+.inspector-section-label,
+.kbd-hint {
+  display: none;
+}
+
 .app-shell {
+  width: 100%;
   max-width: 560px;
   height: 100vh;
   height: 100dvh;
@@ -1140,5 +1154,335 @@ body {
   }
   #block-figure svg {
     max-height: 122px;
+  }
+}
+
+/* ==========================================================================
+   平板 / 半屏窗口适配（600px – 899px）：更宽更舒展的单列审稿台
+   ========================================================================== */
+@media (min-width: 600px) and (max-width: 899px) {
+  .app-shell {
+    max-width: 680px;
+  }
+  .paper-title {
+    font-size: 15.5px;
+  }
+  .block-text {
+    font-size: 12.8px;
+  }
+  #block-figure svg {
+    max-height: 162px;
+  }
+  .modal-card {
+    max-width: 560px;
+  }
+}
+
+/* ==========================================================================
+   桌面端 / 笔记本宽屏适配（>= 900px）：真正的 Papers, Please 左右双栏审稿台
+   左栏：宽敞高清 SCI 论文稿纸 | 右栏：红线公告 + 2x2 大工具盘 + 2x2 档案 + 双大印章
+   ========================================================================== */
+@media (min-width: 900px) {
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    background:
+      radial-gradient(circle at 22% 18%, #27313d 0%, transparent 55%),
+      radial-gradient(circle at 82% 85%, #1f2630 0%, transparent 50%),
+      #0e1115;
+  }
+
+  .app-shell {
+    max-width: 1180px;
+    width: 100%;
+    height: min(94dvh, 860px);
+    margin: 0;
+    border: 1px solid #303944;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(330px, 390px);
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas:
+      "hud    hud"
+      "paper  rules"
+      "paper  tools"
+      "paper  stamps";
+  }
+
+  .top-hud {
+    grid-area: hud;
+    padding: 11px 18px;
+    border-bottom: 1px solid #2b343e;
+  }
+
+  .desk-brand-title {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    color: #f8fafc;
+    padding-right: 10px;
+    border-right: 1px solid #334155;
+  }
+
+  .day-badge {
+    font-size: 13.5px;
+    padding: 6px 12px;
+    min-height: 36px;
+  }
+
+  .stats-pills {
+    gap: 10px;
+    font-size: 14px;
+  }
+
+  .stat-item {
+    padding: 6px 12px;
+    min-height: 36px;
+    gap: 6px;
+  }
+
+  .top-hud .btn-hud {
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+
+  .ui-ico {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* 左栏：全高度稿件台 */
+  .desk-stage {
+    grid-area: paper;
+    padding: 16px 20px;
+    background:
+      linear-gradient(180deg, rgba(16, 20, 25, 0.45) 0%, rgba(16, 20, 25, 0.15) 100%),
+      var(--desk-bg);
+    align-items: center;
+  }
+
+  .manuscript-paper {
+    width: 100%;
+    max-width: 720px;
+    padding: 16px 20px;
+    gap: 9px;
+    border-radius: 8px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+  }
+
+  .paper-top-meta {
+    font-size: 11.5px;
+    padding-bottom: 6px;
+  }
+
+  .paper-title {
+    font-size: 17px;
+    line-height: 1.32;
+  }
+
+  .paper-authors {
+    font-size: 12.5px;
+  }
+
+  .inspect-block {
+    padding: 8px 11px;
+  }
+
+  .block-tag {
+    font-size: 10.8px;
+  }
+
+  .block-text {
+    font-size: 13.6px;
+    line-height: 1.48;
+  }
+
+  #block-figure {
+    padding: 6px 10px !important;
+  }
+
+  #block-figure svg {
+    max-height: 205px;
+  }
+
+  .sticky-note,
+  .ai-review-box,
+  .r1-lens-box,
+  .consultant-box {
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  /* 右栏顶部：完整多行可阅读红线公告（不再被省略号截断！） */
+  .rule-strip {
+    grid-area: rules;
+    border-left: 1px solid #2b343e;
+    border-bottom: 1px solid #263038;
+    background: #12171d;
+    padding: 12px 16px;
+    font-size: 12.8px;
+    line-height: 1.5;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  /* 右栏中段：2x2 核查工具盘 + 2x2 编辑部抽屉 */
+  .inspector-toolbar {
+    grid-area: tools;
+    border-left: 1px solid #2b343e;
+    border-bottom: 1px solid #263038;
+    background: #141a20;
+    padding: 14px 16px;
+    gap: 10px;
+  }
+
+  .inspector-section-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10.8px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #94a3b8;
+    text-transform: uppercase;
+  }
+
+  .inspector-tools-label { order: 1; }
+  .tool-switches {
+    order: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .inspector-nav-label {
+    order: 3;
+    margin-top: 6px;
+  }
+
+  .inspector-toolbar .hud-btns {
+    order: 4;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .btn-tool {
+    min-height: 46px;
+    font-size: 13.5px;
+    padding: 10px 10px;
+    border-radius: 9px;
+    gap: 6px;
+  }
+
+  .inspector-toolbar .btn-hud {
+    min-height: 42px;
+    font-size: 13px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    gap: 6px;
+  }
+
+  /* 右栏底部：大号实体双印章 + 快捷键提示 */
+  .stamp-dock {
+    grid-area: stamps;
+    border-left: 1px solid #2b343e;
+    border-top: none;
+    background: #101419;
+    padding: 14px 16px 16px;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  .evidence-hint {
+    font-size: 12.2px;
+    line-height: 1.45;
+    padding: 8px 10px;
+    background: #182028;
+    border: 1px solid #2a3440;
+    border-radius: 7px;
+  }
+
+  .evidence-hint.locked {
+    background: rgba(185, 28, 28, 0.16);
+    border-color: rgba(239, 68, 68, 0.55);
+  }
+
+  .stamp-buttons {
+    gap: 12px;
+  }
+
+  .btn-stamp {
+    min-height: 78px;
+    padding: 14px 10px;
+    font-size: 16px;
+    border-radius: 10px;
+    gap: 4px;
+  }
+
+  .stamp-sub {
+    font-size: 11.5px;
+  }
+
+  .kbd-hint {
+    display: block;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: #64748b;
+    line-height: 1.4;
+    padding-top: 2px;
+  }
+
+  /* 桌面端宽弹窗 + 双列图鉴/商店网格 */
+  .modal-card {
+    max-width: 680px;
+    padding: 20px 22px;
+    gap: 12px;
+  }
+
+  .modal-title {
+    font-size: 17px;
+  }
+
+  .codex-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+/* 桌面端较矮窗口（例如 1280×720 笔记本）：铺满高度并略微紧凑 */
+@media (min-width: 900px) and (max-height: 760px) {
+  body {
+    padding: 6px;
+  }
+  .app-shell {
+    height: calc(100dvh - 12px);
+  }
+  .desk-stage {
+    padding: 10px 14px;
+  }
+  .manuscript-paper {
+    padding: 11px 15px;
+    gap: 6px;
+  }
+  #block-figure svg {
+    max-height: 158px;
+  }
+  .btn-tool {
+    min-height: 40px;
+  }
+  .inspector-toolbar .btn-hud {
+    min-height: 36px;
+  }
+  .btn-stamp {
+    min-height: 64px;
+    padding: 10px 8px;
   }
 }

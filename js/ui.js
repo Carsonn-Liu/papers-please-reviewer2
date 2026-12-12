@@ -222,6 +222,17 @@ window.PapersGame = window.PapersGame || {};
     $("lbl-reject-sub").textContent = en ? U.btnRejectSub : "打回违规 / 水文";
     $("lbl-accept-main").textContent = en ? U.btnAcceptMain : "放行 PASS";
     $("lbl-accept-sub").textContent = en ? U.btnAcceptSub : "送审合规好文章";
+
+    var toolsLbl = $("lbl-desk-tools");
+    if (toolsLbl) toolsLbl.textContent = en ? "DESK INSPECTION TOOLS" : "桌面审稿核查工具";
+    var navLbl = $("lbl-desk-nav");
+    if (navLbl) navLbl.textContent = en ? "EDITORIAL ARCHIVE & SHOP" : "编辑部档案与商店";
+    var kbdEl = $("kbd-hint");
+    if (kbdEl) {
+      kbdEl.textContent = en
+        ? "Keys: 1–5 Flag · T Translate · H Reveal · V Verify · I AI · R Reject · P Pass"
+        : "快捷键：1–5 圈证据 · T 翻译 · H 查隐字 · V 验链接 · I AI审 · R 桌拒 · P 放行";
+    }
   }
 
   function renderPaper() {
@@ -1462,6 +1473,73 @@ window.PapersGame = window.PapersGame || {};
     });
     $("btn-stamp-accept").addEventListener("click", function () {
       triggerStampWithAnim("accept");
+    });
+
+    // 桌面端键盘快捷键支持（输入框聚焦时自动禁用）
+    document.addEventListener("keydown", function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      var tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (stampAnimTimer) return;
+
+      var k = (e.key || "").toLowerCase();
+      var code = e.code || "";
+      if ((k === "escape" || code === "Escape") && activeDrawer && activeDrawer !== "guide") {
+        activeDrawer = null;
+        renderModals();
+        return;
+      }
+      if ((k === "enter" || k === " " || code === "Enter" || code === "Space") && !activeDrawer) {
+        if (state.lastResult || state.rebuttalResult) {
+          e.preventDefault();
+          Engine.advanceNext(state);
+          renderAll();
+          return;
+        }
+        if (state.daySummary) {
+          e.preventDefault();
+          Engine.startNextDayFromSummary(state);
+          renderAll();
+          return;
+        }
+        if (state.issueSummary) {
+          e.preventDefault();
+          Engine.startNextIssueFromSummary(state);
+          renderAll();
+          return;
+        }
+      }
+      if (activeDrawer || Engine.isDeskBlocked(state)) return;
+
+      var numMap = {
+        "1": "abstract",
+        "2": "methods",
+        "3": "figure",
+        "4": "stats",
+        "5": "code",
+        Digit1: "abstract",
+        Digit2: "methods",
+        Digit3: "figure",
+        Digit4: "stats",
+        Digit5: "code"
+      };
+      var fieldHit = numMap[k] || numMap[code];
+      if (fieldHit) {
+        Engine.toggleFlagField(state, fieldHit);
+        renderAll();
+      } else if (k === "r" || code === "KeyR") {
+        triggerStampWithAnim("reject");
+      } else if (k === "p" || k === "a" || code === "KeyP" || code === "KeyA") {
+        triggerStampWithAnim("accept");
+      } else if (k === "t" || code === "KeyT") {
+        $("btn-trans-ms").click();
+      } else if (k === "h" || code === "KeyH") {
+        $("btn-ctrl-a").click();
+      } else if (k === "v" || code === "KeyV") {
+        $("btn-ping-link").click();
+      } else if (k === "i" || code === "KeyI") {
+        $("btn-ai-review").click();
+      }
     });
 
     $("overlay-modal").addEventListener("keydown", function (e) {
