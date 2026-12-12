@@ -3,7 +3,7 @@
    English Localization & Bioinformatics Roast Pack (js/i18n_en.js)
    --------------------------------------------------------------------------
    Provides 100% native English UI, Reviewer #2 roasts, Rebuttal duels,
-   Story encounters, 90-Meme Codex, Shop items, Achievements, and Poster copy.
+   Story encounters, 100-Meme Codex, Shop items, Achievements, and Poster copy.
    ========================================================================== */
 
 window.PapersGame = window.PapersGame || {};
@@ -300,17 +300,17 @@ window.PapersGame.I18N_EN = {
     },
     {
       day: 14,
-      shortTip: "Day 14 Grand Finale: All 90 dark-humor traps active + Editor-in-Chief succession showdown!",
+      shortTip: "Day 14 Grand Finale: All 100 dark-humor traps active + Editor-in-Chief succession showdown!",
       ruleTitle: "Day 14 Grand Finale: The Editor-in-Chief Succession",
-      detail: "All 90 academic & bioinfo bloopers, 46 plots, R1 revisions, and cross-checks active! Face the ultimate anonymous submission to unlock 6 endings and carry your cash & gear straight into true procedural Endless Mode!"
+      detail: "All 100 academic & bioinfo bloopers, 50 plots, R1 revisions, and cross-checks active! Face the ultimate anonymous submission to unlock 6 endings and carry your cash & gear straight into true procedural Endless Mode!"
     }
   ],
 
   ENDLESS_MODIFIERS: {
     normal_flow: {
       badge: "Open Call",
-      shortTip: "Issue Modifier [Open Call]: Balanced mix of all 90 bloopers, R1 revisions & cross-checks!",
-      detail: "Standard editorial issue: all 90 academic traps, R1 resubmissions, and cross-section contradictions in rotation. Zero mistakes = +$30 & +0.6 IF Perfect Issue Bonus!"
+      shortTip: "Issue Modifier [Open Call]: Balanced mix of all 100 bloopers, R1 revisions & cross-checks!",
+      detail: "Standard editorial issue: all 100 academic traps, R1 resubmissions, and cross-section contradictions in rotation. Zero mistakes = +$30 & +0.6 IF Perfect Issue Bonus!"
     },
     grant_deadline: {
       badge: "Grant Rush",
@@ -449,7 +449,9 @@ window.PapersGame.I18N_EN = {
     codex_55: { name: "Retraction Watch Legend", desc: "Unlock 55+ real-world academic & bioinformatics memes in the Codex" },
     codex_70: { name: "Peer-Review Grandmaster", desc: "Unlock 70+ real-world academic & bioinformatics memes in the Codex" },
     sting_buster: { name: "Sting Hoax Terminator", desc: "Catch and desk-reject a classic academic sting hoax (Pixel-Bat outbreak, Space-Opera organelles, or citing Ref #9 hoax)" },
-    codex_85: { name: "Living Encyclopedia of Chaos", desc: "Unlock 85+ real-world academic & bioinformatics memes in the Codex" }
+    codex_85: { name: "Living Encyclopedia of Chaos", desc: "Unlock 85+ real-world academic & bioinformatics memes in the Codex" },
+    bioinfo_surgeon: { name: "Bioinfo Forensics Surgeon", desc: "Catch a classic pipeline crime (independently sorted columns, transposed matrix, 0-based shift, or Human-Banana phylogeny)" },
+    codex_95: { name: "Centennial Hall of Fame", desc: "Unlock 95+ / 100 real-world academic & bioinformatics memes in the Codex" }
   },
 
   REBUTTAL_DUELS: {
@@ -824,6 +826,70 @@ window.PapersGame.I18N_EN = {
           feedback: "Three days later the sting blogger named-and-shamed your journal alongside three predatory mills!"
         }
       ]
+    },
+    reb_sneaked_xml_refs: {
+      authorTag: "Author Injecting 214 Invisible 'Sneaked References' Into XML",
+      excuse: "\"Misunderstanding, Editor! Sure, the PDF only displays 18 citations—those 214 extra references inside the XML metadata file are 'spiritual inspiration citations'! Nobody reads XML anyway, so why not help our friends' H-indices?!\"",
+      options: [
+        {
+          text: "\"18 PDF references vs. 232 XML metadata references is textbook 'Sneaked References' citation fraud! Reported to ethics board—Desk Reject!\"",
+          correct: true,
+          feedback: "Precision strike against underground citation brokers! Indexing auditors sent a thank-you note!"
+        },
+        {
+          text: "\"If they don't take up extra pages in the PDF, no harm done—PASS.\"",
+          correct: false,
+          feedback: "Three months later metadata sleuths exposed all 214 invisible references and threatened to delist your journal!"
+        }
+      ]
+    },
+    reb_author_slot_swap: {
+      authorTag: "'New' Corresponding Author After a 100% Authorship Swap",
+      excuse: "\"What a coincidence! All 5 original Round-0 authors simultaneously quit science to open artisan coffee shops, so they generously donated all 5 authorship slots to us 5 unrelated strangers across 5 continents—zero money changed hands!\"",
+      options: [
+        {
+          text: "\"All 5 original authors magically vanished right before proof stage and got replaced by 5 strangers? Textbook authorship-for-sale broker—Rejected!\"",
+          correct: true,
+          feedback: "Paper-mill broker busted! Every original R0 author confirmed they had never heard of the 5 buyers!"
+        },
+        {
+          text: "\"Career pivots happen! Approved the 100% authorship replacement.\"",
+          correct: false,
+          feedback: "Authorship brokers advertised your journal as 'Guaranteed full author-swap friendly!'—total PR meltdown!"
+        }
+      ]
+    },
+    reb_sorted_columns: {
+      authorTag: "Neat-Freak Author Who Sorted X and Y Columns Separately",
+      excuse: "\"I just like tidy spreadsheets! Sorting the 'Age' column ascending and then sorting the 'Biomarker' column ascending separately made the table look clean—and boosted r from 0.08 to 0.998! Tidiness reveals hidden biology!\"",
+      options: [
+        {
+          text: "\"Sorting columns independently destroys every patient's row pairing! Any two random lists sorted separately give r ≈ 0.99—restore patient IDs and stay rejected!\"",
+          correct: true,
+          feedback: "Textbook statistical fatality! Once patient IDs were re-matched, the scatter reverted to pure noise (r = 0.08, p = 0.71)!"
+        },
+        {
+          text: "\"Clean, tidy columns and r = 0.998 look gorgeous on Figure 1—PASS!\"",
+          correct: false,
+          feedback: "Biostatistics professors used your paper as Question #1 on their final exam—students laughed for 20 minutes!"
+        }
+      ]
+    },
+    reb_banana_phylo: {
+      authorTag: "Author Clustering Human & Banana as Sister Clade Without MSA",
+      excuse: "\"Everyone knows humans share 60% of their DNA with bananas! Multiple sequence alignment was too slow, so we built our tree from raw file-byte order—Bootstrap is 99% for Human + Banana! Who cares where Chimpanzee landed?!\"",
+      options: [
+        {
+          text: "\"You skipped MSA, grouped Human with Banana at 99%, paired Mouse with E. coli, and kicked Chimpanzee into the outgroup! Run MAFFT first—Desk Reject!\"",
+          correct: true,
+          feedback: "Darwin himself gave a standing ovation! After real alignment, Chimpanzee tearfully rejoined Human!"
+        },
+        {
+          text: "\"99% Bootstrap doesn't lie—maybe we really ARE sister taxa to bananas! PASS!\"",
+          correct: false,
+          feedback: "Evolutionary biologists mailed crates of bananas to your editorial office in protest!"
+        }
+      ]
     }
   },
 
@@ -917,7 +983,17 @@ window.PapersGame.I18N_EN = {
     ai_refusal_left_in_text: { name: "Pasted AI Refusal & Cutoff Disclaimer", origin: "Prompted an LLM to fabricate survival tables, got refused, and pasted 'I apologize, as a language model I cannot fabricate data...' straight into Methods." },
     chocolate_18_endpoint_phack: { name: "18-Endpoint Dark Chocolate Diet Sting", origin: "Tribute to the 2015 diet-science sting: testing 18 unadjusted outcomes in 15 people to guarantee p = 0.042 headlines claiming chocolate melts fat." },
     canine_editorial_board: { name: "Pet Golden Retriever Peer Reviewer", origin: "Real sting classic: registering a bespectacled pet dog as 'Prof. Barkington Woof' and getting invited onto sketchy editorial boards." },
-    lorem_ipsum_template_leftover: { name: "Lorem Ipsum Template Left in Print", origin: "Published blooper where unmodified Latin placeholder text 'Lorem ipsum dolor sit amet' and '[INSERT GENE HERE]' survived straight to print." }
+    lorem_ipsum_template_leftover: { name: "Lorem Ipsum Template Left in Print", origin: "Published blooper where unmodified Latin placeholder text 'Lorem ipsum dolor sit amet' and '[INSERT GENE HERE]' survived straight to print." },
+    sneaked_xml_refs: { name: "214 Invisible 'Sneaked References' in XML", origin: "Major 2024–2025 citation-fraud scandal: PDF shows 18 references while submitted XML metadata silently injects 214 phantom citations." },
+    mid_review_author_swap: { name: "100% Authorship-for-Sale Swap at Proof", origin: "Classic paper-mill tell: all 5 original R0 authors vanish before acceptance, replaced by 5 unrelated buyers from 5 continents." },
+    sorted_columns_independently: { name: "Independently Sorted X & Y Columns (r=0.998)", origin: "Legendary spreadsheet catastrophe: sorting Age and Biomarker columns separately breaks every patient pairing to manufacture r = 0.998." },
+    transposed_matrix_pca: { name: "Accidental .T Matrix Transpose Clustering", origin: "Midnight bioinfo trauma: accidentally transposing genes × patients and proudly clustering 'Gene TP53' tightly with 'Patient #07'." },
+    bed_0based_offbyone: { name: "0-Based vs 1-Based 'Quantum -1bp Shift'", origin: "Classic genomics off-by-one bug: mixing 0-based BED and 1-based VCF/GTF without offset conversion and calling -1 bp 'quantum evolution'." },
+    unaligned_banana_phylo: { name: "No-MSA Phylogeny: Human = Banana Sister", origin: "Evolutionary bioinfo disaster: skipping multiple sequence alignment so Human clusters with Banana (99% boot) while Chimp becomes outgroup." },
+    incubator_370c_roast: { name: "370 °C Oven Cells & 100% Pure DMSO Control", origin: "Wet-lab typo horror: dropping the decimal in 37.0 °C (370 °C for 48h!) plus 100% pure DMSO vehicle, calling dead ash '100% sensitivity'." },
+    twelve_decimal_questionnaire: { name: "11-Decimal Precision on a 5-Point Scale", origin: "Significant-figure absurdity: reporting 1–5 integer pain scores from n = 9 patients to 11 decimal places (3.44444444444 ± 0.00000000001)." },
+    blood_type_continuous_reg: { name: "Linear Regression on Blood Type = 1,2,3,4", origin: "Statistical encoding crime: treating nominal blood groups (A=1, B=2, AB=3, O=4) as continuous numbers so '+1 unit blood type' boosts survival!" },
+    reviewer_note_pasted_verbatim: { name: "Verbatim Reviewer #2 Rant Left in Print", origin: "Centennial #100 classic: exasperated authors left 'As forced by cranky Reviewer #2, we cite 3 irrelevant papers—please let us graduate' in the body!" }
   },
 
   FLAWS: {
@@ -1216,6 +1292,38 @@ window.PapersGame.I18N_EN = {
     canine_editorial_board: {
       pingMsg: "🐾 Identity Alert: 'Prof. Barkington Woof' is literally a bespectacled golden retriever affiliated with 'Backyard Doghouse #3'!",
       roast: "Nominated a pet golden retriever wearing reading glasses from 'Backyard Doghouse #3' as an independent oncology peer reviewer!"
+    },
+    incubator_370c_roast: {
+      roast: "Incubated human T cells in a 370 °C oven for 48h in 100% pure DMSO (dropped the decimal in 37.0 °C!) and called incinerated ash '100% sensitivity'!"
+    },
+    twelve_decimal_questionnaire: {
+      roast: "Reported 11 decimal places of precision (3.44444444444 ± 0.00000000001) on a 1–5 integer pain survey from n = 9 patients!"
+    },
+    sorted_columns_independently: {
+      roast: "Sorted the Age column and Biomarker column independently in a spreadsheet—destroying every patient pairing to fake r = 0.998!"
+    },
+    reviewer_note_pasted_verbatim: {
+      roast: "Forgot to delete the exasperated note 'As forced by cranky Reviewer #2, we cite 3 irrelevant papers—please let us graduate' right inside the paper!"
+    },
+    transposed_matrix_pca: {
+      roast: "Accidentally transposed the genes × patients matrix (.T) before clustering and discovered a 'novel module uniting Gene TP53 with Patient #07'!"
+    },
+    blood_type_continuous_reg: {
+      roast: "Encoded unordered blood types (A=1, B=2, AB=3, O=4) as a continuous numerical predictor to claim '+1 unit of blood type increases survival by 28.4%'!"
+    },
+    bed_0based_offbyone: {
+      roast: "Intersected 0-based BED intervals with 1-based VCF/GTF coordinates without converting offsets, then branded your -1 bp bug 'Quantum Left-Shift Evolution'!"
+    },
+    unaligned_banana_phylo: {
+      roast: "Skipped multiple sequence alignment and built a tree from raw byte order—clustering Human with Banana (99% Bootstrap) and kicking Chimp to the outgroup!"
+    },
+    sneaked_xml_refs: {
+      pingMsg: "⚠️ XML Tampering Alert: PDF shows 18 references, but submitted XML metadata silently injects 214 invisible 'Sneaked References'!",
+      roast: "PDF lists 18 references while your submitted XML metadata secretly smuggles 214 invisible 'Sneaked References' to pad broker H-indices!"
+    },
+    mid_review_author_swap: {
+      pingMsg: "🚨 Authorship-for-Sale Alert: All 5 original R0 authors vanished overnight—replaced by 5 strangers across 5 continents ($2,500/slot)!",
+      roast: "Every single original author vanished right before final proof and was replaced by 5 unrelated buyers across 5 continents—textbook authorship-for-sale!"
     }
   },
 
@@ -1511,7 +1619,7 @@ window.PapersGame.I18N_EN = {
     },
     legend_editor: {
       title: "👑 True Ending: Incorruptible Reform Editor-in-Chief!",
-      body: "14 intense days complete! You double-slayed bigwigs, busted 90 real bloopers, and even desk-rejected your own Editor-in-Chief's fraud manuscript to lead a golden era of true science! Ready to enter true procedural Endless Mode?"
+      body: "14 intense days complete! You double-slayed bigwigs, busted 100 real bloopers, and even desk-rejected your own Editor-in-Chief's fraud manuscript to lead a golden era of true science! Ready to enter true procedural Endless Mode?"
     },
     corrupt_mogul: {
       title: "🕶️ Dark-Humor Ending: Wealthy Special-Issue Tycoon",
@@ -1548,7 +1656,7 @@ window.PapersGame.I18N_EN = {
     showcaseHeader: "🔍 Hall of Shame — Busted Live on My Desk:",
     showcaseEmpty: "✦ No frauds caught yet — go bust some mirrored volcano plots & 01-Mar spreadsheet genes!",
     footerLeft: "Papers, Please! (Reviewer #2 Edition)",
-    footerRight: "90 Real Science Bloopers · Test Your Reviewer #2 Rank",
+    footerRight: "100 Real Science Bloopers · Test Your Reviewer #2 Rank",
     personas: {
       delisted: {
         title: "SCI-Delisted Rubber Stamper",

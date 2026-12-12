@@ -115,6 +115,14 @@ window.PapersGame = window.PapersGame || {};
         return drawWatermarkMicroscopy(rng, true, en);
       case "micro_watermark_ok":
         return drawWatermarkMicroscopy(rng, false, en);
+      case "sort_cols_bad":
+        return drawSortedColumnsScatter(true, en);
+      case "sort_cols_ok":
+        return drawSortedColumnsScatter(rng, false, en);
+      case "phylo_banana_bad":
+        return drawPhyloTree(true, en);
+      case "phylo_ok":
+        return drawPhyloTree(false, en);
       case "roc_ok":
       default:
         return drawRoc(false, en);
@@ -1286,6 +1294,114 @@ window.PapersGame = window.PapersGame || {};
       overlay +
       "</g>" +
       '<text x="140" y="110" font-size="8.8" text-anchor="middle" fill="#333">' +
+      cap +
+      "</text>" +
+      "</svg>"
+    );
+  }
+
+  /* 23. 表格 X/Y 两列各自单独排序伪造 r=0.998 vs 正常按样本ID配对散点图 */
+  function drawSortedColumnsScatter(rngOrBad, isBadOrEn, maybeEn) {
+    var isBad = typeof rngOrBad === "boolean" ? rngOrBad : isBadOrEn;
+    var en = typeof rngOrBad === "boolean" ? isBadOrEn : maybeEn;
+    var rng = typeof rngOrBad === "function" ? rngOrBad : mulberry32(7331);
+    var dots = "";
+    var linePart = "";
+    if (isBad) {
+      var pts = [];
+      for (var i = 0; i < 18; i++) {
+        var t = i / 17;
+        var sx = 42 + t * 204;
+        var sy = 86 - (Math.pow(t, 1.05) * 60 + Math.sin(t * 3.1) * 2.5);
+        pts.push(sx.toFixed(1) + "," + sy.toFixed(1));
+        dots += '<circle cx="' + sx.toFixed(1) + '" cy="' + sy.toFixed(1) + '" r="2.7" fill="#dc2626" opacity="0.88"/>';
+      }
+      linePart =
+        '<polyline points="' + pts.join(" ") + '" fill="none" stroke="#991b1b" stroke-width="1.2" stroke-dasharray="3,2"/>' +
+        '<rect x="44" y="8" width="128" height="23" rx="2.5" fill="#fee2e2" stroke="#dc2626" stroke-width="0.8"/>' +
+        '<text x="108" y="18" font-size="7.1" font-weight="bold" text-anchor="middle" fill="#b91c1c">Col A ▲ &amp; Col B ▲ (Sorted Separately!)</text>' +
+        '<text x="108" y="27.5" font-size="7" font-weight="bold" text-anchor="middle" fill="#991b1b">' +
+        (en ? "r = 0.998 (All Patient IDs Unpaired!)" : "r = 0.998（两列各自升序拆散病人配对！）") +
+        "</text>";
+    } else {
+      linePart =
+        '<polygon points="44,82 244,44 244,24 44,68" fill="#bfdbfe" opacity="0.4"/>' +
+        '<line x1="44" y1="75" x2="244" y2="34" stroke="#1d4ed8" stroke-width="1.6"/>' +
+        '<text x="248" y="16" font-size="7.5" font-weight="bold" text-anchor="end" fill="#15803d">r = 0.64, p = 0.0021 (Paired IDs, n = 24)</text>';
+      for (var j = 0; j < 24; j++) {
+        var u = j / 23;
+        var gx = 46 + u * 194 + (rng() - 0.5) * 6;
+        var gy = 75 - u * 41 + (rng() - 0.5) * 20;
+        if (gy < 20) gy = 20;
+        if (gy > 86) gy = 86;
+        dots += '<circle cx="' + gx.toFixed(1) + '" cy="' + gy.toFixed(1) + '" r="2.4" fill="#2563eb" opacity="0.82"/>';
+      }
+    }
+    var cap = isBad
+      ? en
+        ? "Fig.23 Age vs Biomarker (Independently Sorted Columns!)"
+        : "Fig.23 年龄 vs 标志物（两列各自单独排序！）"
+      : "Fig.23 Age vs Biomarker (Matched Patient-ID Scatter)";
+    return (
+      '<svg class="svg-plot" viewBox="0 0 280 118" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect width="280" height="118" fill="#fdfcf9"/>' +
+      '<line x1="36" y1="16" x2="36" y2="88" stroke="#333" stroke-width="1.3"/>' +
+      '<line x1="36" y1="88" x2="254" y2="88" stroke="#333" stroke-width="1.3"/>' +
+      '<text x="145" y="99" font-size="7.2" text-anchor="middle" fill="#555">Patient Age (yrs) →</text>' +
+      '<text x="14" y="54" font-size="7.2" text-anchor="middle" fill="#555" transform="rotate(-90 14 54)">Biomarker</text>' +
+      linePart +
+      dots +
+      '<text x="140" y="112" font-size="8.6" text-anchor="middle" fill="#333">' +
+      cap +
+      "</text>" +
+      "</svg>"
+    );
+  }
+
+  /* 24. 不做序列比对强行建进化树把人类和香蕉聚成亲姐妹 vs 正常 MAFFT+IQ-TREE 进化树 */
+  function drawPhyloTree(isBad, en) {
+    var tree = "";
+    var banner = "";
+    if (isBad) {
+      tree =
+        '<path d="M 32 54 L 62 54 M 62 28 L 62 80 M 62 28 L 118 28 M 118 18 L 118 38 M 118 18 L 178 18 M 118 38 L 178 38 M 62 80 L 106 80 M 106 60 L 106 90 M 106 60 L 146 60 M 146 52 L 146 68 M 146 52 L 178 52 M 146 68 L 178 68 M 106 90 L 178 90" fill="none" stroke="#991b1b" stroke-width="1.6"/>' +
+        '<rect x="176" y="10" width="96" height="34" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="0.9" stroke-dasharray="3,2"/>' +
+        '<text x="183" y="21" font-size="8" font-weight="bold" fill="#b91c1c">' + (en ? "Human (Homo sapiens)" : "人类 (Homo sapiens)") + "</text>" +
+        '<text x="183" y="40" font-size="8" font-weight="bold" fill="#b91c1c">' + (en ? "Banana (Musa acuminata)" : "香蕉 (Musa acuminata)") + "</text>" +
+        '<text x="183" y="55" font-size="7.6" fill="#334155">' + (en ? "Mouse (Mus musculus)" : "小鼠 (Mus musculus)") + "</text>" +
+        '<text x="183" y="71" font-size="7.6" fill="#334155">E. coli (Bacteria)</text>' +
+        '<text x="183" y="93" font-size="7.6" fill="#334155">' + (en ? "Chimpanzee (Outgroup?!)" : "黑猩猩（外群?!）") + "</text>" +
+        '<text x="108" y="25" font-size="7" font-weight="bold" text-anchor="end" fill="#dc2626">99%</text>';
+      banner =
+        '<rect x="28" y="2" width="144" height="12" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="0.7"/>' +
+        '<text x="100" y="10.5" font-size="6.8" font-weight="bold" text-anchor="middle" fill="#92400e">' +
+        (en ? "Skipped MSA! Built on raw byte order" : "跳过多序列比对！人类与香蕉成亲姐妹") +
+        "</text>";
+    } else {
+      tree =
+        '<path d="M 32 58 L 60 58 M 60 36 L 60 88 M 60 88 L 178 88 M 60 36 L 94 36 M 94 26 L 94 66 M 94 66 L 178 66 M 94 26 L 130 26 M 130 18 L 130 48 M 130 48 L 178 48 M 130 18 L 154 18 M 154 14 L 154 32 M 154 14 L 178 14 M 154 32 L 178 32" fill="none" stroke="#1e3a8a" stroke-width="1.6"/>' +
+        '<text x="183" y="17" font-size="7.8" font-weight="bold" fill="#1e293b">Human</text>' +
+        '<text x="183" y="35" font-size="7.8" font-weight="bold" fill="#1e293b">Chimpanzee</text>' +
+        '<text x="183" y="51" font-size="7.6" fill="#334155">Mouse</text>' +
+        '<text x="183" y="69" font-size="7.6" fill="#334155">Zebrafish</text>' +
+        '<text x="183" y="91" font-size="7.6" fill="#475569">E. coli (Outgroup)</text>' +
+        '<text x="148" y="15" font-size="6.8" text-anchor="end" fill="#15803d">100</text>' +
+        '<text x="124" y="24" font-size="6.8" text-anchor="end" fill="#15803d">99</text>' +
+        '<text x="88" y="34" font-size="6.8" text-anchor="end" fill="#15803d">98</text>';
+      banner =
+        '<text x="272" y="12" font-size="7" text-anchor="end" fill="#15803d">MAFFT + IQ-TREE (1000 UFBoot)</text>';
+    }
+    var cap = isBad
+      ? en
+        ? "Fig.24 Whole-Proteome Phylogeny (Human = Banana Sister Clade!)"
+        : "Fig.24 进化树（未做比对：人类与香蕉聚成亲姐妹！）"
+      : "Fig.24 Rooted ML Phylogeny (Aligned Orthologs, 1000 Boot)";
+    return (
+      '<svg class="svg-plot" viewBox="0 0 280 118" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect width="280" height="118" fill="#fdfcf9"/>' +
+      tree +
+      banner +
+      '<text x="140" y="112" font-size="8.6" text-anchor="middle" fill="#333">' +
       cap +
       "</text>" +
       "</svg>"

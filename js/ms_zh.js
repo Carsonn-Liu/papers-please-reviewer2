@@ -312,6 +312,30 @@ window.PapersGame.MS_ZH = {
     },
     canine_editorial_board: {
       content: "【机翻】代码仓库正常 | 推荐独立审稿人：汪汪·巴金顿教授（犬类肿瘤学讲席教授；单位：后院狗窝 3 号）"
+    },
+    incubator_370c_roast: {
+      content: "【机翻】人类原代 T 细胞置于 370 °C（5% CO₂）下孵育 48 小时并重悬于 100% 纯 DMSO 有机溶剂对照中；对照组 0% 存活率有力证实了 100% 基线敏感性。"
+    },
+    twelve_decimal_questionnaire: {
+      content: "【机翻】在 1–5 分制患者疼痛评分问卷（n = 9）中，治疗将平均疼痛分从 3.44444444444 ± 0.00000000001 降至 3.11111111111（精度经认证达小数点后 11 位）。"
+    },
+    reviewer_note_pasted_verbatim: {
+      content: "【机翻】讨论附注：应脾气暴躁的二号审稿人强迫，我们在此硬性插入三篇毫无关系且与本研究结论矛盾的文献 [文献 41–43]——求求您放我们毕业吧。"
+    },
+    transposed_matrix_pca: {
+      content: "【机翻】基因表达矩阵（20,000 基因 × 18 患者）在聚类前被意外转置（.T），从而发现了将“抑癌基因 TP53”与“7 号患者”紧密聚在一起的全新共表达模块。"
+    },
+    blood_type_continuous_reg: {
+      content: "【机翻】将无序分类变量血型（A=1, B=2, AB=3, O=4）作为连续线性协变量纳入回归，证明血型每增加 1.0 个单位，五年生存率即提升 28.4% (p = 0.009)！"
+    },
+    bed_0based_offbyone: {
+      content: "【机翻】我们将 0-based 的 BED 峰坐标与 1-based 的 VCF/GTF 注释直接取交集且未做偏移量换算，惊奇发现全部人类转录因子基序精准左移 1 bp，将其命名为“量子左移演化”。"
+    },
+    sneaked_xml_refs: {
+      content: "【机翻】投稿 XML 元数据：PDF 正文可见 18 篇参考文献 | 自动引文注册表核验"
+    },
+    mid_review_author_swap: {
+      content: "【机翻】终审校样作者变更表 #404：发表前更新了第 1 至第 5 作者完整名单"
     }
   },
 

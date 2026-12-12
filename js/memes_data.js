@@ -97,9 +97,9 @@ window.PapersGame.DATA = {
     },
     {
       day: 14,
-      shortTip: "Day 14 两周终局：90 大黑色幽默全开 + 主编卸任终极暗战（你甚至会审到你上司的匿名投稿！）",
+      shortTip: "Day 14 两周终局：100 大黑色幽默全开 + 主编卸任终极暗战（你甚至会审到你上司的匿名投稿！）",
       ruleTitle: "第 14 天两周终局：主编交接与编辑部灵魂之战",
-      detail: "全部 90 种学术黑幽默雷区、46 组神图、R1 返修与跨栏矛盾全面开启！面对最后一篇“神秘匿名大牛投稿”，你的印章将决定 6 种终局命运并解锁带装备无缝进入【真·程序化无尽模式】！"
+      detail: "全部 100 种学术黑幽默雷区、50 组神图、R1 返修与跨栏矛盾全面开启！面对最后一篇“神秘匿名大牛投稿”，你的印章将决定 6 种终局命运并解锁带装备无缝进入【真·程序化无尽模式】！"
     }
   ],
 
@@ -108,8 +108,8 @@ window.PapersGame.DATA = {
     {
       id: "normal_flow",
       badge: "常规自由投稿",
-      shortTip: "本期无尽【常规自由投稿】：90大真梗 + R1返修 + 跨栏打假均衡出没，稳冲更高期刊段位！",
-      detail: "常规编辑部审稿期：所有 90 种学术雷区、R1 返修稿与跨栏逻辑矛盾随机出现。整期零失误可获 +$30 与 +0.6 IF 完美出刊奖！"
+      shortTip: "本期无尽【常规自由投稿】：100大真梗 + R1返修 + 跨栏打假均衡出没，稳冲更高期刊段位！",
+      detail: "常规编辑部审稿期：所有 100 种学术雷区、R1 返修稿与跨栏逻辑矛盾随机出现。整期零失误可获 +$30 与 +0.6 IF 完美出刊奖！"
     },
     {
       id: "grant_deadline",
@@ -279,7 +279,9 @@ window.PapersGame.DATA = {
     { id: "codex_55", icon: "📚", name: "撤稿观察活化石", desc: "累计点亮 55 种以上真实科研生信黑色幽默图鉴" },
     { id: "codex_70", icon: "💎", name: "同行评审大宗师", desc: "累计点亮 70 种以上真实科研生信黑色幽默图鉴" },
     { id: "sting_buster", icon: "🎣", name: "钓鱼执法反杀王", desc: "成功识破并桌拒“虚构怪兽钓鱼稿”、“原力线粒体”或“引用钓鱼假文献”等经典学界钓鱼测试" },
-    { id: "codex_85", icon: "🏆", name: "学术奇观活字典", desc: "累计点亮 85 种以上真实科研生信黑色幽默图鉴" }
+    { id: "codex_85", icon: "🏆", name: "学术奇观活字典", desc: "累计点亮 85 种以上真实科研生信黑色幽默图鉴" },
+    { id: "bioinfo_surgeon", icon: "🧬", name: "生信法医外科手", desc: "抓获任意硬核代码/数据惨案（分别排序、矩阵转置、0-based 差1位或人类香蕉进化树）" },
+    { id: "codex_95", icon: "💯", name: "百梗殿堂大满贯", desc: "累计点亮 95 种以上真实科研生信黑色幽默图鉴，登顶百年审稿殿堂" }
   ],
 
   // 8 场“被拒作者强词夺理 Rebuttal 申诉回怼 Boss 战”
@@ -725,6 +727,74 @@ window.PapersGame.DATA = {
           feedback: "三天后钓鱼博主公开战报，本刊与三家水刊并列登上国际科技媒体耻辱柱！"
         }
       ]
+    },
+    {
+      id: "reb_sneaked_xml_refs",
+      authorTag: "在 XML 元数据里偷渡 214 条隐形引用的作者",
+      excuse: "“编辑误会啦！PDF 正文确实只有 18 篇参考文献，但我们在投稿 XML 元数据里额外塞进去的 214 条文献是『潜在精神启发文献』——反正读者看 PDF 也看不见，帮兄弟们刷点引用怎么了？！”",
+      options: [
+        {
+          text: "“正文 18 篇、XML 元数据 232 篇？这是赤裸裸的『幽灵偷渡引用』指标造假！移交出版伦理委员会并永久拉黑，驳回！”",
+          correct: true,
+          feedback: "精准打击地下刷引产业链！检索机构连夜发来感谢函！"
+        },
+        {
+          text: "“既然 PDF 排版里看不见，也不占版面页数，睁一只眼闭一只眼吧。”",
+          correct: false,
+          feedback: "三个月后元数据稽查抓出 214 条幽灵引用，本刊差点被整体剔出检索库！"
+        }
+      ]
+    },
+    {
+      id: "reb_author_slot_swap",
+      authorTag: "终审前把全部 5 位原作者大换血的“新通讯作者”",
+      excuse: "“一审时的五位原作者突然全都转行去卖咖啡了，所以把全部署名无偿转让给了我们五位来自五个不同大洲的科研爱好者！我们真的一分钱署名费都没花！”",
+      options: [
+        {
+          text: "“五位原作者集体退圈卖咖啡、五个素昧平生的陌生人精准接盘全部作者位？把署名买卖黑市当编辑部瞎子呢！维持桌拒！”",
+          correct: true,
+          feedback: "铁腕粉碎署名买卖灰产！所有一审原始作者邮箱均回复“从未听说过这五位买家”！"
+        },
+        {
+          text: "“年轻人转行卖咖啡也不容易，允许一次性全部更换作者名单。”",
+          correct: false,
+          feedback: "论文买卖中介截图发朋友圈广告：“本渠道包换全部作者，编辑秒批！”本刊声誉扫地！"
+        }
+      ]
+    },
+    {
+      id: "reb_sorted_columns",
+      authorTag: "把表格 X 列和 Y 列各自单独升序的强迫症作者",
+      excuse: "“我只是有强迫症！觉得表格里『年龄』和『表达量』两列乱七八糟不好看，就把两列分别单独按从小到大排整齐了——结果相关系数一下子从 0.08 暴涨到 0.998，说明整理数据能揭示隐藏规律！”",
+      options: [
+        {
+          text: "“把两列各自排序直接拆散了所有病人的配对关系！任何两组随机数各自升序都能算出 r≈0.99！还原原始配对重算，驳回！”",
+          correct: true,
+          feedback: "统计学教科书级暴击！还原病人 ID 配对后，散点图瞬间变回一盘散沙（r = 0.08, p = 0.71）！"
+        },
+        {
+          text: "“整齐的数据确实让人心情舒畅，r = 0.998 太漂亮了，放行！”",
+          correct: false,
+          feedback: "统计系老师把你的论文打印出来当期末考试压轴找茬题，全班笑翻！"
+        }
+      ]
+    },
+    {
+      id: "reb_banana_phylo",
+      authorTag: "不做多序列比对把人类和香蕉聚成亲姐妹的作者",
+      excuse: "“科普书上都写人类和香蕉共享 60% 基因嘛！我们嫌多序列比对跑太慢，直接拿原始序列文件字节顺序建树，人类和香蕉姐妹枝 Bootstrap 高达 99%，凭什么不承认人类是香蕉近亲？！”",
+      options: [
+        {
+          text: "“连多序列比对都不跑，黑猩猩都被你们踢成外群、小鼠跟大肠杆菌拜了把子！先跑完 MAFFT 再来谈进化，桌拒！”",
+          correct: true,
+          feedback: "达尔文连夜发来点赞！跑完正经比对后，黑猩猩终于含泪回到了人类旁边！"
+        },
+        {
+          text: "“99% 的 Bootstrap 数值这么高，说不定人类真跟香蕉更亲，放行！”",
+          correct: false,
+          feedback: "演化生物学界炸锅，网友纷纷给本刊寄来一箱箱香蕉表示祝贺！"
+        }
+      ]
     }
   ],
 
@@ -819,7 +889,17 @@ window.PapersGame.DATA = {
     ai_refusal_left_in_text: { name: "正文忘删AI正义拒答与知识截止", origin: "让大模型帮编患者生存表被 AI 拒绝，作者没看正文直接把“作为语言模型我无法捏造数据且知识截止两年前”粘进方法学发表。" },
     chocolate_18_endpoint_phack: { name: "15人硬测18指标蒙出吃巧克力暴瘦", origin: "致敬 2015 经典钓鱼实验：极小样本同时狂测体重、睡眠、发质等 18 项指标不做校正，必然蒙出一个 p=0.042 买热搜鼓吹“吃巧克力狂瘦 10%”。" },
     canine_editorial_board: { name: "把自家金毛犬包装成推荐审稿专家", origin: "真实学界钓鱼名场面：把自家戴眼镜的宠物狗包装成“汪汪教授（后院狗窝 3 号）”塞进推荐审稿人与编委名单，竟真有水刊发聘书。" },
-    lorem_ipsum_template_leftover: { name: "忘删拉丁占位符模板直接交稿", origin: "真实出版乌龙：正文摘要直接留着期刊排版模板自带的 Lorem ipsum dolor sit amet 与 [此处填入核心发现与P值] 就发了出去。" }
+    lorem_ipsum_template_leftover: { name: "忘删拉丁占位符模板直接交稿", origin: "真实出版乌龙：正文摘要直接留着期刊排版模板自带的 Lorem ipsum dolor sit amet 与 [此处填入核心发现与P值] 就发了出去。" },
+    sneaked_xml_refs: { name: "XML元数据偷渡214条幽灵引用", origin: "2024 轰动学界的地下黑产“Sneaked References”：PDF 正文只有 18 条文献，提交给检索系统的 XML 元数据里却偷偷塞进 214 条隐形引用刷指标。" },
+    mid_review_author_swap: { name: "终审前全部原作者一夜大换血", origin: "真实论文买卖铁证：初稿 5 位作者在终审前全员蒸发，被替换成来自五个大洲素昧平生的陌生买家。" },
+    sorted_columns_independently: { name: "表格两列各自升序拆散病人配对", origin: "数据科学世纪惨案：作者把 X 列和 Y 列各自单独升序排列，拆散全部病人对应关系，把随机噪声硬排成 r = 0.998 完美正相关。" },
+    transposed_matrix_pca: { name: "矩阵误转置把病人和基因聚成一团", origin: "生信午夜编程经典惨案：忘了核对表达矩阵方向误加 `.T` 转置，结果论文隆重宣布“TP53 基因与 7 号病人高度共表达”。" },
+    bed_0based_offbyone: { name: "0-based与1-based差1位量子左移", origin: "生信坐标血泪史：把 0-based 的 BED 和 1-based 的 VCF 直接硬拼不换算，把全基因组整体偏 1 bp 包装成“量子左移演化定律”。" },
+    unaligned_banana_phylo: { name: "跳过比对建树把人类香蕉聚成姐妹", origin: "生信进化树抽象奇观：嫌多序列比对太慢直接拿原始字节建树，结果人类和香蕉成亲姐妹（Bootstrap 99%），黑猩猩惨变外群。" },
+    incubator_370c_roast: { name: "370℃烤焦细胞加100%纯DMSO对照", origin: "湿实验小数点与溶剂灾难：37.0°C 漏打小数点写成 370°C 培养 48 小时，还用 100% 纯 DMSO 溶解细胞，全灭后宣称“基线敏感性 100%”。" },
+    twelve_decimal_questionnaire: { name: "5分制疼痛问卷硬报11位小数精度", origin: "有效数字灾难：9 位患者填的 1–5 分主观疼痛量表，均值竟一本正经报到小数点后 11 位（3.44444444444 ± 0.00000000001）。" },
+    blood_type_continuous_reg: { name: "把血型编成1234跑连续线性回归", origin: "统计学编码奇观：把无序分类变量血型（A=1, B=2, AB=3, O=4）塞进连续回归，宣布“血型每增加 1 个单位，生存率飙升 28.4%”。" },
+    reviewer_note_pasted_verbatim: { name: "崩溃作者把骂二号审稿人原话印进正文", origin: "压轴第 100 梗：真实出版名场面——作者改稿心态炸裂，把“应苛刻审稿人强迫硬塞三篇无关文献，求放我们毕业”原话留在了正文里。" }
   },
 
   // 正常合规论文组件池（30标题 / 18作者 / 16摘要 / 14方法 / 18正常图表 / 12统计 / 10开源库，彻底打破背板！）
@@ -933,7 +1013,9 @@ window.PapersGame.DATA = {
       "box_ok",
       "scatter_ok",
       "bar_capital_t_ok",
-      "micro_watermark_ok"
+      "micro_watermark_ok",
+      "sort_cols_ok",
+      "phylo_ok"
     ],
     stats: [
       "Benjamini-Hochberg FDR-adjusted q = 0.0034 (Wilcoxon rank-sum test, effect size r = 0.48).",
@@ -1702,6 +1784,85 @@ window.PapersGame.DATA = {
       pingStatus: "dead",
       pingMsg: "🐾 身份核验异常：该推荐审稿人“汪汪教授”证件照是一只戴着老花镜的金毛犬，单位为作者家后院狗窝 3 号！",
       roast: "推荐的“资深肿瘤学审稿专家”点开照片竟然是你家戴着老花镜的金毛犬，还留了后院狗窝地址？！"
+    },
+    // --- 10 大新增多门类压轴真梗（冲刺百梗殿堂！含 2 套新 SVG 神图 + 4 场新反驳对线）---
+    {
+      memeId: "incubator_370c_roast",
+      minDay: 2,
+      field: "methods",
+      content: "Primary human T cells were incubated at 370 °C (5% CO₂) for 48 hours and suspended in 100% pure DMSO vehicle; 0% survival in controls confirmed complete baseline sensitivity.",
+      roast: "37.0°C 漏打小数点写成 370°C 烤箱烤细胞 48 小时，还拿 100% 纯 DMSO 当对照——细胞早就化成灰了还吹“敏感性 100%”！"
+    },
+    {
+      memeId: "twelve_decimal_questionnaire",
+      minDay: 2,
+      field: "stats",
+      content: "On a 1–5 integer patient pain questionnaire (n = 9), therapy reduced mean score from 3.44444444444 ± 0.00000000001 to 3.11111111111 (precision certified to 11 decimal places).",
+      roast: "9 个人填的 1–5 分主观问卷居然硬报 11 位小数精度，你拿原子钟测的主观疼痛吗？！"
+    },
+    {
+      memeId: "sorted_columns_independently",
+      minDay: 3,
+      field: "figure",
+      plotType: "sort_cols_bad",
+      rebuttalId: "reb_sorted_columns",
+      roast: "把表格里的年龄列和标志物列各自单独升序排列，彻底拆散病人 ID 配对关系，把一盘散沙硬排成 r = 0.998！"
+    },
+    {
+      memeId: "reviewer_note_pasted_verbatim",
+      minDay: 3,
+      field: "abstract",
+      content: "Discussion Note: As forced by cranky Reviewer #2, we hereby insert three completely irrelevant citations [Refs 41–43] that contradict our findings—please just let us graduate.",
+      roast: "好家伙直接把“应苛刻的二号审稿人强迫硬塞三篇无关文献，求求放我们毕业”的原话忘删印进了正文！"
+    },
+    {
+      memeId: "transposed_matrix_pca",
+      minDay: 4,
+      field: "methods",
+      content: "The expression matrix (20,000 genes × 18 patients) was accidentally transposed (.T) prior to clustering, uncovering a novel co-expression module uniting 'Gene TP53' tightly with 'Patient #07'.",
+      roast: "生信午夜惨案！表达矩阵误加了一次转置 `.T` 没查行列名，把抑癌基因 TP53 和 7 号病人活生生聚成了一个基因模块！"
+    },
+    {
+      memeId: "blood_type_continuous_reg",
+      minDay: 4,
+      field: "stats",
+      content: "Categorical blood types (A=1, B=2, AB=3, O=4) were modeled as a continuous linear covariate, proving each +1.0 unit increase in blood type boosts 5-year survival by 28.4% (p = 0.009)!",
+      roast: "把无序分类变量血型（A/B/AB/O）编码成 1/2/3/4 当连续变量跑线性回归，算出“血型每加 1 单位生存率涨 28%”？！"
+    },
+    {
+      memeId: "bed_0based_offbyone",
+      minDay: 5,
+      field: "methods",
+      content: "We intersected 0-based BED peaks directly with 1-based VCF/GTF coordinates without offset conversion, discovering every human TF motif shifted by exactly -1 bp ('Quantum Left-Shift Evolution').",
+      roast: "0-based 的 BED 和 1-based 的 VCF 混用差 1 位没换算，你居然把全基因组左移 1 bp 的代码 Bug 吹成“量子左移演化”？！"
+    },
+    {
+      memeId: "unaligned_banana_phylo",
+      minDay: 5,
+      field: "figure",
+      plotType: "phylo_banana_bad",
+      rebuttalId: "reb_banana_phylo",
+      roast: "跳过多序列比对直接拿文件字节建进化树，把人类和香蕉聚成 99% Bootstrap 亲姐妹、把黑猩猩踢成了外群！"
+    },
+    {
+      memeId: "sneaked_xml_refs",
+      minDay: 6,
+      field: "code",
+      rebuttalId: "reb_sneaked_xml_refs",
+      content: "Submission Metadata XML: 18 visible PDF references | Automated Citation Registry Audit",
+      pingStatus: "dead",
+      pingMsg: "⚠️ 元数据篡改警报：PDF 正文只有 18 篇文献，但提交的 XML 元数据里偷偷塞入了 214 条正文未出现的“幽灵隐形引用”！",
+      roast: "PDF 里明明只有 18 条文献，XML 元数据里却偷偷夹带了 214 条“幽灵偷渡引用”刷 H-index，当场人赃并获！"
+    },
+    {
+      memeId: "mid_review_author_swap",
+      minDay: 7,
+      field: "code",
+      rebuttalId: "reb_author_slot_swap",
+      content: "Final Proof Authorship Form #404: Updated 1st–5th author list prior to publication",
+      pingStatus: "dead",
+      pingMsg: "🚨 署名买卖警报：一审原稿全部 5 位作者一夜蒸发，被替换为 5 位来自不同大洲且零合作史的陌生买家（疑似 $2,500/位）！",
+      roast: "一审到终审作者名单全员大换血，5 位原作者凭空消失换成 5 个陌生买家——赤裸裸的署名买卖黑市！"
     }
   ],
 
