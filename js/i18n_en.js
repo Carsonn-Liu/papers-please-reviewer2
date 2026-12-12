@@ -315,6 +315,29 @@ window.PapersGame.I18N_EN = {
     }
   },
 
+  ENDLESS_POLICIES: {
+    policy_open: {
+      badge: "Standard Rules",
+      shortRule: "Audit dynamic math (q≥p, 95% CI, cohort sums, pie=100%, species-genome match & ethics dates)",
+      detail: "Standard integrity rules: alongside all 65 bloopers, verify procedurally generated statistics, cohort addition, species-vs-genome alignment, pie sums, and ethics timelines!"
+    },
+    policy_min_n: {
+      badge: "Cohort n≥40",
+      shortRule: "[ACTIVE MANDATE] Desk-reject ANY study with total sample size n < 40 (even if otherwise clean)!",
+      detail: "Minimum Power Mandate: this Issue requires total cohort n ≥ 40. Desk-reject underpowered pilots with n < 40 (flag Methods or Stats for Sharp Bonus); pass clean studies with n ≥ 40!"
+    },
+    policy_container_doi: {
+      badge: "Container+DOI",
+      shortRule: "[ACTIVE MANDATE] Code MUST include BOTH a pinned container/lockfile AND a permanent archive ID (Zenodo/SRA/OSF)!",
+      detail: "Strict Reproducibility Mandate: bare script repos lacking a pinned lockfile/container and permanent archive accession MUST be desk-rejected (flag Code & Data)!"
+    },
+    policy_prereg_strict: {
+      badge: "Blinded/PreReg",
+      shortRule: "[ACTIVE MANDATE] Reject unblinded, non-pre-registered retrospective exploratory studies!",
+      detail: "Anti-HARKing Mandate: this Issue requires blinded or pre-registered designs. Any unblinded, non-pre-registered retrospective chart review MUST be desk-rejected (flag Methods)!"
+    }
+  },
+
   ENDLESS_SUPPLIES: {
     supply_coffee: {
       name: "🧊 Triple Espresso IV Drip",

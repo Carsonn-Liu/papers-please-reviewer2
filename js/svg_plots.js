@@ -17,10 +17,14 @@ window.PapersGame = window.PapersGame || {};
     };
   }
 
-  function renderPlot(plotType, seed, lang) {
+  function renderPlot(plotType, seed, lang, plotData) {
     var en = lang === "en";
     var rng = mulberry32(seed || 20261211);
     switch (plotType) {
+      case "pie_dynamic":
+        return drawDynamicPie(plotData, en);
+      case "bar_dynamic":
+        return drawDynamicBar(plotData, en);
       case "volcano_mirror":
         return drawVolcano(rng, true, en);
       case "volcano_ok":
@@ -808,6 +812,175 @@ window.PapersGame = window.PapersGame || {};
       '<text x="233" y="79" font-size="8.6" font-weight="bold" text-anchor="middle" fill="#fca5a5">100 km (!)</text>' +
       '<text x="140" y="110" font-size="8.8" text-anchor="middle" fill="#991b1b">' +
       (en ? "Fig.17 6x Ctrl+V Cloned Cells + 100 km Scale Bar" : "Fig.17 六胞胎 Ctrl+V 荧光细胞 + 100 公里比例尺") +
+      "</text></svg>"
+    );
+  }
+
+  function drawDynamicPie(data, en) {
+    var d = data || {
+      titleEn: "Fig. Cell Composition (%)",
+      titleZh: "Fig. 细胞亚群占比 (%)",
+      labelsEn: ["T cells", "Myeloid", "B / NK"],
+      labelsZh: ["T 细胞", "髓系细胞", "B / NK 细胞"],
+      vals: [48, 32, 20]
+    };
+    var vals = d.vals || [48, 32, 20];
+    var total = vals[0] + vals[1] + vals[2];
+    var colors = ["#3b82f6", "#f59e0b", "#10b981"];
+    var txtCols = ["#1e3a8a", "#92400e", "#065f46"];
+    var labels = en ? d.labelsEn : d.labelsZh;
+    var title = en ? d.titleEn : d.titleZh;
+
+    // Build normalized pie slice arcs visually based on proportions so visual doesn't give away the math before checking numbers
+    var cx = 82;
+    var cy = 56;
+    var r = 36;
+    var startAng = -Math.PI / 2;
+    var slices = "";
+    for (var i = 0; i < 3; i++) {
+      var frac = total > 0 ? vals[i] / total : 1 / 3;
+      var sweep = frac * Math.PI * 2;
+      var endAng = startAng + sweep;
+      var x1 = cx + r * Math.cos(startAng);
+      var y1 = cy + r * Math.sin(startAng);
+      var x2 = cx + r * Math.cos(endAng);
+      var y2 = cy + r * Math.sin(endAng);
+      var largeArc = sweep > Math.PI ? 1 : 0;
+      slices +=
+        '<path d="M ' +
+        cx +
+        " " +
+        cy +
+        " L " +
+        x1.toFixed(1) +
+        " " +
+        y1.toFixed(1) +
+        " A " +
+        r +
+        " " +
+        r +
+        " 0 " +
+        largeArc +
+        " 1 " +
+        x2.toFixed(1) +
+        " " +
+        y2.toFixed(1) +
+        ' Z" fill="' +
+        colors[i] +
+        '" stroke="#fbfaf6" stroke-width="1"/>';
+      startAng = endAng;
+    }
+
+    return (
+      '<svg viewBox="0 0 280 120" width="100%" height="112" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect x="0" y="0" width="280" height="120" rx="4" fill="#fbfaf6" stroke="#d6d0c4"/>' +
+      slices +
+      '<text x="134" y="38" font-size="9.4" font-weight="bold" fill="' +
+      txtCols[0] +
+      '">• ' +
+      labels[0] +
+      ": " +
+      vals[0] +
+      "%</text>" +
+      '<text x="134" y="57" font-size="9.4" font-weight="bold" fill="' +
+      txtCols[1] +
+      '">• ' +
+      labels[1] +
+      ": " +
+      vals[1] +
+      "%</text>" +
+      '<text x="134" y="76" font-size="9.4" font-weight="bold" fill="' +
+      txtCols[2] +
+      '">• ' +
+      labels[2] +
+      ": " +
+      vals[2] +
+      "%</text>" +
+      '<text x="134" y="92" font-size="8" fill="#64748b">' +
+      (en ? "(Exhaustive mutually exclusive subsets)" : "(互斥完备亚群构成比)") +
+      "</text>" +
+      '<text x="140" y="112" font-size="9.2" text-anchor="middle" fill="#333">' +
+      title +
+      "</text></svg>"
+    );
+  }
+
+  function drawDynamicBar(data, en) {
+    var d = data || {
+      yMin: 0,
+      yMax: 100,
+      ctrlVal: 56,
+      drugVal: 81,
+      isTruncated: false,
+      titleEn: "Fig. Response Rate (%)",
+      titleZh: "Fig. 临床应答率 (%)"
+    };
+    var yMin = d.yMin;
+    var yMax = d.yMax;
+    var yMid = +((yMin + yMax) / 2).toFixed(1);
+    var span = Math.max(0.1, yMax - yMin);
+    var hCtrl = Math.max(8, Math.min(76, ((d.ctrlVal - yMin) / span) * 76));
+    var hDrug = Math.max(8, Math.min(76, ((d.drugVal - yMin) / span) * 76));
+    var yCtrl = 94 - hCtrl;
+    var yDrug = 94 - hDrug;
+    var axisCol = d.isTruncated ? "#b91c1c" : "#333";
+    var drugCol = d.isTruncated ? "#dc2626" : "#0d9488";
+    var title = en ? d.titleEn : d.titleZh;
+    var fmt = function (v) {
+      return Number.isInteger(v) ? v + "%" : v.toFixed(1) + "%";
+    };
+
+    return (
+      '<svg viewBox="0 0 280 120" width="100%" height="112" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect x="0" y="0" width="280" height="120" rx="4" fill="#fbfaf6" stroke="#d6d0c4"/>' +
+      '<line x1="48" y1="94" x2="250" y2="94" stroke="#333" stroke-width="1.2"/>' +
+      '<line x1="48" y1="16" x2="48" y2="94" stroke="' +
+      axisCol +
+      '" stroke-width="1.3"/>' +
+      '<text x="44" y="95" font-size="7.8" font-weight="bold" text-anchor="end" fill="' +
+      axisCol +
+      '">' +
+      fmt(yMin) +
+      "</text>" +
+      '<text x="44" y="57" font-size="7.8" text-anchor="end" fill="' +
+      axisCol +
+      '">' +
+      fmt(yMid) +
+      "</text>" +
+      '<text x="44" y="21" font-size="7.8" text-anchor="end" fill="' +
+      axisCol +
+      '">' +
+      fmt(yMax) +
+      "</text>" +
+      '<rect x="86" y="' +
+      yCtrl.toFixed(1) +
+      '" width="44" height="' +
+      hCtrl.toFixed(1) +
+      '" fill="#64748b" rx="2"/>' +
+      '<rect x="166" y="' +
+      yDrug.toFixed(1) +
+      '" width="44" height="' +
+      hDrug.toFixed(1) +
+      '" fill="' +
+      drugCol +
+      '" rx="2"/>' +
+      '<text x="108" y="' +
+      (yCtrl - 4).toFixed(1) +
+      '" font-size="8.2" text-anchor="middle" fill="#334155">' +
+      fmt(d.ctrlVal) +
+      "</text>" +
+      '<text x="188" y="' +
+      (yDrug - 4).toFixed(1) +
+      '" font-size="8.2" font-weight="bold" text-anchor="middle" fill="' +
+      drugCol +
+      '">' +
+      fmt(d.drugVal) +
+      (d.isTruncated ? " ***" : "") +
+      "</text>" +
+      '<text x="108" y="104" font-size="8.2" text-anchor="middle" fill="#444">Control</text>' +
+      '<text x="188" y="104" font-size="8.2" text-anchor="middle" fill="#111">Treated</text>' +
+      '<text x="140" y="116" font-size="8.8" text-anchor="middle" fill="#333">' +
+      title +
       "</text></svg>"
     );
   }

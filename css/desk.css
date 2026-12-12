@@ -291,6 +291,12 @@ body {
   color: var(--gold-accent);
 }
 
+.rule-strip.policy-alert {
+  background: #231317;
+  border-bottom-color: #7f1d1d;
+  color: #fde8e8;
+}
+
 /* 中央一页式稿件区 */
 .desk-stage {
   flex: 1;

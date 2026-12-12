@@ -141,9 +141,32 @@ window.PapersGame = window.PapersGame || {};
       '<svg class="ui-ico ico-rule" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2h6v4H9z"/><path d="M9 11h6"/><path d="M9 15h4"/></svg>';
     if (state.mode === "endless") {
       var modObj = Engine.getLocalizedModifier(state);
-      $("rule-ticker").innerHTML =
-        ruleSvg + "<strong>" + (en ? U.endlessRulePrefix : "本期特刊：") + "</strong>" + escapeHtml(modObj.shortTip);
+      var polObj = Engine.getLocalizedPolicy(state);
+      var hasMandate = polObj.id !== "policy_open";
+      var ruleEl = $("rule-ticker");
+      ruleEl.classList.toggle("policy-alert", hasMandate);
+      if (hasMandate) {
+        ruleEl.innerHTML =
+          ruleSvg +
+          '<strong style="color:#f87171">' +
+          escapeHtml(en ? "MANDATE [" + polObj.badge + "]: " : "本期硬令【" + polObj.badge + "】：") +
+          "</strong>" +
+          escapeHtml(polObj.shortRule) +
+          ' <span style="color:#fbbf24">(' +
+          escapeHtml(modObj.badge) +
+          ")</span>";
+      } else {
+        ruleEl.innerHTML =
+          ruleSvg +
+          "<strong>" +
+          (en ? U.endlessRulePrefix : "本期特刊：") +
+          "</strong>" +
+          escapeHtml(modObj.shortTip) +
+          " · " +
+          escapeHtml(polObj.shortRule);
+      }
     } else {
+      $("rule-ticker").classList.remove("policy-alert");
       var ruleIdx = Math.min(DATA.DAILY_RULES.length - 1, state.day - 1);
       var r = getRuleObj(ruleIdx);
       $("rule-ticker").innerHTML =
@@ -287,8 +310,8 @@ window.PapersGame = window.PapersGame || {};
     $("block-methods").innerHTML =
       '<span class="block-tag">' + methTag + '</span><span class="block-text">' + escapeHtml(p.methods) + "</span>";
 
-    // 图表内标注跟随稿件翻译器状态 p.plotLang！
-    $("block-figure").innerHTML = Plots.renderPlot(p.plotType, p.plotSeed, p.plotLang);
+    // 图表内标注跟随稿件翻译器状态 p.plotLang，且支持无尽模式参数化动态图表 p.plotData！
+    $("block-figure").innerHTML = Plots.renderPlot(p.plotType, p.plotSeed, p.plotLang, p.plotData);
 
     $("block-stats").innerHTML =
       '<span class="block-tag">' + statTag + '</span><span class="block-text">' + escapeHtml(p.stats) + "</span>";
@@ -1040,6 +1063,7 @@ window.PapersGame = window.PapersGame || {};
       var isum = state.issueSummary;
       var curTier = Engine.getJournalTier(state);
       var nextMod = Engine.getLocalizedModifier(state, isum.nextModifierId);
+      var nextPol = Engine.getLocalizedPolicy(state, isum.nextPolicyId);
       var cashStrIss = Engine.formatCash(state.money);
       var ebIss = state.endlessBest || { issues: isum.finishedIssue, reviewed: state.totalReviewed, streak: state.bestStreak, maxIf: state.impactFactor };
       overlay.classList.remove("hidden");
@@ -1107,6 +1131,18 @@ window.PapersGame = window.PapersGame || {};
         "</strong><br/>" +
         '<span style="font-size:12px;color:#cbd5e1;white-space:pre-line">' +
         escapeHtml(nextMod.detail) +
+        "</span></div>" +
+        '<div class="rule-list-item" style="border-left-color:' +
+        (nextPol.id !== "policy_open" ? "#ef4444;background:#241517" : "#38bdf8") +
+        '">' +
+        '<strong style="color:' +
+        (nextPol.id !== "policy_open" ? "#fca5a5" : "#7dd3fc") +
+        '">' +
+        (en ? "⚖️ Next Issue Editorial Mandate — " : "⚖️ 下期编辑部硬性条令 —— ") +
+        escapeHtml(nextPol.badge) +
+        "</strong><br/>" +
+        '<span style="font-size:12px;color:#e2e8f0;white-space:pre-line">' +
+        escapeHtml(nextPol.detail) +
         "</span></div>" +
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
         '<button class="btn-action-wide" style="background:#0f766e" data-act="open-shop">' +
@@ -1185,15 +1221,30 @@ window.PapersGame = window.PapersGame || {};
       var rulesHtml = '<div style="display:flex;flex-direction:column;gap:8px">';
       if (state.mode === "endless") {
         var curMod = Engine.getLocalizedModifier(state);
+        var curPol = Engine.getLocalizedPolicy(state);
         var curT = Engine.getJournalTier(state);
         var ebR = state.endlessBest || { issues: 0, reviewed: 0, streak: 0, maxIf: 4.5 };
         rulesHtml +=
+          '<div class="rule-list-item" style="border-left-color:' +
+          (curPol.id !== "policy_open" ? "#ef4444;background:#241517" : "#38bdf8;background:#102230") +
+          '">' +
+          '<strong style="color:' +
+          (curPol.id !== "policy_open" ? "#fca5a5" : "#7dd3fc") +
+          '">' +
+          escapeHtml(
+            en
+              ? "⚖️ Active Issue #" + (state.endlessIssue || 1) + " Mandate: [" + curPol.badge + "]"
+              : "⚖️ 当前第 " + (state.endlessIssue || 1) + " 期编辑部条令：【" + curPol.badge + "】"
+          ) +
+          '</strong><div style="font-size:12px;color:#e2e8f0;margin-top:3px">' +
+          escapeHtml(curPol.detail) +
+          "</div></div>" +
           '<div class="rule-list-item" style="border-left-color:#38bdf8;background:#102230">' +
           "<strong>" +
           escapeHtml(
             en
-              ? "♾️ Active Issue #" + (state.endlessIssue || 1) + " [" + curMod.badge + "] · Tier: " + curT.label
-              : "♾️ 当前无尽第 " + (state.endlessIssue || 1) + " 期【" + curMod.badge + "】· 段位：" + curT.label
+              ? "♾️ Issue Event [" + curMod.badge + "] · Tier: " + curT.label
+              : "♾️ 本期特刊【" + curMod.badge + "】· 期刊段位：" + curT.label
           ) +
           '</strong><div style="font-size:12px;color:#cbd5e1;margin-top:3px">' +
           escapeHtml(curMod.detail) +

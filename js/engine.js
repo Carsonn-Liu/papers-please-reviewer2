@@ -157,6 +157,27 @@ window.PapersGame = window.PapersGame || {};
     return base;
   }
 
+  function getPolicyById(polId) {
+    var list = DATA.ENDLESS_POLICIES || [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === polId) return list[i];
+    }
+    return list[0] || { id: "policy_open", badge: "常规准入", shortRule: "", detail: "" };
+  }
+
+  function getLocalizedPolicy(state, polId) {
+    var base = getPolicyById(polId || (state && state.endlessPolicyId) || "policy_open");
+    if (isEn(state) && EN() && EN().ENDLESS_POLICIES && EN().ENDLESS_POLICIES[base.id]) {
+      var ep = EN().ENDLESS_POLICIES[base.id];
+      return { id: base.id, badge: ep.badge, shortRule: ep.shortRule, detail: ep.detail };
+    }
+    return base;
+  }
+
+  function randInt(min, max) {
+    return min + Math.floor(Math.random() * (max - min + 1));
+  }
+
   function updateEndlessBest(state, completedIssueNum) {
     if (!state || state.mode !== "endless") return;
     state.endlessBest = state.endlessBest || { issues: 0, reviewed: 0, streak: 0, maxIf: 4.5 };
@@ -181,6 +202,7 @@ window.PapersGame = window.PapersGame || {};
       paperIndexInDay: 1,
       endlessIssue: 1,
       endlessModifierId: "normal_flow",
+      endlessPolicyId: "policy_open",
       issueErrors: 0,
       issueStartTierRank: 2,
       issueSummary: null,
@@ -275,6 +297,7 @@ window.PapersGame = window.PapersGame || {};
     state.endlessIssue = 1;
     state.paperIndexInDay = 1;
     state.endlessModifierId = "normal_flow";
+    state.endlessPolicyId = "policy_open";
     state.issueErrors = 0;
     state.supplyPurchases = {};
     state.consultantHint = null;
@@ -721,6 +744,466 @@ window.PapersGame = window.PapersGame || {};
     };
   }
 
+  /* ========================================================================
+     无尽模式核心引擎：6 大程序化无限查错生成器 + 每期硬性条令核查（永不背板！）
+     1. 动态统计悖论 (q < p / 点估计落在95% CI外 / CI跨1却显著 / AUROC > 1)
+     2. 动态样本账目加减核对 (总样本 vs 男女之和 / 训练+验证+测试之和)
+     3. 动态参数化饼图 (随机 3 亚群百分比：100% 合法 vs 84%/116% 等非法)
+     4. 动态物种 × 参考基因组 36 种配对矩阵 (人/鼠/斑马鱼/果蝇/酵母/大肠杆菌)
+     5. 动态伦理与预注册时间线 (先斩后奏补签伦理 / 采样完三年才“预注册”)
+     6. 动态参数化 Y 轴截断柱状图 (0-100% 合法 vs 92-93%/97-98% 截断障眼)
+     + 7. 本期编辑部硬性条令专项核查 (大样本 n≥40 / 强制容器+归档 / 预注册盲法)
+     ======================================================================== */
+  var PROC_SPECIES = [
+    { en: "human (Homo sapiens)", zh: "人类", asm: "GRCh38", tissuesEn: ["prefrontal cortex", "colorectal tumor", "primary PBMC", "hepatic biopsy"], tissuesZh: ["前额叶皮层", "结直肠肿瘤", "外周血单核细胞", "肝脏活检"] },
+    { en: "murine (Mus musculus)", zh: "小鼠", asm: "GRCm39", tissuesEn: ["splenic T-cell", "hippocampal", "brown adipose", "pancreatic islet"], tissuesZh: ["脾脏 T 细胞", "海马体", "棕色脂肪", "胰岛"] },
+    { en: "zebrafish (Danio rerio)", zh: "斑马鱼", asm: "GRCz11", tissuesEn: ["embryonic heart", "regenerating fin", "retinal progenitor", "neural crest"], tissuesZh: ["胚胎心脏", "再生尾鳍", "视网膜前体", "神经嵴"] },
+    { en: "fruit fly (Drosophila melanogaster)", zh: "果蝇", asm: "dm6", tissuesEn: ["imaginal wing disc", "olfactory lobe", "salivary gland", "midgut stem cell"], tissuesZh: ["成虫翅盘", "嗅叶", "唾液腺", "中肠干细胞"] },
+    { en: "budding yeast (Saccharomyces cerevisiae)", zh: "酿酒酵母", asm: "SacCer3", tissuesEn: ["heat-shocked", "nutrient-starved", "meiotic", "oxidative-stressed"], tissuesZh: ["热激处理", "营养剥夺", "减数分裂期", "氧化应激"] },
+    { en: "E. coli (Escherichia coli)", zh: "大肠杆菌", asm: "K-12 MG1655", tissuesEn: ["biofilm", "antibiotic-persister", "anaerobic", "engineered operon"], tissuesZh: ["生物膜", "抗生素持留菌", "厌氧培养", "工程操纵子"] }
+  ];
+
+  var PROC_PIE_THEMES = [
+    { tEn: "Fig. Tumor Immune Infiltrate (%)", tZh: "Fig. 肿瘤免疫浸润构成 (%)", lEn: ["T cells", "Myeloid", "B / NK"], lZh: ["T 细胞", "髓系", "B / NK"] },
+    { tEn: "Fig. Cortical Cell Fractions (%)", tZh: "Fig. 皮层细胞亚群比例 (%)", lEn: ["Neurons", "Astrocytes", "Microglia"], lZh: ["神经元", "星形胶质", "小胶质"] },
+    { tEn: "Fig. Gut Microbiome Phyla (%)", tZh: "Fig. 肠道菌群门级占比 (%)", lEn: ["Firmicutes", "Bacteroid.", "Proteobact."], lZh: ["厚壁菌门", "拟杆菌门", "变形菌门"] },
+    { tEn: "Fig. Biopsy Compartment Split (%)", tZh: "Fig. 活检组织成分占比 (%)", lEn: ["Epithelial", "Stromal", "Immune"], lZh: ["上皮细胞", "基质细胞", "免疫细胞"] },
+    { tEn: "Fig. Peripheral Blood Lineages (%)", tZh: "Fig. 外周血谱系构成 (%)", lEn: ["Lymphoid", "Granuloc.", "Monocytes"], lZh: ["淋巴系", "粒细胞", "单核细胞"] },
+    { tEn: "Fig. Skin Single-Cell Atlas (%)", tZh: "Fig. 皮肤单细胞组成 (%)", lEn: ["Keratinoc.", "Fibroblast", "Melanocyte"], lZh: ["角质细胞", "成纤维", "黑素细胞"] }
+  ];
+
+  var PROC_BAR_THEMES = [
+    { tEn: "Fig. Clinical Response Rate (%)", tZh: "Fig. 临床客观缓解率 (%)" },
+    { tEn: "Fig. External Diagnostic Sensitivity (%)", tZh: "Fig. 外部队列诊断灵敏度 (%)" },
+    { tEn: "Fig. 12-Month Progression-Free Rate (%)", tZh: "Fig. 12 个月无进展生存率 (%)" },
+    { tEn: "Fig. Assay Recall on Held-Out Cohort (%)", tZh: "Fig. 独立验证集检出召回率 (%)" },
+    { tEn: "Fig. Primary Cell Viability Assay (%)", tZh: "Fig. 原代细胞存活率检测 (%)" }
+  ];
+
+  var PROC_DISEASES = [
+    { en: "early pancreatic adenocarcinoma", zh: "早期胰腺导管腺癌" },
+    { en: "refractory rheumatoid arthritis", zh: "难治性类风湿关节炎" },
+    { en: "pediatric acute lymphoblastic leukemia", zh: "儿童急性淋巴细胞白血病" },
+    { en: "chronic kidney fibrosis", zh: "慢性肾纤维化" },
+    { en: "idiopathic pulmonary hypertension", zh: "特发性肺动脉高压" },
+    { en: "non-alcoholic steatohepatitis", zh: "非酒精性脂肪性肝炎" },
+    { en: "treatment-resistant depression", zh: "难治性抑郁症" },
+    { en: "metastatic melanoma under checkpoint therapy", zh: "免疫检查点治疗下转移性黑色素瘤" }
+  ];
+
+  function buildCompliantCleanBase(state) {
+    var pool = DATA.CLEAN_POOL;
+    var zhPool = MSZH() ? MSZH().CLEAN_POOL : null;
+    var tIdx = pickIndex(pool.titles);
+    var auIdx = pickIndex(pool.authors);
+    var abIdx = pickIndex(pool.abstracts);
+    var meIdx = pickIndex([0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
+    var realMeIdx = [0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13][meIdx];
+    var stIdx = pickIndex([0, 1, 2, 3, 4, 7, 8, 9, 11]);
+    var realStIdx = [0, 1, 2, 3, 4, 7, 8, 9, 11][stIdx];
+    var strictCodeIndices = [0, 2, 4, 6, 8, 9];
+    var coIdx = strictCodeIndices[pickIndex(strictCodeIndices)];
+    var codeItem = pool.codes[coIdx];
+    var cleanPlots = pool.plots;
+    var cohortN = randInt(72, 260);
+    var pol = state.endlessPolicyId || "policy_open";
+
+    var enMethods = pool.methods[realMeIdx];
+    var zhMethods = zhPool ? zhPool.methods[realMeIdx] : enMethods;
+    if (pol === "policy_min_n") {
+      enMethods = "Pre-registered multi-center cohort (total n = " + cohortN + ", balanced sex & age); " + enMethods;
+      zhMethods = "【机翻】预注册多中心队列（总样本量 n = " + cohortN + "，性别年龄均衡）；" + zhMethods.replace(/^【机翻】/, "");
+    } else if (pol === "policy_prereg_strict") {
+      enMethods = "Prospective double-blind pre-registered design (OSF locked prior to unblinding); " + enMethods;
+      zhMethods = "【机翻】前瞻性双盲预注册设计（揭盲前于 OSF 锁定方案）；" + zhMethods.replace(/^【机翻】/, "");
+    }
+
+    return {
+      msId: "MS-INF-" + (6000 + state.totalReviewed * 11 + randInt(1, 9)),
+      isStory: false,
+      isR1: false,
+      isCrossCheck: false,
+      isProcedural: true,
+      title: pool.titles[tIdx],
+      authors: pool.authors[auIdx],
+      abstract: pool.abstracts[abIdx],
+      hasHiddenPrompt: false,
+      hiddenPromptText: "",
+      methods: enMethods,
+      plotType: pick(cleanPlots),
+      plotSeed: randInt(1, 999999),
+      plotData: null,
+      stats: pool.stats[realStIdx],
+      code: {
+        text: codeItem.text,
+        pingStatus: "ok",
+        pingMsg: codeItem.pingMsg
+      },
+      zhOverride: {
+        title: "【译】" + (zhPool ? zhPool.titles[tIdx] : pool.titles[tIdx]),
+        abstract: "【机翻】" + (zhPool ? zhPool.abstracts[abIdx] : pool.abstracts[abIdx]),
+        methods: zhMethods.indexOf("【机翻】") === 0 ? zhMethods : "【机翻】" + zhMethods,
+        stats: "【机翻】" + (zhPool ? zhPool.stats[realStIdx] : pool.stats[realStIdx]),
+        codeText: zhPool ? zhPool.codes[coIdx] : codeItem.text
+      },
+      enPingMsg: EN() && EN().CLEAN_PING_MSGS[codeItem.pingMsg] ? EN().CLEAN_PING_MSGS[codeItem.pingMsg] : codeItem.pingMsg,
+      zhPingMsg: codeItem.pingMsg,
+      isValid: true,
+      flawField: null,
+      altFlawField: null,
+      memeId: null,
+      rebuttalId: null,
+      roast: "",
+      enRoast: "",
+      stickyNote: null
+    };
+  }
+
+  function buildProceduralEndlessPaper(state, forcePolicyTest) {
+    var base = buildCompliantCleanBase(state);
+    var pol = state.endlessPolicyId || "policy_open";
+    var wantFlaw = Math.random() < 0.66;
+
+    // A. 当期硬性条令专项核查（确保每期政策真有用，必须读条令！）
+    if (forcePolicyTest && pol !== "policy_open") {
+      base.procType = "policy_audit";
+      var disP = pick(PROC_DISEASES);
+      if (pol === "policy_min_n") {
+        var nVal = wantFlaw ? randInt(8, 28) : randInt(64, 240);
+        var perArm = Math.floor(nVal / 2);
+        var nOther = nVal - perArm;
+        base.title = "Prospective multi-omic biomarker evaluation in " + disP.en;
+        base.abstract = "We evaluated a standardized transcriptomic classifier across a cohort of n = " + nVal + " patients with " + disP.en + ".";
+        base.methods = "Double-blind randomized enrollment (total n = " + nVal + ": " + perArm + " treated, " + nOther + " control) on GRCh38; pre-registered protocol.";
+        base.stats = "Benjamini-Hochberg FDR-adjusted q = 0.0042 across total n = " + nVal + " participants (effect size r = 0.51).";
+        base.zhOverride.title = "【译】" + disP.zh + "多组学生物标志物前瞻评估研究";
+        base.zhOverride.abstract = "【机翻】我们在 n = " + nVal + " 例" + disP.zh + "患者队列中系统评估了标准化转录组分类器。";
+        base.zhOverride.methods = "【机翻】双盲随机入组（总样本量 n = " + nVal + "：给药组 " + perArm + " 例，对照组 " + nOther + " 例），基于 GRCh38 预注册方案执行。";
+        base.zhOverride.stats = "【机翻】总样本 n = " + nVal + " 例经 BH-FDR 校正 q = 0.0042（效应量 r = 0.51）。";
+        if (wantFlaw) {
+          base.isValid = false;
+          base.flawField = "methods";
+          base.altFlawField = "stats";
+          base.roast = "【违反本期大样本红线令】虽然流程本身工整，但总样本量仅 n = " + nVal + "（低于本期强制要求 n ≥ 40），统计效能不足，必须桌拒！";
+          base.enRoast = "[Policy Violation: n ≥ 40 Mandate] Clean pipeline, yet total cohort is only n = " + nVal + " (< 40 required this Issue)—underpowered pilot, Desk Reject!";
+        }
+        return base;
+      }
+      if (pol === "policy_container_doi") {
+        if (wantFlaw) {
+          var slug = pick(["omics-utils", "tumor-scripts", "bio-notebook", "quick-rnaseq", "lab-analysis"]);
+          base.code = {
+            text: "GitRepo: anon-lab/" + slug + " (Raw R scripts + README only; no container lockfile or archive DOI)",
+            pingStatus: "dead",
+            pingMsg: "200 OK · 仅有裸脚本，缺少锁死版本号容器与永久归档号（违反本期强制条令！）"
+          };
+          base.zhOverride.codeText = "开源仓库: anon-lab/" + slug + "（仅含裸 R 脚本与 README，无容器锁文件及 Zenodo/SRA 永久归档号）";
+          base.zhPingMsg = base.code.pingMsg;
+          base.enPingMsg = "200 OK · Bare scripts only—missing pinned container/lockfile & permanent archive DOI (violates Issue Mandate!)";
+          base.isValid = false;
+          base.flawField = "code";
+          base.roast = "【违反本期容器与归档令】虽然仓库能打开，但只有裸脚本，缺少锁死版本容器与 Zenodo/SRA 永久归档号，按本期硬令桌拒！";
+          base.enRoast = "[Policy Violation: Container+DOI Mandate] Repo is live, yet contains only bare scripts with no pinned lockfile or permanent archive DOI—Desk Reject!";
+        }
+        return base;
+      }
+      if (pol === "policy_prereg_strict") {
+        var nPr = randInt(80, 220);
+        if (wantFlaw) {
+          base.methods = "Single-center unblinded exploratory retrospective chart review (n = " + nPr + ", not pre-registered; hypotheses formulated after inspecting cohort outcomes).";
+          base.zhOverride.methods = "【机翻】单中心非盲法回顾性探索病历分析（n = " + nPr + "，未进行预注册；在查看队列结果后拟定分析假设）。";
+          base.isValid = false;
+          base.flawField = "methods";
+          base.altFlawField = "abstract";
+          base.roast = "【违反本期预注册/盲法令】方法栏明确为“非盲法、未预注册的回顾性事后探索分析”，违反本期硬性准入令，桌拒！";
+          base.enRoast = "[Policy Violation: Blinded/PreReg Mandate] Unblinded, non-pre-registered retrospective exploratory analysis violates this Issue's strict mandate!";
+        }
+        return base;
+      }
+    }
+
+    // B. 6 套无限不重样程序化科研核查引擎随机轮抽
+    var genKinds = ["stat_paradox", "cohort_math", "pie_dynamic", "species_genome", "timeline_ethics", "bar_dynamic"];
+    var prevProc = state.currentPaper && state.currentPaper.procType;
+    var availKinds = [];
+    for (var gi = 0; gi < genKinds.length; gi++) {
+      if (genKinds[gi] !== prevProc) availKinds.push(genKinds[gi]);
+    }
+    var kind = pick(availKinds.length ? availKinds : genKinds);
+    base.procType = kind;
+
+    // 1. 动态统计悖论引擎 (q < p / 点估计落CI外 / CI跨1却显著 / AUROC > 1)
+    if (kind === "stat_paradox") {
+      var nGenes = randInt(12, 26) * 1000;
+      if (!wantFlaw) {
+        var cRoll = randInt(0, 2);
+        if (cRoll === 0) {
+          var rp = +(randInt(2, 24) * 0.0001).toFixed(4);
+          var rq = +(rp * (2.5 + Math.random() * 5.5)).toFixed(4);
+          if (rq >= 0.045) rq = 0.039;
+          base.stats = "Screened " + nGenes + " genes: raw p = " + rp.toFixed(4) + ", Benjamini-Hochberg FDR-adjusted q = " + rq.toFixed(4) + " (two-sided Wilcoxon).";
+          base.zhOverride.stats = "【机翻】筛选 " + nGenes + " 个基因：原始 p = " + rp.toFixed(4) + "，BH-FDR 多重校正 q = " + rq.toFixed(4) + "（双侧 Wilcoxon 检验）。";
+        } else if (cRoll === 1) {
+          var hr = +(0.42 + Math.random() * 0.3).toFixed(2);
+          var lo = +(hr - (0.11 + Math.random() * 0.08)).toFixed(2);
+          var hi = +(hr + (0.12 + Math.random() * 0.08)).toFixed(2);
+          if (hi >= 0.95) hi = 0.93;
+          base.stats = "Multivariable Cox regression: HR = " + hr.toFixed(2) + " (95% CI: " + lo.toFixed(2) + " - " + hi.toFixed(2) + ", two-sided log-rank p = 0.0034).";
+          base.zhOverride.stats = "【机翻】多因素 Cox 回归：HR = " + hr.toFixed(2) + "（95% 置信区间: " + lo.toFixed(2) + " - " + hi.toFixed(2) + "，双侧 Log-rank p = 0.0034）。";
+        } else {
+          var auc = +(0.77 + Math.random() * 0.14).toFixed(2);
+          var aLo = +(auc - 0.04).toFixed(2);
+          var aHi = +Math.min(0.97, auc + 0.04).toFixed(2);
+          base.stats = "Held-out external validation AUROC = " + auc.toFixed(2) + " (95% CI: " + aLo.toFixed(2) + " - " + aHi.toFixed(2) + ", calibration slope = 0.98).";
+          base.zhOverride.stats = "【机翻】外部独立验证集 AUROC = " + auc.toFixed(2) + "（95% CI: " + aLo.toFixed(2) + " - " + aHi.toFixed(2) + "，校准斜率 0.98）。";
+        }
+        return base;
+      }
+
+      base.isValid = false;
+      base.flawField = "stats";
+      var fRoll = randInt(0, 3);
+      if (fRoll === 0) {
+        var badP = +(0.018 + Math.random() * 0.055).toFixed(4);
+        var badQ = +(0.0002 + Math.random() * 0.0038).toFixed(4);
+        base.stats = "Screened " + nGenes + " genes: raw p = " + badP.toFixed(4) + ", Benjamini-Hochberg FDR-adjusted q = " + badQ.toFixed(4) + " (highly significant!).";
+        base.zhOverride.stats = "【机翻】筛选 " + nGenes + " 个基因：原始 p = " + badP.toFixed(4) + "，BH-FDR 多重校正后 q = " + badQ.toFixed(4) + "（极度显著！）。";
+        base.roast = "【动态统计悖论】原始 p = " + badP.toFixed(4) + "，经 BH-FDR 多重校正后的 q = " + badQ.toFixed(4) + " 竟然比原始 p 值还小！多重校正绝不可能把 p 值越校越小！";
+        base.enRoast = "[Statistical Impossibility] BH-FDR adjusted q = " + badQ.toFixed(4) + " is SMALLER than raw p = " + badP.toFixed(4) + "—mathematically impossible!";
+      } else if (fRoll === 1) {
+        var bHr = +(0.32 + Math.random() * 0.18).toFixed(2);
+        var bLo = +(bHr + 0.16 + Math.random() * 0.12).toFixed(2);
+        var bHi = +(bLo + 0.22 + Math.random() * 0.12).toFixed(2);
+        base.stats = "Multivariable Cox model: HR = " + bHr.toFixed(2) + " (95% CI: " + bLo.toFixed(2) + " - " + bHi.toFixed(2) + ", p = 0.0021).";
+        base.zhOverride.stats = "【机翻】多因素 Cox 模型：风险比 HR = " + bHr.toFixed(2) + "（95% 置信区间: " + bLo.toFixed(2) + " - " + bHi.toFixed(2) + "，p = 0.0021）。";
+        base.roast = "【动态统计悖论】风险比点估计 HR = " + bHr.toFixed(2) + " 竟然掉在了它自己的 95% 置信区间 [" + bLo.toFixed(2) + ", " + bHi.toFixed(2) + "] 外面！数字是现编的吧！";
+        base.enRoast = "[Statistical Impossibility] Point estimate HR = " + bHr.toFixed(2) + " lies completely OUTSIDE its own 95% CI [" + bLo.toFixed(2) + ", " + bHi.toFixed(2) + "]!";
+      } else if (fRoll === 2) {
+        var cOr = +(0.58 + Math.random() * 0.22).toFixed(2);
+        var cLo = +(0.28 + Math.random() * 0.18).toFixed(2);
+        var cHi = +(1.18 + Math.random() * 0.36).toFixed(2);
+        base.stats = "Adjusted logistic regression: OR = " + cOr.toFixed(2) + " (95% CI: " + cLo.toFixed(2) + " - " + cHi.toFixed(2) + ", highly significant two-sided p = 0.0013).";
+        base.zhOverride.stats = "【机翻】校正逻辑回归：OR = " + cOr.toFixed(2) + "（95% 置信区间: " + cLo.toFixed(2) + " - " + cHi.toFixed(2) + "，极显著双侧 p = 0.0013）。";
+        base.roast = "【动态统计悖论】95% 置信区间 [" + cLo.toFixed(2) + ", " + cHi.toFixed(2) + "] 明显横跨无效值 1.0，怎么可能同时算出双侧极显著 p = 0.0013？！";
+        base.enRoast = "[Statistical Contradiction] The 95% CI [" + cLo.toFixed(2) + ", " + cHi.toFixed(2) + "] clearly crosses null (1.0), yet claims two-sided p = 0.0013!";
+      } else {
+        var bAuc = +(1.08 + Math.random() * 0.16).toFixed(2);
+        var bALo = +(bAuc - 0.05).toFixed(2);
+        var bAHi = +(bAuc + 0.05).toFixed(2);
+        base.stats = "External test cohort achieved unprecedented AUROC = " + bAuc.toFixed(2) + " (95% CI: " + bALo.toFixed(2) + " - " + bAHi.toFixed(2) + ", p < 0.0001).";
+        base.zhOverride.stats = "【机翻】外部测试集取得了史无前例的 AUROC = " + bAuc.toFixed(2) + "（95% CI: " + bALo.toFixed(2) + " - " + bAHi.toFixed(2) + "，p < 0.0001）。";
+        base.roast = "【动态统计悖论】AUROC 的理论数学上限就是 1.00，你跑出 AUROC = " + bAuc.toFixed(2) + " 是打算推翻概率论公理吗？！";
+        base.enRoast = "[Mathematical Impossibility] AUROC is strictly bounded at 1.00—reporting AUROC = " + bAuc.toFixed(2) + " breaks probability theory!";
+      }
+      return base;
+    }
+
+    // 2. 动态样本账目加减核对引擎（总人数 vs 男女 / 训练+验证+测试之和）
+    if (kind === "cohort_math") {
+      var disC = pick(PROC_DISEASES);
+      var totalN = randInt(96, 320);
+      var splitMode = randInt(0, 1);
+      base.title = "Multi-center transcriptomic profiling in " + disC.en + " (n = " + totalN + ")";
+      base.zhOverride.title = "【译】" + disPName(disC.zh) + "多中心转录组学研究（n = " + totalN + "）";
+      base.abstract = "We prospectively enrolled a total cohort of exactly n = " + totalN + " independent patients with " + disC.en + " across five hospitals.";
+      base.zhOverride.abstract = "【机翻】我们在五家医院前瞻性入组了总计 n = " + totalN + " 例独立" + disC.zh + "患者队列。";
+
+      if (splitMode === 0) {
+        var males = randInt(Math.floor(totalN * 0.38), Math.floor(totalN * 0.62));
+        var diff = wantFlaw ? pick([-34, -24, -16, 18, 26, 38]) : 0;
+        var females = totalN - males + diff;
+        var actualSum = males + females;
+        base.methods = "Pre-registered double-blind Table 1 demographics: " + males + " male and " + females + " female patients (aligned to GRCh38; blinded assessment).";
+        base.zhOverride.methods = "【机翻】预注册双盲 Table 1 基线构成：男性 " + males + " 例、女性 " + females + " 例（比对至 GRCh38，盲法评估）。";
+        if (wantFlaw) {
+          base.isValid = false;
+          base.isCrossCheck = true;
+          base.flawField = "methods";
+          base.altFlawField = "abstract";
+          base.roast = "【动态账目穿帮】摘要写总队列 n = " + totalN + " 人，方法栏写男性 " + males + " + 女性 " + females + " = " + actualSum + " 人（相差 " + Math.abs(diff) + " 人），基线表加减法都对不上！";
+          base.enRoast = "[Cohort Math Mismatch] Abstract enrolls n = " + totalN + " patients, yet Methods lists " + males + " male + " + females + " female = " + actualSum + " (off by " + Math.abs(diff) + ")!";
+        }
+      } else {
+        var tr = Math.round(totalN * 0.65);
+        var va = Math.round(totalN * 0.15);
+        var sDiff = wantFlaw ? pick([22, 34, 48, -24, -18]) : 0;
+        var te = Math.max(12, totalN - tr - va + sDiff);
+        var sSum = tr + va + te;
+        base.methods = "Pre-registered blinded split: patients partitioned into train (n = " + tr + "), validation (n = " + va + "), and held-out test (n = " + te + ") subsets on GRCh38.";
+        base.zhOverride.methods = "【机翻】预注册盲法切分：队列划分为训练集（n = " + tr + "）、验证集（n = " + va + "）与独立测试集（n = " + te + "），基于 GRCh38 处理。";
+        if (wantFlaw) {
+          base.isValid = false;
+          base.isCrossCheck = true;
+          base.flawField = "methods";
+          base.altFlawField = "abstract";
+          base.roast = "【动态切分穿帮】摘要声明总样本 n = " + totalN + "，方法栏拆分训练 " + tr + " + 验证 " + va + " + 测试 " + te + " = " + sSum + " 例，凭空多/少了 " + Math.abs(sSum - totalN) + " 例样本！";
+          base.enRoast = "[Split Sum Mismatch] Abstract states n = " + totalN + " cases, yet train (" + tr + ") + val (" + va + ") + test (" + te + ") = " + sSum + " (off by " + Math.abs(sSum - totalN) + ")!";
+        }
+      }
+      return base;
+    }
+
+    // 3. 动态参数化饼图引擎（每次新数字，真 100% vs 暗藏 84%/118% 等非法占比）
+    if (kind === "pie_dynamic") {
+      var theme = pick(PROC_PIE_THEMES);
+      var a = randInt(32, 52);
+      var b = randInt(22, 34);
+      var delta = wantFlaw ? pick([-18, -13, -10, 11, 16, 23, 31]) : 0;
+      if (100 - a - b + delta < 8) delta = Math.abs(delta);
+      var c = 100 - a - b + delta;
+      var pieSum = a + b + c;
+      base.plotType = "pie_dynamic";
+      base.plotData = {
+        titleEn: theme.tEn,
+        titleZh: theme.tZh,
+        labelsEn: theme.lEn,
+        labelsZh: theme.lZh,
+        vals: [a, b, c]
+      };
+      if (wantFlaw) {
+        base.isValid = false;
+        base.flawField = "figure";
+        base.roast = "【动态饼图翻车】图里三项互斥亚群百分比相加等于 " + pieSum + "%（" + a + "% + " + b + "% + " + c + "% ≠ 100%）——别想靠换数字蒙混过关！";
+        base.enRoast = "[Dynamic Pie Error] Mutually exclusive fractions sum to " + pieSum + "% (" + a + "% + " + b + "% + " + c + "% ≠ 100%)!";
+      }
+      return base;
+    }
+
+    // 4. 动态物种 × 参考基因组 36 种配对矩阵引擎
+    if (kind === "species_genome") {
+      var spIdx = pickIndex(PROC_SPECIES);
+      var sp = PROC_SPECIES[spIdx];
+      var tisIdx = pickIndex(sp.tissuesEn);
+      var tissueEn = sp.tissuesEn[tisIdx];
+      var tissueZh = sp.tissuesZh[tisIdx];
+      var usedSp = sp;
+      if (wantFlaw) {
+        var otherIdx = pickIndex(PROC_SPECIES, spIdx);
+        usedSp = PROC_SPECIES[otherIdx];
+      }
+      var nSp = randInt(60, 180);
+      base.title = "Single-cell chromatin & transcriptomic map of " + sp.en + " " + tissueEn + " remodeling";
+      base.abstract = "We profiled " + sp.en + " " + tissueEn + " samples (n = " + nSp + ") to resolve cell-type-specific regulatory programs.";
+      base.methods = "Pre-registered blinded design (n = " + nSp + "); raw reads trimmed with fastp and aligned strictly to reference genome " + usedSp.asm + " using STAR/minimap2.";
+      base.zhOverride.title = "【译】" + sp.zh + tissueZh + "重塑的单细胞染色质与转录组图谱";
+      base.zhOverride.abstract = "【机翻】我们对 " + sp.zh + tissueZh + "样本（n = " + nSp + "）开展了单细胞多组学测序，解析细胞特异调控程序。";
+      base.zhOverride.methods = "【机翻】预注册盲法设计（n = " + nSp + "）；原始测序读长经 fastp 去接头后，严格比对至参考基因组 " + usedSp.asm + "。";
+
+      if (wantFlaw) {
+        base.isValid = false;
+        base.isCrossCheck = true;
+        base.flawField = "methods";
+        base.altFlawField = "abstract";
+        base.roast = "【动态跨物种比对乌龙】标题与摘要研究的是【" + sp.zh + "】（应配 " + sp.asm + "），方法栏却把读长比对到了【" + usedSp.zh + "】的参考基因组 " + usedSp.asm + "！";
+        base.enRoast = "[Species-Genome Mismatch] Paper studies " + sp.en + " (expects " + sp.asm + "), yet Methods aligns reads to " + usedSp.en + " assembly " + usedSp.asm + "!";
+      }
+      return base;
+    }
+
+    // 5. 动态伦理与预注册时间线审查引擎
+    if (kind === "timeline_ethics") {
+      var disT = pick(PROC_DISEASES);
+      var nTm = randInt(72, 220);
+      base.title = "Longitudinal multi-center cohort evaluation in " + disT.en;
+      base.zhOverride.title = "【译】" + disT.zh + "纵向多中心临床队列评估";
+      if (!wantFlaw) {
+        var appr = randInt(2019, 2022);
+        var sampStart = appr;
+        var sampEnd = appr + randInt(1, 2);
+        base.methods = "IRB ethics approved in " + appr + " (#IRB-" + appr + "-" + randInt(104, 982) + ") and pre-registered on OSF prior to blinded enrollment of n = " + nTm + " patients (" + sampStart + "–" + sampEnd + ").";
+        base.zhOverride.methods = "【机翻】研究于 " + appr + " 年通过伦理审批（#IRB-" + appr + "）并在 OSF 预注册，随后于 " + sampStart + "–" + sampEnd + " 年盲法入组 n = " + nTm + " 例患者。";
+        return base;
+      }
+
+      base.isValid = false;
+      base.flawField = "methods";
+      var tMode = randInt(0, 1);
+      var sStart = randInt(2019, 2021);
+      var sEnd = sStart + randInt(1, 2);
+      var lateYr = sEnd + randInt(2, 3);
+      if (tMode === 0) {
+        base.methods = "Blinded recruitment of n = " + nTm + " patients took place from " + sStart + " to " + sEnd + "; Institutional Ethics approval (#IRB-" + lateYr + "-" + randInt(101, 899) + ") was granted in " + lateYr + ".";
+        base.zhOverride.methods = "【机翻】于 " + sStart + " 至 " + sEnd + " 年间完成 n = " + nTm + " 例患者采样入组；随后于 " + lateYr + " 年取得机构伦理委员会审批（#IRB-" + lateYr + "）。";
+        base.roast = "【动态时间线穿帮】" + sStart + "–" + sEnd + " 年早就把病人采完了，伦理批件号居然是 " + lateYr + " 年才补签的——时光机伦理审批，桌拒！";
+        base.enRoast = "[Retroactive Ethics Violation] Patients were sampled in " + sStart + "–" + sEnd + ", yet IRB ethics approval (#IRB-" + lateYr + ") wasn't obtained until " + lateYr + "!";
+      } else {
+        base.methods = "Blinded cohort sampling (n = " + nTm + ") concluded in " + sEnd + "; the study analysis plan was 'prospectively pre-registered' on OSF in " + lateYr + ".";
+        base.zhOverride.methods = "【机翻】盲法队列采样（n = " + nTm + "）已于 " + sEnd + " 年全部结束；研究分析方案于 " + lateYr + " 年在 OSF 平台完成“前瞻性预注册”。";
+        base.roast = "【动态时间线穿帮】采样在 " + sEnd + " 年就结束了，却在 " + lateYr + " 年才去补办“前瞻性预注册”——事后诸葛亮装预注册，桌拒！";
+        base.enRoast = "[Time-Travel Pre-Registration] Data collection ended in " + sEnd + ", yet the study was 'prospectively pre-registered' in " + lateYr + "!";
+      }
+      return base;
+    }
+
+    // 6. 动态参数化截断 Y 轴柱状图引擎
+    var bTheme = pick(PROC_BAR_THEMES);
+    if (!wantFlaw) {
+      var cVal = randInt(44, 62);
+      var dVal = cVal + randInt(18, 28);
+      base.plotType = "bar_dynamic";
+      base.plotData = {
+        yMin: 0,
+        yMax: 100,
+        ctrlVal: cVal,
+        drugVal: dVal,
+        isTruncated: false,
+        titleEn: bTheme.tEn,
+        titleZh: bTheme.tZh
+      };
+      return base;
+    }
+
+    var yMin = pick([88, 92, 95, 97, 98.4]);
+    var span = pick([0.6, 1.0, 1.4]);
+    var yMax = +(yMin + span).toFixed(1);
+    var badCtrl = +(yMin + span * 0.18).toFixed(1);
+    var badDrug = +(yMin + span * 0.82).toFixed(1);
+    var realDiff = +(badDrug - badCtrl).toFixed(1);
+    base.plotType = "bar_dynamic";
+    base.plotData = {
+      yMin: yMin,
+      yMax: yMax,
+      ctrlVal: badCtrl,
+      drugVal: badDrug,
+      isTruncated: true,
+      titleEn: bTheme.tEn,
+      titleZh: bTheme.tZh
+    };
+    base.isValid = false;
+    base.flawField = "figure";
+    base.roast = "【动态截断 Y 轴】图里 Y 轴从 " + yMin + "% 截断到 " + yMax + "%，把仅仅 " + realDiff + "% 的微小差距（" + badCtrl + "% vs " + badDrug + "%）硬拉成悬殊柱高！";
+    base.enRoast = "[Dynamic Truncated Y-Axis] Y-axis runs " + yMin + "%–" + yMax + "%, inflating a tiny " + realDiff + "% gap (" + badCtrl + "% vs " + badDrug + "%) into a towering bar!";
+    return base;
+  }
+
+  function disPName(s) {
+    return s;
+  }
+
+  // 当本期挂有硬性编辑部条令时，确保所有“合法有效稿件”100% 符合当期条令，绝不出误判冤案！
+  function enforceActivePolicyOnCleanPaper(state, paper) {
+    if (!paper || !paper.isValid || state.mode !== "endless") return paper;
+    var pol = state.endlessPolicyId || "policy_open";
+    if (pol === "policy_open" || paper.isProcedural) return paper;
+
+    if (pol === "policy_min_n") {
+      var safeN = randInt(80, 220);
+      paper.methods = "Verified cohort (total n = " + safeN + "); " + paper.methods;
+      paper.policyNoteZh = "（已核验总样本量 n = " + safeN + " ≥ 40）";
+    } else if (pol === "policy_container_doi") {
+      var strictIndices = [0, 2, 4, 6, 8, 9];
+      var ci = strictIndices[pickIndex(strictIndices)];
+      var cObj = DATA.CLEAN_POOL.codes[ci];
+      paper.code = { text: cObj.text, pingStatus: "ok", pingMsg: cObj.pingMsg };
+      if (paper.cleanIdx) paper.cleanIdx.coIdx = ci;
+      if (paper.r1Id) paper.codeOverrideZh = MSZH() ? MSZH().CLEAN_POOL.codes[ci] : cObj.text;
+    } else if (pol === "policy_prereg_strict") {
+      paper.methods = "Prospective pre-registered double-blind design; " + paper.methods;
+      paper.policyNoteZh = "（前瞻性预注册双盲设计）";
+    }
+    return paper;
+  }
+
   function generateNextPaper(state) {
     var effectiveDay = state.mode === "endless" ? DATA.MAX_DAYS : state.day;
 
@@ -763,18 +1246,19 @@ window.PapersGame = window.PapersGame || {};
       };
     }
 
-    // 2. 无尽模式每期第 6 篇高概率刷出专属突发危机事件稿！
+    // 2. 无尽模式每期第 6 篇：前 4 期固定轮流刷完 4 篇专属突发危机事件；第 5 期起仅 18% 概率回访，其余交给程序化无限高阶核查，绝不反复复读！
     if (
       state.mode === "endless" &&
       state.paperIndexInDay === DATA.PAPERS_PER_ISSUE &&
       DATA.ENDLESS_EVENTS &&
       DATA.ENDLESS_EVENTS.length > 0 &&
-      ((state.endlessIssue || 1) <= 4 || Math.random() < 0.72)
+      ((state.endlessIssue || 1) <= 4 || Math.random() < 0.18)
     ) {
-      return buildEndlessEventPaper(state);
+      var evPaper = buildEndlessEventPaper(state);
+      return enforceActivePolicyOnCleanPaper(state, evPaper);
     }
 
-    // 3. R1 返修稿与跨栏逻辑打架稿触发逻辑
+    // 3. R1 返修稿、跨栏矛盾稿 & 无尽模式【程序化无限核查 + 每期硬令】调度
     if (state.mode === "campaign") {
       if (state.day === 8 && (state.paperIndexInDay === 1 || Math.random() < 0.5)) {
         return buildR1Paper(state);
@@ -789,10 +1273,25 @@ window.PapersGame = window.PapersGame || {};
       }
     } else {
       var modId = state.endlessModifierId || "normal_flow";
-      var r1Chance = modId === "r1_tsunami" ? 0.56 : 0.2;
-      var crossChance = modId === "cross_check_storm" ? 0.46 : 0.16;
+      var polId = state.endlessPolicyId || "policy_open";
+      var issNum = state.endlessIssue || 1;
+
+      // 当期有硬性编辑部条令时，每期固定高概率刷出条令专项核查（第 1 篇必考条令！）
+      if (polId !== "policy_open" && (state.paperIndexInDay === 1 || Math.random() < 0.34)) {
+        return buildProceduralEndlessPaper(state, true);
+      }
+
+      // 随期数递增程序化无限查错比例：第1-2期 40%，第3-5期 58%，第6期+ 76%（越往后越不靠手写循环，彻底告别背板！）
+      var procProb = issNum <= 2 ? 0.4 : issNum <= 5 ? 0.58 : 0.76;
+      if (modId === "r1_tsunami") procProb = 0.34;
+      if (Math.random() < procProb) {
+        return buildProceduralEndlessPaper(state, false);
+      }
+
+      var r1Chance = modId === "r1_tsunami" ? 0.55 : 0.22;
+      var crossChance = modId === "cross_check_storm" ? 0.48 : 0.18;
       var specialRoll = Math.random();
-      if (specialRoll < r1Chance) return buildR1Paper(state);
+      if (specialRoll < r1Chance) return enforceActivePolicyOnCleanPaper(state, buildR1Paper(state));
       if (specialRoll < r1Chance + crossChance) return buildCrossPaper(state);
     }
 
@@ -938,7 +1437,7 @@ window.PapersGame = window.PapersGame || {};
       }
     }
 
-    return paper;
+    return enforceActivePolicyOnCleanPaper(state, paper);
   }
 
   /* ========================================================================
@@ -977,7 +1476,13 @@ window.PapersGame = window.PapersGame || {};
     }
 
     if (msZh) {
-      if (p.isStory && p.storyDay && zhMsPack.STORY_PAPERS[p.storyDay]) {
+      if (p.isProcedural && p.zhOverride) {
+        title = p.zhOverride.title || title;
+        abstractText = p.zhOverride.abstract || abstractText;
+        methodsText = p.zhOverride.methods || methodsText;
+        statsText = p.zhOverride.stats || statsText;
+        codeText = p.zhOverride.codeText || codeText;
+      } else if (p.isStory && p.storyDay && zhMsPack.STORY_PAPERS[p.storyDay]) {
         var spZh = zhMsPack.STORY_PAPERS[p.storyDay];
         title = spZh.title || title;
         abstractText = spZh.abstract || abstractText;
@@ -1029,17 +1534,25 @@ window.PapersGame = window.PapersGame || {};
           }
         }
       }
+      if (p.policyNoteZh) {
+        methodsText = p.policyNoteZh + " " + methodsText;
+      }
+      if (p.codeOverrideZh) {
+        codeText = p.codeOverrideZh;
+      }
     }
 
     var authorsText = p.authors;
     var sticky = p.stickyNote;
-    var pingMsg = p.code.pingMsg;
+    var pingMsg = p.isProcedural ? p.zhPingMsg || p.code.pingMsg : p.code.pingMsg;
     var roastText = p.roast;
     var diffSummary = p.diffSummary || "";
 
     if (uiEn) {
-      pingMsg = enPack.CLEAN_PING_MSGS[pingMsg] || pingMsg;
-      if (p.isStory && p.storyDay && enPack.STORY_PAPERS[p.storyDay]) {
+      pingMsg = p.isProcedural ? p.enPingMsg || p.code.pingMsg : enPack.CLEAN_PING_MSGS[pingMsg] || pingMsg;
+      if (p.isProcedural && p.enRoast) {
+        roastText = p.enRoast;
+      } else if (p.isStory && p.storyDay && enPack.STORY_PAPERS[p.storyDay]) {
         var spUiEn = enPack.STORY_PAPERS[p.storyDay];
         if (spUiEn.authors) authorsText = spUiEn.authors;
         if (spUiEn.stickyNote) sticky = spUiEn.stickyNote;
@@ -1080,6 +1593,7 @@ window.PapersGame = window.PapersGame || {};
       methods: methodsText,
       plotType: p.plotType,
       plotSeed: p.plotSeed,
+      plotData: p.plotData || null,
       plotLang: msZh ? "zh" : "en",
       stats: statsText,
       code: {
@@ -1505,6 +2019,21 @@ window.PapersGame = window.PapersGame || {};
     return (choices.length ? pick(choices) : mods[0]).id;
   }
 
+  function pickNextEndlessPolicy(currentPolicyId, finishedIssue) {
+    var list = DATA.ENDLESS_POLICIES || [];
+    var activeOnly = [];
+    var choices = [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id !== "policy_open") activeOnly.push(list[i]);
+      if (list[i].id !== currentPolicyId) choices.push(list[i]);
+    }
+    // 第 1 期结束进入第 2 期时必挂一条硬性编辑部条令，第一时间体验 Papers, Please 动态条令变化！
+    if (finishedIssue === 1 && activeOnly.length) {
+      return pick(activeOnly).id;
+    }
+    return (choices.length ? pick(choices) : list[0]).id;
+  }
+
   function advanceNext(state) {
     state.lastResult = null;
     state.rebuttalResult = null;
@@ -1565,6 +2094,7 @@ window.PapersGame = window.PapersGame || {};
       var curTier = getJournalTier(state);
       var promoted = curTier.rank > (state.issueStartTierRank || 0);
       var nextModId = pickNextEndlessModifier(state.endlessModifierId);
+      var nextPolId = pickNextEndlessPolicy(state.endlessPolicyId, iss);
 
       state.issueSummary = {
         finishedIssue: iss,
@@ -1575,6 +2105,7 @@ window.PapersGame = window.PapersGame || {};
         tierKey: curTier.key,
         promoted: promoted,
         nextModifierId: nextModId,
+        nextPolicyId: nextPolId,
         newAchievementIds: issNewAchs
       };
       saveGame(state);
@@ -1651,6 +2182,7 @@ window.PapersGame = window.PapersGame || {};
     state.paperIndexInDay = 1;
     state.issueErrors = 0;
     state.endlessModifierId = state.issueSummary.nextModifierId || "normal_flow";
+    state.endlessPolicyId = state.issueSummary.nextPolicyId || "policy_open";
     state.issueStartTierRank = getJournalTier(state).rank;
     state.issueSummary = null;
     prepareNextPaperOnDesk(state);
@@ -1749,6 +2281,7 @@ window.PapersGame = window.PapersGame || {};
             parsed.unlockedCodex = parsed.unlockedCodex || {};
             parsed.endlessIssue = parsed.endlessIssue || 1;
             parsed.endlessModifierId = parsed.endlessModifierId || "normal_flow";
+            parsed.endlessPolicyId = parsed.endlessPolicyId || "policy_open";
             parsed.endlessBest = parsed.endlessBest || { issues: 0, reviewed: 0, streak: 0, maxIf: 4.5 };
             parsed.reviewerName =
               parsed.reviewerName || (parsed.lang === "en" ? "Anon Reviewer #2" : "匿名 Reviewer #2");
@@ -1768,6 +2301,7 @@ window.PapersGame = window.PapersGame || {};
     isDeskBlocked: isDeskBlocked,
     getJournalTier: getJournalTier,
     getLocalizedModifier: getLocalizedModifier,
+    getLocalizedPolicy: getLocalizedPolicy,
     getAiReviewCost: getAiReviewCost,
     getSupplyCost: getSupplyCost,
     buyEndlessSupply: buyEndlessSupply,
