@@ -11,6 +11,7 @@
 
 <p>
   <a href="https://reviewer2.xcliu.me/"><img src="https://img.shields.io/badge/Play_Live-reviewer2.xcliu.me-16a34a?style=flat-square" alt="Play Live" /></a>
+  <a href="https://carsonn-liu.itch.io/papers-please-reviewer2"><img src="https://img.shields.io/badge/itch.io-Play_in_Browser-fa5c5c?style=flat-square" alt="Play on itch.io" /></a>
   <img src="https://img.shields.io/badge/Conda_Env-Not_Required-3b82f6?style=flat-square" alt="Conda Env Not Required" />
   <a href="https://github.com/Carsonn-Liu/papers-please-reviewer2/stargazers"><img src="https://img.shields.io/github/stars/Carsonn-Liu/papers-please-reviewer2?style=flat-square&color=f59e0b" alt="GitHub Stars" /></a>
 </p>
@@ -40,17 +41,21 @@ Manuscripts arrive in authentic SCI English. The top-bar `UI: EN / 中` toggle o
 
 ## What's Inside the Pile
 
-- **100 real academic & bioinfo bloopers across every discipline**: Spreadsheet software turning `MARCH1` into `01-Mar`, cartoon-bat zero-review stings (and reviews citing them as Ref #9), 214 invisible "Sneaked References" smuggled into XML metadata, 100% mid-review authorship-for-sale swaps, transposed `.T` matrix clustering ("TP53 clusters with Patient #07"), 0-based vs 1-based `-1 bp` bugs, `370 °C` cell incubators + `100%` pure DMSO controls, 11-decimal pain questionnaires, blood-type linear regressions, and verbatim Reviewer #2 rants left in print.
-- **50 procedural SVG figures + dynamic parametric charts**: 25 legitimate plots and 25 visualization crimes—including pixel-mirrored volcano plots, independently sorted spreadsheet columns faking `r = 0.998`, unaligned phylogenies grouping `Human` with `Banana` (99% Bootstrap), literal typed capital-letter `"T"` error bars, stock-photo watermarked tumor biopsies, truncated Y-axis Everest bars, gene-vs-microwave dual axes, 400%-overexposed pitch-black Western blots, `n = 2` quartile boxplots, and Ctrl+V confocal cells with a `100 km` scale bar.
-- **R1 Resubmissions & Cross-Section Contradictions**: Starting in Week 2, verify whether `[R1 REV]` authors truly fixed their flaws or just swapped fonts and shrank white text to `0.5pt`—and bust Franken-papers where Abstract boasts 250,000 cells while Methods quietly admits `n = 11` survived sorting.
-- **14-day (2-week) campaign, 6 Butterfly Effects & 6 endings**: 14 memorable story characters (from a tabby cat co-author to a returning bigwig with lawyers, a 12-lab citation cartel, and your own Editor-in-Chief's secret fraud submission!), 26 badges, 9 permanent desk upgrades, and 30 furious author Rebuttal appeals.
-- **True Procedural Endless Mode**: Carry your cash & gear straight from Day 14 into **Endless Mode**—combining 6 infinite procedural audit generators (dynamic `q < p` & CI paradoxes, cohort addition, 36 species×genome pairs, parametric pie/bar charts, retroactive ethics dates) with shifting **Editorial Issue Mandates** (*n ≥ 40*, *Container+DOI*, *Blinded/PreReg*), 6 crisis modifiers, Journal Tier promotions (Watchlist → Q4 → Q1 → CNS Legend), repeatable supplies, and persistent personal bests.
-- **Responsive Desktop Workbench & Mobile UI**: Automatically adapts into a *Papers, Please*-style 2-column horizontal desk with keyboard shortcuts on desktop (`>= 900px`) and a single-screen layout on phones.
+- **Real-world academic & bioinfo bloopers**: Spreadsheet software turning `MARCH1` into `01-Mar`, cartoon-bat zero-review stings (and reviews citing them as Ref #9), invisible "Sneaked References" smuggled into XML metadata, mid-review authorship-for-sale swaps, transposed `.T` matrix clustering, 0-based vs 1-based off-by-one bugs, `370 °C` cell incubators, six-star `****** p < 0.09` footnotes, and upside-down scanned PDF gene tables.
+- **Procedural SVG figures & visualization crimes**: Legitimate plots mixed with pixel-mirrored volcano plots, independently sorted spreadsheet columns faking `r = 0.998`, unaligned phylogenies grouping `Human` with `Banana`, typed capital-letter `"T"` error bars, stock-photo watermarked tumor biopsies, truncated Y-axis Everest bars, gene-vs-microwave dual axes, 400%-overexposed pitch-black Western blots, and cloned microscopy cells with a `100 km` scale bar.
+- **R1 Resubmissions & Cross-Section Contradictions**: Verify whether `[R1 REV]` authors actually fixed their flaws or just swapped fonts and shrank white text to `0.5pt`—and catch Franken-papers where Abstract boasts 250,000 cells while Methods quietly admits `n = 11` survived sorting.
+- **Story Campaign, Rebuttal Duels & Multiple Endings**: Navigate rising daily rent, office politics, angry author appeals, desk upgrades, Butterfly Effects, and moral dilemmas—from a tabby cat co-author to a returning bigwig with lawyers and your own Editor-in-Chief's secret submission.
+- **Procedural Endless Mode**: Carry your cash and gear into infinite issues with dynamic statistical & genomics audits, shifting **Editorial Issue Mandates**, rotating crisis modifiers, Journal Tier promotions, and repeatable supplies.
+- **Responsive Desktop & Mobile UI**: Adapts into a *Papers, Please*-style 2-column horizontal desk with keyboard shortcuts on desktop (`>= 900px`) and a single-screen layout on phones.
 - **Reviewer #2 Verdict Card**: Exports a shareable HD PNG summary card via Canvas (with iOS Safari native Save Image support) so you can brag about your rejection rate.
+
+## Contributing
+
+Encountered an even wilder real-world academic or bioinformatics blooper? Issues and PRs adding new memes, SVG plots, or rebuttal duels are warmly welcome—just keep all names, journals, and brands anonymized!
 
 ## Run Locally
 
-Play immediately at [reviewer2.xcliu.me](https://reviewer2.xcliu.me/), or run it locally without installing a single package:
+Play immediately at [reviewer2.xcliu.me](https://reviewer2.xcliu.me/) or on [itch.io](https://carsonn-liu.itch.io/papers-please-reviewer2), or run it locally without installing a single package:
 
 - Open `index.html` directly in your browser, or
 - Start a local server (handy if you want to open it on your phone over Wi-Fi):
